@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/raw/
+*.db
+*.db-wal
+*.db-shm
+backups/
+logs/
+dist/

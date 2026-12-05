@@ -1,0 +1,146 @@
+{
+  "probe_version": "0.1.0",
+  "utc": "2026-12-05T17:23:18+00:00",
+  "is_termux": false,
+  "sys_platform": "linux",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "termux_tools": {
+    "termux-wake-lock": false,
+    "termux-wake-unlock": false,
+    "sv": false,
+    "pkg": false,
+    "clang": true,
+    "rustc": true
+  },
+  "resources": {
+    "cpu_count": 4,
+    "MemTotal": "16473424 kB",
+    "MemAvailable": "15848040 kB",
+    "home_free_gb": 63.12
+  },
+  "sqlite": {
+    "sqlite_version": "3.53.1",
+    "wal": "wal",
+    "insert_100k_ms": 52.9,
+    "range_query_ms": 1.93,
+    "integrity": "ok",
+    "json1": true
+  },
+  "zones": {
+    "Europe/Istanbul": "3:00:00",
+    "Europe/London": "1:00:00",
+    "America/New_York": "-1 day, 20:00:00"
+  },
+  "imports": {
+    "numpy": {
+      "ok": true,
+      "version": "2.5.5",
+      "import_ms": 47.9,
+      "role": "vector math / fast indicators"
+    },
+    "talib": {
+      "ok": true,
+      "version": "0.8.4",
+      "import_ms": 132.3,
+      "role": "TA-Lib C indicators (optional accelerator)"
+    },
+    "pandas": {
+      "ok": true,
+      "version": "3.1.2",
+      "import_ms": 0.0,
+      "role": "research tables (optional)"
+    },
+    "scipy": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'scipy'",
+      "role": "statistics (optional)"
+    },
+    "numba": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'numba'",
+      "role": "JIT accelerator (optional)"
+    },
+    "polars": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'polars'",
+      "role": "dataframes (NOT planned for Termux)"
+    },
+    "pyarrow": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'pyarrow'",
+      "role": "parquet IO (optional)"
+    },
+    "pydantic": {
+      "ok": true,
+      "version": "2.14.4",
+      "import_ms": 13.4,
+      "role": "validation / FastAPI dependency"
+    },
+    "pydantic_core": {
+      "ok": true,
+      "version": "2.50.5",
+      "import_ms": 0.0,
+      "role": "Rust extension used by pydantic v2"
+    },
+    "fastapi": {
+      "ok": true,
+      "version": "0.165.2",
+      "import_ms": 117.6,
+      "role": "web backend candidate A"
+    },
+    "starlette": {
+      "ok": true,
+      "version": "1.10.0",
+      "import_ms": 0.0,
+      "role": "web backend candidate B (pure Python)"
+    },
+    "uvicorn": {
+      "ok": true,
+      "version": "0.55.0",
+      "import_ms": 35.3,
+      "role": "ASGI server"
+    },
+    "httpx": {
+      "ok": true,
+      "version": "0.29.0",
+      "import_ms": 13.2,
+      "role": "HTTP client / test client"
+    },
+    "psutil": {
+      "ok": true,
+      "version": "7.2.2",
+      "import_ms": 28.8,
+      "role": "RAM/CPU monitoring"
+    },
+    "yaml": {
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'yaml'",
+      "role": "YAML config (optional)"
+    },
+    "tzdata": {
+      "ok": true,
+      "version": "2026.6",
+      "import_ms": 0.2,
+      "role": "IANA time zone data package"
+    },
+    "pytest": {
+      "ok": true,
+      "version": "9.2.0",
+      "import_ms": 36.9,
+      "role": "test runner"
+    }
+  },
+  "bench": {
+    "ema_200k_pure_python_ms": 3.3,
+    "sma_200k_numpy_ms": 1.0,
+    "check": true,
+    "talib_rsi_atr_200k_ms": 2.97
+  },
+  "pip_top_tags": [
+    "cp313-cp313-manylinux_2_39_x86_64",
+    "cp313-cp313-manylinux_2_38_x86_64",
+    "cp313-cp313-manylinux_2_37_x86_64"
+  ]
+}

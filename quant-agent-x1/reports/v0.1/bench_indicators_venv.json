@@ -1,0 +1,12 @@
+{
+ "bars": 175000,
+ "python": "3.13.18",
+ "pure_sma20_ms": 36.6,
+ "pure_ema20_ms": 12.2,
+ "pure_rsi14_ms": 57.1,
+ "pure_atr14_ms": 49.6,
+ "talib_sma20_ms": 0.84,
+ "talib_ema20_ms": 0.31,
+ "talib_rsi14_ms": 0.46,
+ "talib_atr14_ms": 0.27
+}

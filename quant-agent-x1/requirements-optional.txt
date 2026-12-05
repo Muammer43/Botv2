@@ -1,0 +1,8 @@
+# Optional accelerators / test tools. Missing packages make related tests SKIP, never fail.
+numpy        # Termux: pkg install python-numpy
+TA-Lib       # Termux: pkg install ta-lib clang && pip install TA-Lib   (unverified on device)
+starlette
+uvicorn
+httpx
+pytest
+psutil       # Termux: pkg install python-psutil

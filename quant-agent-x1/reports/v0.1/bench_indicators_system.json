@@ -1,0 +1,9 @@
+{
+ "bars": 175000,
+ "python": "3.13.18",
+ "pure_sma20_ms": 35.0,
+ "pure_ema20_ms": 11.9,
+ "pure_rsi14_ms": 41.8,
+ "pure_atr14_ms": 35.4,
+ "talib": "unavailable (No module named 'talib')"
+}

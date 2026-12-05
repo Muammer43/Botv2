@@ -1,0 +1,3 @@
+# V0.1: core prototypes need only the Python standard library.
+# Time zone data (Android/Termux may not expose the system IANA database to Python):
+tzdata

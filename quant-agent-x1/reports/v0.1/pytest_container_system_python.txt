@@ -1,0 +1,5 @@
+..............s                                                          [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/v01/test_talib_parity.py:10: could not import 'talib': No module named 'talib'
+SKIPPED [1] tests/v01/test_platform.py:62: could not import 'httpx': No module named 'httpx'
+14 passed, 2 skipped in 0.10s

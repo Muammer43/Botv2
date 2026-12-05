@@ -1,0 +1,50 @@
+[CONFIRMED] F1_oos_used_in_ranking: identical IS/full metrics, OOS 0.2 -> score 0.600, OOS 2.0 -> score 1.500
+[CONFIRMED] F2_invalid_ohlc_silently_repaired: input high=9 low=12 -> output high=10.0 low=10.0, no error/flag raised
+[NOT_CONFIRMED] F3_indicators_lookahead: prefix-invariance violated by: none (checked ['sma', 'ema', 'rsi', 'atr', 'adx', 'zscore', 'fv_gap', 'pct_rank'])
+[NOT_CONFIRMED] F4_dsl_accepts_unsafe_or_future: accepted: none
+[CONFIRMED] F5_same_bar_stop_priority_ok: trade return -0.0500 (expected -0.05 = stop first)
+[CONFIRMED] F6_gap_fill_at_open_ok: trade return -0.1000 (expected -0.10: entry 100, stop 95, next open gaps to 90)
+[CONFIRMED] F7_cost_model_is_single_bps_fraction: run_backtest folds fee+slippage into one fraction; full-notional 1x equity, no lot size/swap
+[CONFIRMED] F8_walk_forward_is_static_split: wf_sharpes = Sharpe of equal slices of the whole (IS+OOS) return series
+[
+ {
+  "finding": "F1_oos_used_in_ranking",
+  "status": "CONFIRMED",
+  "detail": "identical IS/full metrics, OOS 0.2 -> score 0.600, OOS 2.0 -> score 1.500"
+ },
+ {
+  "finding": "F2_invalid_ohlc_silently_repaired",
+  "status": "CONFIRMED",
+  "detail": "input high=9 low=12 -> output high=10.0 low=10.0, no error/flag raised"
+ },
+ {
+  "finding": "F3_indicators_lookahead",
+  "status": "NOT_CONFIRMED",
+  "detail": "prefix-invariance violated by: none (checked ['sma', 'ema', 'rsi', 'atr', 'adx', 'zscore', 'fv_gap', 'pct_rank'])"
+ },
+ {
+  "finding": "F4_dsl_accepts_unsafe_or_future",
+  "status": "NOT_CONFIRMED",
+  "detail": "accepted: none"
+ },
+ {
+  "finding": "F5_same_bar_stop_priority_ok",
+  "status": "CONFIRMED",
+  "detail": "trade return -0.0500 (expected -0.05 = stop first)"
+ },
+ {
+  "finding": "F6_gap_fill_at_open_ok",
+  "status": "CONFIRMED",
+  "detail": "trade return -0.1000 (expected -0.10: entry 100, stop 95, next open gaps to 90)"
+ },
+ {
+  "finding": "F7_cost_model_is_single_bps_fraction",
+  "status": "CONFIRMED",
+  "detail": "run_backtest folds fee+slippage into one fraction; full-notional 1x equity, no lot size/swap"
+ },
+ {
+  "finding": "F8_walk_forward_is_static_split",
+  "status": "CONFIRMED",
+  "detail": "wf_sharpes = Sharpe of equal slices of the whole (IS+OOS) return series"
+ }
+]
