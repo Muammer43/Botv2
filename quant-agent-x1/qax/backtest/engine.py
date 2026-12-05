@@ -29,7 +29,7 @@ from dataclasses import asdict, dataclass, field
 
 from ..data.calendar import trading_day
 from ..core.timeutil import tf_ms
-from .costs import CostModel, rollovers_between
+from .costs import CostModel, rollover_days
 from .strategy import Context, Enter, Exit, PositionInfo
 
 
@@ -130,10 +130,14 @@ class Engine:
         p = self.st.position
         if p is None:
             return
-        n = rollovers_between(p.last_swap_ms, upto_ms, self.costs.swap_triple_weekday)
-        if n:
+        days = rollover_days(p.last_swap_ms, upto_ms, self.costs.swap_triple_weekday)
+        if days:
+            n = sum(k for _, k in days)
             price = self.ps.mid_c(max(i - 1, 0))
-            amt = n * self.costs.swap_per_night(p.direction, p.units, price)
+            if self.costs.swap_model == "rate_plus_markup":
+                amt = sum(k * self.costs.swap_per_night(p.direction, p.units, price, d) for d, k in days)
+            else:  # constant rate: identical arithmetic to V0.4 (regression hash)
+                amt = n * self.costs.swap_per_night(p.direction, p.units, price)
             p.swap += amt
             p.nights += n
             self.st.cash -= amt

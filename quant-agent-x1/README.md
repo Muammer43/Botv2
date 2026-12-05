@@ -2,9 +2,11 @@
 
 Otonom strateji araştırma ve paper trading sistemi (XAU/USD, Android/Termux hedefli).
 
-**Mevcut sürüm: 0.4.0 — V0.4 Backtest Core.** Veri katmanı (V0.2), geliştirme verisinde piyasa
-araştırması (V0.3) ve maliyetli, risk kurallı backtest motoru (V0.4) çalışır durumda. Bu sürümde hâlâ
-**doğrulanmış strateji, paper trading döngüsü veya web terminali yoktur.** Paper sermaye: 10.000 $.
+**Mevcut sürüm: 0.5.0 — V0.5 Strategy Discovery.** Veri katmanı (V0.2), geliştirme verisinde piyasa
+araştırması (V0.3), maliyetli ve risk kurallı backtest motoru (V0.4, V0.5'te FRED tarihsel faizli
+swap) ve güvenli DSL + Strategy DNA + kalıcı deneme kaydıyla offline strateji keşfi (V0.5) çalışır
+durumda. Bu sürümde hâlâ **doğrulanmış strateji, paper trading döngüsü veya web terminali yoktur.**
+V0.5 keşfinde 163 adayın hiçbiri geliştirme taramasını geçmedi. Paper sermaye: 10.000 $.
 
 ## Belgeler
 
@@ -21,6 +23,7 @@ araştırması (V0.3) ve maliyetli, risk kurallı backtest motoru (V0.4) çalı�
 | `reports/v0.2/V0.2_TEST_REPORT.md` | V0.2 test ve gerçek veri sonuçları |
 | `reports/v0.3/V0.3_TEST_REPORT.md`, `MARKET_RESEARCH_DEV.md` | V0.3 testleri ve piyasa araştırması bulguları |
 | `reports/v0.4/V0.4_TEST_REPORT.md`, `BACKTEST_REFERENCE_DEV.md` | V0.4 motor testleri ve referans backtestler |
+| `reports/v0.5/V0.5_TEST_REPORT.md`, `DISCOVERY_DEV.md` | V0.5 DSL/DNA/keşif testleri, FRED swap etkisi, keşif sonuçları |
 
 ## V0.2 kullanım
 
@@ -35,7 +38,10 @@ python3 main.py fit-spread && python3 main.py quality-report
 python3 main.py split-verify                     # config/data_split.lock.json ile karşılaştırır
 python3 main.py backup && python3 main.py status
 python3 main.py research                         # V0.3: yalnızca geliştirme verisi → reports/v0.3
+python3 main.py sync-fred                        # V0.5: FRED DFF faiz geçmişi (swap modeli; anahtar gerekmez)
 python3 main.py backtest-ref                     # V0.4: referans backtestler (geliştirme verisi) → reports/v0.4
+python3 main.py discover --seed 0                # V0.5: offline strateji keşfi (yalnızca geliştirme verisi) → reports/v0.5
+python3 main.py ledger                           # kalıcı deneme kaydı sayıları
 ```
 
 Termux: `sh scripts/install_termux.sh` (önce okuyun; cihazda henüz doğrulanmadı).

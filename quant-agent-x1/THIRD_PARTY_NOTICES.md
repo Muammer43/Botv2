@@ -23,6 +23,17 @@ Bu depodaki kod (prototipler, scriptler, testler) sıfırdan yazılmıştır. A�
 - **Historical XAUUSD data: EV Trading Labs** (https://evtradelabs.com/data) — "Free use with
   attribution to EV Trading Labs". Ham veri bu depoyla dağıtılmaz.
 - **Live/recent XAU/USD data: Twelve Data** — kullanıcının API planı ve kullanım şartları geçerlidir.
+- **Faiz serisi (V0.5, yalnızca swap/finansman maliyeti):** Board of Governors of the Federal Reserve
+  System (US), Federal Funds Effective Rate [DFF], retrieved from FRED, Federal Reserve Bank of
+  St. Louis (https://fred.stlouisfed.org/series/DFF). Anahtarsız CSV uç noktası; ham veri depoyla
+  dağıtılmaz (`main.py sync-fred` ile kullanıcı indirir).
+
+## V0.5 notu
+
+`qax/dsl` (beyaz listeli ifade dili) ATSA'nın (ai-trading-strategy-agents, MIT) "Python AST'sini
+beyaz listeyle doğrula, eval kullanma" **fikrinden** esinlenerek sıfırdan yazıldı; kaynak kod satırı
+kopyalanmadı (ATSA'nın değerlendiricisi yerine sütun bazlı, nedensel ve tip denetimli kendi
+derleyicimiz). Bu yüzden lisans metni eklenmesi gerekmedi; `docs/SOURCE_MAP.md` satırı güncellendi.
 
 ## Çalışma zamanı bağımlılıkları (opsiyonel, kurulursa)
 

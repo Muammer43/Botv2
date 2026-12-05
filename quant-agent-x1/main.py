@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QUANT AGENT X1 - command line (V0.4: data layer, market research, backtest core; no live/paper loop or web terminal yet).
+"""QUANT AGENT X1 - command line (V0.5: data layer, market research, backtest core, strategy discovery; no live/paper loop or web terminal yet).
 
     python3 main.py init-db
     python3 main.py import-evtl <zip-or-folder> [--end 2026-12-02]
@@ -11,7 +11,10 @@
     python3 main.py backup | restore <backup-dir>
     python3 main.py status
     python3 main.py research [--out reports/v0.3]   # development data only
+    python3 main.py sync-fred [--file dff.csv]   # FRED DFF history for the swap model (no API key)
     python3 main.py backtest-ref [--out reports/v0.4]   # reference backtests, development data only
+    python3 main.py discover [--seed 0] [--budget 200]   # offline strategy discovery, development data only
+    python3 main.py ledger                         # trial ledger counts (multiple-testing record)
 """
 
 from __future__ import annotations
@@ -168,6 +171,33 @@ def cmd_research(cfg, a):
     _print({k: res[k] for k in ("run_id", "lock_id", "phase", "n_tests", "seconds", "timing")} | summ)
 
 
+def _rates(cfg, store):
+    """RateTable for the configured financing model (None when the model needs no rates)."""
+    if cfg["costs"].get("swap_model", "fixed") != "rate_plus_markup":
+        return None
+    from qax.backtest.rates import RateTable
+    return RateTable.from_db(store.con, cfg["costs"].get("swap_rate_series", "DFF"),
+                             int(cfg["costs"].get("swap_rate_max_stale_days", 10)))
+
+
+def cmd_sync_fred(cfg, a):
+    from qax.data.providers import fred
+    s = _store(cfg)
+    series = a.series or cfg["costs"].get("swap_rate_series", "DFF")
+    run = s.start_run("fred", {"series": series, "file": a.file})
+    try:
+        rows = fred.parse_csv(Path(a.file).read_bytes(), series) if a.file else fred.fetch(series)
+        st = fred.store_rates(s.con, series, rows, run)
+    except Exception as e:
+        s.finish_run(run, dict.fromkeys(("seen", "inserted", "identical", "conflicts", "rejected", "flagged"), 0),
+                     status="error", note=str(e)[:300])
+        print(f"FRED: {e}", file=sys.stderr)
+        return 1
+    s.finish_run(run, {"seen": len(rows), "inserted": st["inserted"], "identical": st["identical"],
+                       "conflicts": st["revised"], "rejected": 0, "flagged": 0}, note=f"{series} {st['first']}..{st['last']}")
+    _print({"series": series, **st})
+
+
 def cmd_backtest_ref(cfg, a):
     from qax.backtest.run import run_reference, write_markdown
     from qax.data import split
@@ -177,9 +207,33 @@ def cmd_backtest_ref(cfg, a):
         return 1
     view = split.DataView(s, json.loads(LOCK_PATH.read_text()), "development")
     t0 = time.monotonic()
-    res = run_reference(view, cfg, Path(a.out), random_seeds=a.seeds, log=lambda m: print(m, file=sys.stderr))
+    res = run_reference(view, cfg, Path(a.out), random_seeds=a.seeds, log=lambda m: print(m, file=sys.stderr),
+                        rates=_rates(cfg, s))
     write_markdown(res, Path(a.out) / "BACKTEST_REFERENCE_DEV.md")
     _print({"runs": len(res["runs"]), "seconds": round(time.monotonic() - t0, 1), "timing": res["timing"]})
+
+
+def cmd_discover(cfg, a):
+    from qax.data import split
+    from qax.discovery import report
+    from qax.discovery.loop import discover
+    s = _store(cfg)
+    if not split.verify_lock(s.con, LOCK_PATH)["ok"]:
+        print("Split kilidi doğrulanamadı.", file=sys.stderr)
+        return 1
+    view = split.DataView(s, json.loads(LOCK_PATH.read_text()), "development")
+    db = Path(a.db) if a.db else cfg.db_path("research")
+    res = discover(view, cfg, db, seed=a.seed, mode=a.mode or cfg["discovery"]["mode"], rates=_rates(cfg, s),
+                   max_trials=a.budget, per_template=a.per_template, families=a.families,
+                   log=lambda m: print(m, file=sys.stderr))
+    summ = report.write(res, Path(a.out))
+    _print({k: res[k] for k in ("run_id", "lock_id", "seed", "budget", "stats", "ledger", "seconds")} | summ)
+
+
+def cmd_ledger(cfg, a):
+    from qax.discovery.ledger import Ledger
+    led = Ledger(cfg.db_path("research"))
+    _print(led.counts())
 
 
 def cmd_status(cfg, a):
@@ -206,6 +260,11 @@ def main(argv=None) -> int:
     p = sub.add_parser("restore"); p.add_argument("backup_dir"); p.add_argument("--yes", action="store_true")
     sub.add_parser("status")
     p = sub.add_parser("research"); p.add_argument("--out", default="reports/v0.3")
+    p = sub.add_parser("discover"); p.add_argument("--seed", type=int, default=0); p.add_argument("--budget", type=int)
+    p.add_argument("--per-template", type=int); p.add_argument("--families"); p.add_argument("--mode", choices=["offline", "ai", "hybrid"])
+    p.add_argument("--out", default="reports/v0.5"); p.add_argument("--db", help="research DB path (default var/research.db)")
+    sub.add_parser("ledger")
+    p = sub.add_parser("sync-fred"); p.add_argument("--series"); p.add_argument("--file", help="offline: a FRED CSV already downloaded")
     p = sub.add_parser("backtest-ref"); p.add_argument("--out", default="reports/v0.4"); p.add_argument("--seeds", type=int, default=20)
     a = ap.parse_args(argv)
     env = ROOT / ".env"

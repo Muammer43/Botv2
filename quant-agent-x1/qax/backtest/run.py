@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import replace
 from pathlib import Path
 
 from ..core.errors import LockedDataError
@@ -26,13 +25,13 @@ def _engine(ps, feats, strat, cfg, costs):
                   min_units=float(inst["min_units_oz"]), contract_size=float(inst["contract_size_oz"]))
 
 
-def run_reference(view, cfg, out: Path, random_seeds: int = 20, log=print) -> dict:
+def run_reference(view, cfg, out: Path, random_seeds: int = 20, log=print, rates=None) -> dict:
     if view.phase != "development":
         raise LockedDataError("V0.4 reference backtests run on development data only")
     out.mkdir(parents=True, exist_ok=True)
-    base = CostModel.from_config(cfg)
+    base = CostModel.from_config(cfg, rates=rates)
     res = {"phase": view.phase, "lock_id": view.lock["lock_id"], "capital": cfg["account.initial_capital_usd"],
-           "costs": base.__dict__, "risk": RiskLimits.from_config(cfg).__dict__, "runs": [], "timing": {}}
+           "costs": base.describe(), "risk": RiskLimits.from_config(cfg).__dict__, "runs": [], "timing": {}}
     series = {}
     for tf in ("H1", "H4"):
         t0 = time.monotonic()
@@ -52,7 +51,7 @@ def run_reference(view, cfg, out: Path, random_seeds: int = 20, log=print) -> di
             t0 = time.monotonic()
             cm = base.stressed(k)
             if spot:
-                cm = replace(cm, swap_long_rate=0.0, swap_short_rate=0.0)
+                cm = cm.without_financing()
             e = _engine(ps, feats, strat, cfg, cm).run()
             m = metrics.compute(e)
             m.update({"tf": tf, "strategy": strat.name + ("_spot_no_swap" if spot else ""), "params": strat.params(), "cost_mult": k,

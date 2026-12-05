@@ -30,7 +30,7 @@ def _ticks(lo: float, hi: float, n: int = 5) -> list[float]:
     start = math.floor(lo / step) * step
     out, v = [], start
     while True:
-        out.append(round(v, 10))
+        out.append(round(v, 10) + 0.0)  # + 0.0 turns -0.0 into 0.0 (no "-0" tick)
         if v >= hi - step * 1e-9:
             return out
         v += step

@@ -1,0 +1,28 @@
+H1: 60261 bars
+H4: 16184 bars
+H4 buy_and_hold {} done
+H4 buy_and_hold {} done
+H1 pivot_breakout {'stop_atr': 2.0, 'max_bars': 5, 'longs': True, 'shorts': True, 'pivot_left_right': 5} done
+H4 pivot_breakout {'stop_atr': 2.0, 'max_bars': 5, 'longs': True, 'shorts': True, 'pivot_left_right': 5} done
+H4 pivot_breakout {'stop_atr': 2.0, 'max_bars': 5, 'longs': True, 'shorts': False, 'pivot_left_right': 5} done
+H1 random_entry {'seed': 0, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 1, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 2, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 3, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 4, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 5, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 6, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 7, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 8, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 9, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 10, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 11, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 12, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 13, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 14, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 15, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 16, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 17, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 18, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+H1 random_entry {'seed': 19, 'p': 0.02, 'stop_atr': 2.0, 'target_atr': 3.0, 'max_bars': 20} done
+[timeit] exit=0 wall=13.9s maxrss=43MB

@@ -104,6 +104,9 @@ urllib, tomllib, zoneinfo). Derleme gerektiren bağımlılık **yoktur**.
 
 | V0.3 `research` (221 test, M15+H1+H4 geliştirme verisi) | 28,5 sn, tepe RSS 110 MB |
 | V0.4 `backtest-ref` (49 backtest, H1 60k + H4 16k bar) | 13,5 sn, tepe RSS 41 MB |
+| V0.5 `backtest-ref` FRED swap ile | 13,9 sn, tepe RSS 43 MB |
+| V0.5 `discover` (163 aday × 1x + 2x maliyet, H1+H4) | 67,4 sn, tepe RSS 100 MB |
+| V0.5 `sync-fred` (DFF, 26.454 gözlem, 425 KB, tekrar çalıştırma) | 0,6 sn ağ dahil, tepe RSS 39 MB (tek ölçüm) |
 
 **Cihazda doğrulanmadı.** ARM telefonlarda sürelerin 3–10× uzun olması beklenebilir (tahmin,
 ölçüm değil). Cihazda: `sh scripts/install_termux.sh` → çıktıyı ve `var/env_probe_termux.json`

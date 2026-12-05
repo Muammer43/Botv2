@@ -53,11 +53,35 @@ quantile_conservative = 0.9
 commission_usd_per_oz_per_side = 0.035   # = 3.5 $ per 100 oz lot per side (7 $ round turn)
 slippage_usd_per_oz = 0.02               # fixed part, every market/stop fill
 slippage_atr_fraction = 0.01             # + 1 % of ATR(14) of the decision timeframe
-swap_long_annual_rate = 0.055            # financing charged on long notional, per night / 360
-swap_short_annual_rate = 0.015           # charged on short notional too (no credit assumed)
+swap_model = "rate_plus_markup"          # "rate_plus_markup" (FRED history, V0.5) | "fixed" (V0.4) | "none"
+swap_rate_series = "DFF"                 # FRED effective federal funds rate (main.py sync-fred), as-of previous day
+swap_rate_max_stale_days = 10            # older than this -> error, never an invented rate
+swap_long_markup = 0.025                 # long pays DFF + 2.5 % p.a. (broker markup; gold lease rate ignored)
+swap_short_markup = 0.015                # short pays 1.5 % - DFF p.a. ...
+swap_allow_credit = false                # ... floored at 0: a positive carry is never credited (conservative)
+swap_long_annual_rate = 0.055            # used only by swap_model = "fixed"
+swap_short_annual_rate = 0.015           # used only by swap_model = "fixed"
 swap_triple_weekday = 2                  # Wednesday (0 = Monday) counts 3 nights
 broker_leverage = 20.0                   # margin = notional / broker_leverage
 stop_out_margin_level = 0.5              # broker liquidates when equity < 50 % of used margin (applies to everything)
 
 [backtest]
 max_positions = 1                        # V0.4: one position per strategy, no pyramiding
+
+[gates]
+# Robustness gate (user-defined). V0.5 applies the in-sample subset to DEVELOPMENT data as a screen
+# only; walk-forward, DSR and validation-data checks are V0.6. Passing the screen is not evidence.
+profit_factor_min = 1.30
+expectancy_r_min = 0.15
+max_drawdown_pct_max = 15.0              # hard limit 20 % (absolute)
+sharpe_min = 1.0
+walk_forward_positive_min = 0.70         # V0.6
+dsr_min = 0.95                           # V0.6
+cost_stress_mult = 2.0                   # must stay positive at 2x costs
+min_trades = 50                          # added: fewer trades -> statistics meaningless
+
+[discovery]
+mode = "offline"                         # offline (default) | ai | hybrid (V0.7; LLM never needed)
+max_trials_per_run = 200                 # research budget: new (non-duplicate) trials per run
+max_trials_per_template = 12             # parameter variants of one idea
+max_seconds_per_run = 900

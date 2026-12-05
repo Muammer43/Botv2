@@ -93,8 +93,10 @@ V0.1 taslağındaki modül adları tek bir `qax/` Python paketi altında topland
 | `qax/data/providers` | `evtradelabs` (zip/klasör, güvenli okuma), `twelvedata` (stdlib istemci), `csv_provider` |
 | `qax/indicators` | SMA/EMA/RSI/ATR (akış + toplu), onaylı pivotlar (V0.1 prototiplerinden) |
 | `qax/research` | istatistik çekirdeği, geliştirme-fazı çerçevesi, analizler, bulgu kaydı (`research.db`), rapor + SVG |
-| `qax/backtest` | fiyat serisi, nedensel özellikler, maliyet modeli, olay sıralı motor + risk koruyucu, strateji arayüzü, metrikler, referans koşucu |
-| `main.py` | CLI: init-db, import-evtl, sync-td, crosscheck-td, fit-spread, quality-report, split-lock/verify, backup/restore, status |
+| `qax/backtest` | fiyat serisi, nedensel özellikler, maliyet modeli, faiz tablosu (`rates.py`, FRED as-of), olay sıralı motor + risk koruyucu, strateji arayüzü, metrikler, referans koşucu |
+| `qax/dsl` | (v0.5) beyaz listeli, tip denetimli, nedensel ifade dili (`expr.py`), Strategy DNA + mantık/içerik hash (`dna.py`), DNA → motor stratejisi (`strategy.py`) |
+| `qax/discovery` | (v0.5) araştırma aileleri A–L şablonları (`families.py`), offline üretici, bütçeli döngü + geliştirme taraması (`loop.py`), kalıcı deneme kaydı (`ledger.py`), rapor |
+| `main.py` | CLI: init-db, import-evtl, sync-td, crosscheck-td, fit-spread, quality-report, split-lock/verify, backup/restore, status, research, sync-fred, backtest-ref, discover, ledger |
 
 `bars` tablosu tek satırda bid OHLC (`bo..bc`), ask OHLC (`ao..ac`) veya mid OHLC (`mo..mc`) tutar;
 `basis` sütunu hangisinin dolu olduğunu CHECK kısıtıyla zorlar. Birincil anahtar (symbol, tf, ts).
@@ -176,6 +178,19 @@ quant-agent-x1/
   tek pozisyon, ters sinyal önce kapatır; swap 17:00 NY rollover başına (Çarşamba ×3); broker
   stop-out (özsermaye < kullanılan teminatın %50'si) her şeye uygulanır; al-tut **kıyası** risk
   koruyucusundan muaftır (ölçüt, işlem değildir). Maliyet varsayımları `config/default.toml [costs]`.
+- **v0.5.0 swap kararı (kullanıcı onayı: "Çöz ve başla"):** varsayılan `swap_model = "rate_plus_markup"`:
+  her rollover gecesi için FRED DFF'nin o geceden **önceki** son değeri r (as-of, 10 günden eskiyse
+  hata — faiz uydurulmaz); long `r + %2,5`, short `%1,5 − r`, sıfırın altı alacak yazılmaz
+  (`swap_allow_credit = false`, muhafazakâr). Altın kira oranı (lease) yok sayılır. 2× stres yalnızca
+  ödemeleri büyütür. Sabit oran modeli (`fixed`) ve finansmansız (`none`) seçenek olarak durur;
+  dataclass varsayılanı `fixed` kaldı → V0.4 regresyon hash'i değişmedi.
+- **v0.5.0 DSL kararları:** kurallar Python ifade sözdiziminin küçük bir alt kümesiyle yazılır,
+  `ast.parse(mode="eval")` ile ayrıştırılır (çalıştırılmaz), her düğüm beyaz listeyle denetlenip kendi
+  düğüm nesnelerimize derlenir; eval/exec yok. Gelecek okuyan operatör yoktur: `lag(x, k)` için k ≥ 1
+  sabit; tüm pencereler sabit tamsayı. Değerlendirme sütun bazlıdır ve her ilkel nedenseldir (önek
+  değişmezliği testi). Sinyal sütunları motora özellik olarak verilir ve `Context.feature` ile okunur
+  → backtest ve paper aynı yolu kullanır. DNA'da boyutlandırma/risk alanı **yoktur** (bilinmeyen alan
+  reddedilir); risk her zaman config/Risk Guardian'dan gelir.
 - Zorunlu testler (V0.4): batch=incremental, gelecek mum değişiminde geçmiş sinyal değişmez,
   eksik mum, çakışan stop/hedef, gap, komisyon, long/short PnL simetrisi, yeniden başlatma
   tutarlılığı, aynı veride bit-bit deterministik sonuç.

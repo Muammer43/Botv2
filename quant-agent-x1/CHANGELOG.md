@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 0.5.0 — 2026-12-05 — V0.5 Strategy Discovery (+ FRED swap)
+
+### Added
+- Financing: `qax/data/providers/fred.py` (keyless FRED CSV, size-limited, strict validation, missing
+  days skipped never filled), `market.db` migration 0002 `rates`, `qax/backtest/rates.py` (as-of
+  previous-day lookup, stale -> error), `main.py sync-fred [--file]`. Cost model `swap_model`
+  "rate_plus_markup" (default in config): long DFF + 2.5 %, short 1.5 % - DFF floored at 0; per-night
+  rates in the engine; "fixed" and "none" kept.
+- `qax/dsl/`: whitelisted, typed, causal expression language (no eval/exec; ~20 functions, 28
+  variables incl. sessions and day/Asia levels), Strategy DNA with logic/content hashes and tamper
+  check, DNA -> engine strategy via signal columns.
+- `qax/discovery/`: research families A-L as 20 templates (I, K, L disabled with reasons), offline
+  generator, budgeted loop on development data only with the in-sample gate screen, append-only
+  trial ledger (`research.db` migration 0002, SQL triggers), failed-idea archive, Turkish report.
+- `main.py discover`, `main.py ledger`; `[gates]` and `[discovery]` config sections; 111 new tests (53 of them parametrised DSL attack/invalid-input cases) in
+  `tests/v05/` (15/15 mutations caught after 3 tests were added); results in `reports/v0.5/`.
+
+### Changed
+- Reference backtests re-run with FRED swap (`reports/v0.5/backtest_ref_fred/`; V0.4 reports kept).
+- SVG ticks no longer print "-0".
+
+### Result
+- Buy-and-hold H4 2010-2020: -26.0 % (fixed 5.5 %) -> +3.7 % (FRED), spot +42.6 %.
+- Discovery: 163 new trials (20 ideas) + 3 retroactive V0.4 trials; **0 pass the development screen**;
+  median expectancy -0.062R (random-entry median -0.059R). No strategy candidate.
+
 ## 0.4.0 — 2026-12-05 — V0.4 Backtest Core
 
 ### Added

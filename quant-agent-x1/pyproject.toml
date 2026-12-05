@@ -1,6 +1,6 @@
 [project]
 name = "quant-agent-x1"
-version = "0.4.0"
+version = "0.5.0"
 description = "QUANT AGENT X1 PROFESSIONAL - autonomous strategy research and paper trading (V0.4: backtest core)"
 requires-python = ">=3.11"
 dependencies = ["tzdata"]  # core is standard-library only; tzdata for IANA zones where the OS lacks them

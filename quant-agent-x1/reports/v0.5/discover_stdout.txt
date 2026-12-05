@@ -1,0 +1,27 @@
+{
+ "budget": {
+  "families": null,
+  "max_seconds": 900.0,
+  "max_trials": 200,
+  "per_template": 12
+ },
+ "ledger": {
+  "discovery_runs": 1,
+  "failed_ideas": 163,
+  "independent_ideas": 20,
+  "strategies": 163,
+  "trials_development": 166,
+  "trials_total": 166
+ },
+ "lock_id": "58312e73fdac3488",
+ "passed_screen": 0,
+ "report": "reports/v0.5/DISCOVERY_DEV.md",
+ "run_id": 1,
+ "seconds": 66.8,
+ "seed": 0,
+ "stats": {
+  "legacy_trials_recorded": 3,
+  "new_trials": 163
+ },
+ "trials_this_run": 163
+}
