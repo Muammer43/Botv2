@@ -2,9 +2,10 @@
 
 Otonom strateji araştırma ve paper trading sistemi (XAU/USD, Android/Termux hedefli).
 
-**Mevcut sürüm: 0.1.1 — V0.1 Source Code Intelligence + geçmiş veri denetimi.** Bu sürümde çalışan bir işlem botu,
-strateji, backtest motoru veya web terminali **yoktur**. V0.1 teslimatı: kaynak inceleme
-belgeleri, mimari, yol haritası, uyumluluk probları ve testli teknik prototipler.
+**Mevcut sürüm: 0.2.0 — V0.2 Data Intelligence Foundation.** Veri katmanı çalışır durumda:
+geçmiş veri içe aktarma, Twelve Data senkronu, doğrulama, piyasa takvimi, spread modeli, kalite
+raporu, kilitli veri bölünmesi, yedek/geri yükleme. Bu sürümde hâlâ **işlem botu, strateji,
+backtest motoru veya web terminali yoktur.** Paper sermaye: 10.000 $.
 
 ## Belgeler
 
@@ -18,8 +19,25 @@ belgeleri, mimari, yol haritası, uyumluluk probları ve testli teknik prototipl
 | `docs/DEPENDENCY_MATRIX.md`, `docs/LICENSE_REVIEW.md`, `THIRD_PARTY_NOTICES.md` | Bağımlılık ve lisans |
 | `reports/v0.1/V0.1_TEST_REPORT.md` | Gerçek test sonuçları |
 | `reports/v0.2-pre/DATA_INTAKE_REPORT.md` | EV Trading Labs geçmiş veri denetimi ve kaynak kararı |
+| `reports/v0.2/V0.2_TEST_REPORT.md` | V0.2 test ve gerçek veri sonuçları |
 
-## Hızlı kontrol
+## V0.2 kullanım
+
+```bash
+cd quant-agent-x1
+python3 -m pip install -r requirements.txt pytest
+cp .env.example .env && chmod 600 .env          # TWELVEDATA_API_KEY ekleyin
+python3 -m pytest tests/                        # ağ gerekmez
+python3 main.py import-evtl evtradelabs-data-2026-12-05.zip
+python3 main.py sync-td                          # 2026-12-02 → son kapanmış mum
+python3 main.py fit-spread && python3 main.py quality-report
+python3 main.py split-verify                     # config/data_split.lock.json ile karşılaştırır
+python3 main.py backup && python3 main.py status
+```
+
+Termux: `sh scripts/install_termux.sh` (önce okuyun; cihazda henüz doğrulanmadı).
+
+## V0.1 kontrolleri
 
 ```bash
 cd quant-agent-x1

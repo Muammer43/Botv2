@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 0.2.0 — 2026-12-05 — V0.2 Data Intelligence Foundation
+
+### Added
+- `qax/` package: config (10,000 USD paper capital), secrets/.env, redacting logs, SQLite WAL
+  connection, checksummed forward-only migrations, verified backup/restore.
+- Market data layer: Bar model, validation (reject/flag, never repair), DST-aware historical XAU
+  calendar (era 1/2, closures, Good Friday, US holidays), idempotent MarketStore with conflict log
+  and outlier flags, M15 → H1/H4 resampling without look-ahead, bar finality clock.
+- Providers: EV Trading Labs archive reader (zip in place, traversal/symlink/size checks),
+  Twelve Data stdlib client (rate limit, retry/backoff, backward paging, forming-bar filter,
+  key never logged), CSV import.
+- Hourly spread model for mid-only live data; quality report; Twelve Data vs EV cross-check;
+  write-once data split lock with fingerprints and phase-limited `DataView`, audited final-test access.
+- `main.py` CLI, `scripts/install_termux.sh` (manual), `tools/data_audit/compare_derived_h1.py`.
+- 46 new tests in `tests/v02/`; real-data results in `reports/v0.2/`.
+- `config/data_split.lock.json` (lock id 58312e73fdac3488).
+
+### Fixed
+- Log redaction left the token of `Authorization: Bearer <token>` visible (found by a new test).
+- Calendar treated the Thursday-evening session before Good Friday as open (found by the real-data quality report).
+
 ## 0.1.1 — 2026-12-05 — Historical data intake (pre-V0.2)
 
 ### Added

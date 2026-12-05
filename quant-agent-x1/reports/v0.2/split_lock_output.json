@@ -1,0 +1,42 @@
+{
+ "lock_id": "58312e73fdac3488",
+ "note": "Boundaries are bar-open times in UTC; start inclusive, end exclusive.",
+ "path": "/home/user/Botv2/quant-agent-x1/config/data_split.lock.json",
+ "segments": {
+  "development": {
+   "end": "2020-02-13",
+   "first": "2010-01-01T00:00+00:00",
+   "last": "2020-02-12T23:45+00:00",
+   "rows": 241201,
+   "sha256": "0454ca9dcec06fa16ab478fe676ecf9f038ec41db02617a2c90baed8b09d27e7",
+   "share_pct": 59.99,
+   "start": "2010-01-01"
+  },
+  "final_test": {
+   "end": "2026-12-02",
+   "first": "2023-07-10T00:00+00:00",
+   "last": "2026-12-01T23:45+00:00",
+   "rows": 80440,
+   "sha256": "72f84eee775bfe6a3acfbbb3807b5546d896a02d440b9dadacf826e17d98fcf3",
+   "share_pct": 20.01,
+   "start": "2023-07-10"
+  },
+  "forward": {
+   "end": null,
+   "start": "2026-12-02"
+  },
+  "validation": {
+   "end": "2023-07-10",
+   "first": "2020-02-13T00:00+00:00",
+   "last": "2023-07-09T23:45+00:00",
+   "rows": 80415,
+   "sha256": "972efd5b4308ed3ddc37a35c6d531849d489faa2b14a915a8a57b4e6e7826232",
+   "share_pct": 20.0,
+   "start": "2020-02-13"
+  }
+ },
+ "status": "created",
+ "symbol": "XAUUSD",
+ "tf": "M15",
+ "version": 1
+}

@@ -5,6 +5,8 @@ __pycache__/
 venv/
 data/raw/
 *.db
+var/
+config/local.toml
 *.db-wal
 *.db-shm
 backups/

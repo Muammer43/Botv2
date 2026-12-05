@@ -1,0 +1,7 @@
+load M15: 402328 bars in 1.97s
+resample H1: 100644 bars in 0.52s; full buckets 100517 (99.9%); last 2026-12-04T21:00+00:00 basis=mid
+resample H4: 27096 bars in 0.56s; full buckets 22122 (81.6%); last 2026-12-04T16:00+00:00 basis=mid
+peak RSS MB: 364.0
+backup: 0.27s rows={'bar_issues': 640, 'bars': 402328, 'crosschecks': 1, 'ingest_runs': 3, 'provider_fetch_log': 2, 'schema_version': 1, 'spread_model': 24, 'system_events': 0}
+restore: 0.19s integrity=ok bars=402328
+streaming H1 from DB: 100644 bars 2.13s peak RSS 21 MB

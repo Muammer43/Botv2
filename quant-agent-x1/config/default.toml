@@ -1,0 +1,48 @@
+# QUANT AGENT X1 - default configuration. Override in config/local.toml (not committed).
+# All values are starting test settings, not performance guarantees.
+
+[project]
+timezone_display = "Europe/Istanbul"   # storage is always UTC
+data_dir = "var"                       # databases, logs, backups (git-ignored)
+
+[market]
+symbol = "XAUUSD"
+base_timeframe = "M15"                 # canonical stored timeframe; H1/H4 are derived
+research_timeframes = ["M15", "H1", "H4"]
+
+[instrument.XAUUSD]
+contract_size_oz = 100.0               # 1 standard lot
+unit_step_oz = 1.0                     # smallest tradable step (0.01 lot)
+min_units_oz = 1.0
+price_tick = 0.01
+
+[account]
+initial_capital_usd = 10000.0
+mode = "paper"                         # real-money brokers are out of scope
+
+[risk]
+risk_per_trade = 0.005
+max_open_risk = 0.015
+daily_loss_limit = 0.02
+weekly_loss_limit = 0.04
+hard_drawdown_stop = 0.15
+max_effective_leverage = 2.0
+
+[data]
+history_source = "evtradelabs"         # 2010-01-01 -> 2026-12-01 (bid+ask)
+live_source = "twelvedata"             # 2026-12-02 -> now (mid; spread modelled)
+final_grace_seconds = 60               # a bar is final this long after its close time
+max_live_staleness_minutes = 45        # trading-unsafe if the newest final bar is older (market open)
+outlier_robust_z = 20.0                # flag (not reject) moves larger than this
+
+[twelvedata]
+symbol = "XAU/USD"
+requests_per_minute = 8
+max_retries = 4
+timeout_seconds = 30
+page_size = 5000
+
+[spread_model]
+lookback_days = 365
+quantile_normal = 0.5
+quantile_conservative = 0.9

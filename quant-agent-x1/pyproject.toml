@@ -1,9 +1,9 @@
 [project]
 name = "quant-agent-x1"
-version = "0.1.1"
-description = "QUANT AGENT X1 PROFESSIONAL - autonomous strategy research and paper trading (V0.1: source intelligence stage)"
+version = "0.2.0"
+description = "QUANT AGENT X1 PROFESSIONAL - autonomous strategy research and paper trading (V0.2: data intelligence foundation)"
 requires-python = ">=3.11"
-dependencies = []  # V0.1: core prototypes are standard-library only
+dependencies = ["tzdata"]  # core is standard-library only; tzdata for IANA zones where the OS lacks them
 
 [project.optional-dependencies]
 accel = ["numpy>=1.26", "TA-Lib>=0.8"]

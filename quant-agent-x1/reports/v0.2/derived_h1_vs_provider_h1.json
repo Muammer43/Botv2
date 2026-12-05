@@ -1,0 +1,32 @@
+{
+ "provider_h1": 100576,
+ "derived_h1": 100576,
+ "common": 100576,
+ "only_provider": 0,
+ "only_derived": 0,
+ "bars_with_any_mismatch": 0,
+ "mismatch_per_field": {
+  "bo": 0,
+  "bh": 0,
+  "bl": 0,
+  "bc": 0,
+  "ao": 0,
+  "ah": 0,
+  "al": 0,
+  "ac": 0
+ },
+ "max_abs_diff": {
+  "bo": 0.0,
+  "bh": 0.0,
+  "bl": 0.0,
+  "bc": 0.0,
+  "ao": 0.0,
+  "ah": 0.0,
+  "al": 0.0,
+  "ac": 0.0
+ },
+ "derived_from_partial_buckets": 127,
+ "only_provider_examples": [],
+ "only_derived_examples": [],
+ "mismatch_examples": []
+}

@@ -1,0 +1,29 @@
+{
+ "abs_diff_close": {
+  "max": 16.8281,
+  "median": 0.9037,
+  "p95": 3.6631
+ },
+ "abs_diff_high": {
+  "max": 10.6777,
+  "median": 0.5662,
+  "p95": 2.2591
+ },
+ "abs_diff_low": {
+  "max": 31.5297,
+  "median": 0.5547,
+  "p95": 2.3459
+ },
+ "abs_diff_open": {
+  "max": 35.6192,
+  "median": 1.0259,
+  "p95": 4.0249
+ },
+ "close_return_corr": 0.9363,
+ "common": 993,
+ "only_other": 19,
+ "only_reference": 0,
+ "other_bars": 1012,
+ "reference_bars": 993,
+ "twelvedata_rejected_closed_market_or_invalid": 428
+}

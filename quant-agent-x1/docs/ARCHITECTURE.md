@@ -81,6 +81,21 @@ Backtest dolum kuralı: long giriş/short çıkış **ask**, short giriş/long �
 stop/hedef tetiklemesi ilgili tarafın high/low'u ile. TD dönemi için aynı kural modellenmiş
 bid/ask ile uygulanır ve raporlarda "modellenmiş spread" olarak işaretlenir.
 
+## 3b. Uygulama düzeni (v0.2.0)
+
+V0.1 taslağındaki modül adları tek bir `qax/` Python paketi altında toplandı (sapma; işlev aynı):
+
+| Paket | İçerik |
+|---|---|
+| `qax/core` | config (TOML, doğrulamalı), timeutil (UTC ms), secrets (.env), logging (redaksiyon), errors |
+| `qax/database` | bağlantı (WAL), ileri-yönlü checksum'lı migration, yedek/geri yükleme |
+| `qax/data` | Bar, doğrulama, takvim, MarketStore (tek yazar), resample, clock, spread modeli, split kilidi/DataView, kalite raporu, çapraz kontrol, senkron |
+| `qax/data/providers` | `evtradelabs` (zip/klasör, güvenli okuma), `twelvedata` (stdlib istemci), `csv_provider` |
+| `main.py` | CLI: init-db, import-evtl, sync-td, crosscheck-td, fit-spread, quality-report, split-lock/verify, backup/restore, status |
+
+`bars` tablosu tek satırda bid OHLC (`bo..bc`), ask OHLC (`ao..ac`) veya mid OHLC (`mo..mc`) tutar;
+`basis` sütunu hangisinin dolu olduğunu CHECK kısıtıyla zorlar. Birincil anahtar (symbol, tf, ts).
+
 ## 4. Zaman, mum ve piyasa takvimi
 
 - **Mum durumu:** Bir mum yalnızca `now_utc >= ts_close + provider_grace` olduğunda `final`.
@@ -135,15 +150,14 @@ quant-agent-x1/
   ve saate göre tablo; hafta açılışı/haber saatlerinde genişleme), **komisyon** (lot başı),
   **slippage** (sabit + ATR oranı), **swap** (gece taşıma, Çarşamba ×3, long/short ayrı oran).
 - Teminat: `notional / leverage_broker`; efektif kaldıraç = toplam notional / equity.
-- **Kritik V0.1 hesabı (kullanıcı kararı gerektirir):** Altın ≈ 3.790 $/oz (Twelve Data,
-  2026-12-05). 1.000 $ sermaye ve **2× efektif kaldıraç** sınırı → en fazla ~2.000 $ notional ≈
-  **0.53 oz**. Gerçek CFD brokerlarında tipik minimum 0.01 lot = **1 oz** (≈3.790 $, ≈3.8×
-  kaldıraç). Yani varsayılan ayarlarla **gerçekçi bir broker minimum lotu bile risk kuralını
-  ihlal eder.** Seçenekler: (a) paper hesapta kesirli birim (örn. 0.01 oz adım) — gerçek brokera
-  aktarılamayabileceği raporlanır; (b) başlangıç sermayesini artırmak; (c) kaldıraç sınırını
-  gevşetmek (önerilmez). Varsayılan öneri: (a) + açık uyarı. Ayrıca %0.5 risk = 5 $; 15m
-  ATR tabanlı bir stop ~5–10 $/oz ise pozisyon ~0.5–1 oz olur — boyut kuralı her zaman **aşağı
-  yuvarlar**, minimum birim risk bütçesini aşıyorsa işlem **açılmaz**.
+- **Sermaye kararı (v0.2.0, kullanıcı):** başlangıç sermayesi **10.000 $**. Altın ≈ 3.790 $/oz ile
+  2× efektif kaldıraç → en fazla ~20.000 $ notional ≈ **5,3 oz**; %0,5 risk = **50 $**. 1 oz adım
+  (0.01 lot) ile gerçekçi boyutlama mümkün; V0.1'deki "minimum lot risk kuralını ihlal eder"
+  çatışması bu kararla çözüldü. Boyut kuralı yine her zaman **aşağı yuvarlar**; minimum birim
+  risk bütçesini aşıyorsa işlem **açılmaz**. (`config/default.toml` → `[account]`, `[instrument.XAUUSD]`.)
+- **Spread kaynağı:** geçmişte gerçek bid/ask (EV); canlı dönemde Twelve Data yalnızca mid verdiği
+  için UTC saatine göre spread modeli (son 365 gün, medyan ve %90 kantil; paper dolumlarında
+  varsayılan muhafazakâr %90). Bkz. `qax/data/spread_model.py`.
 
 ## 7. Backtest motoru (tek çekirdek, backtest = paper)
 

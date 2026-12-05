@@ -1,0 +1,132 @@
+{
+ "from": "2025-12-02T00:00+00:00",
+ "hours": {
+  "0": {
+   "n": 1032,
+   "q_conservative": 0.95,
+   "q_normal": 0.725
+  },
+  "1": {
+   "n": 1032,
+   "q_conservative": 0.94,
+   "q_normal": 0.71
+  },
+  "2": {
+   "n": 1032,
+   "q_conservative": 0.9,
+   "q_normal": 0.71
+  },
+  "3": {
+   "n": 1032,
+   "q_conservative": 0.87,
+   "q_normal": 0.71
+  },
+  "4": {
+   "n": 1032,
+   "q_conservative": 0.85,
+   "q_normal": 0.71
+  },
+  "5": {
+   "n": 1032,
+   "q_conservative": 0.86,
+   "q_normal": 0.71
+  },
+  "6": {
+   "n": 1032,
+   "q_conservative": 0.84,
+   "q_normal": 0.64
+  },
+  "7": {
+   "n": 1032,
+   "q_conservative": 0.8,
+   "q_normal": 0.58
+  },
+  "8": {
+   "n": 1032,
+   "q_conservative": 0.829,
+   "q_normal": 0.58
+  },
+  "9": {
+   "n": 1032,
+   "q_conservative": 0.83,
+   "q_normal": 0.58
+  },
+  "10": {
+   "n": 1032,
+   "q_conservative": 0.83,
+   "q_normal": 0.58
+  },
+  "11": {
+   "n": 1032,
+   "q_conservative": 0.83,
+   "q_normal": 0.58
+  },
+  "12": {
+   "n": 1032,
+   "q_conservative": 1.0,
+   "q_normal": 0.6
+  },
+  "13": {
+   "n": 1032,
+   "q_conservative": 1.07,
+   "q_normal": 0.63
+  },
+  "14": {
+   "n": 1032,
+   "q_conservative": 0.89,
+   "q_normal": 0.62
+  },
+  "15": {
+   "n": 1032,
+   "q_conservative": 0.84,
+   "q_normal": 0.61
+  },
+  "16": {
+   "n": 1032,
+   "q_conservative": 0.83,
+   "q_normal": 0.61
+  },
+  "17": {
+   "n": 1024,
+   "q_conservative": 0.84,
+   "q_normal": 0.61
+  },
+  "18": {
+   "n": 1019,
+   "q_conservative": 0.83,
+   "q_normal": 0.6
+  },
+  "19": {
+   "n": 1005,
+   "q_conservative": 0.806,
+   "q_normal": 0.63
+  },
+  "20": {
+   "n": 996,
+   "q_conservative": 1.25,
+   "q_normal": 0.67
+  },
+  "21": {
+   "n": 332,
+   "q_conservative": 1.775,
+   "q_normal": 0.7
+  },
+  "22": {
+   "n": 676,
+   "q_conservative": 1.605,
+   "q_normal": 0.79
+  },
+  "23": {
+   "n": 1032,
+   "q_conservative": 1.03,
+   "q_normal": 0.75
+  }
+ },
+ "model_id": "sp-2a9b6959cc90",
+ "oos_last_30d_with_model_fitted_before": {
+  "exceed_conservative_pct": 0.2,
+  "exceed_normal_pct": 3.85,
+  "n": 2001
+ },
+ "to": "2026-12-01T23:45+00:00"
+}

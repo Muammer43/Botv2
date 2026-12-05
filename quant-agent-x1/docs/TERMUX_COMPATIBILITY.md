@@ -88,3 +88,20 @@ pip install starlette uvicorn httpx
 
 Üretilen `env_probe_termux.json` ve pytest çıktısı geri gönderildiğinde bu belge
 "Doğrulandı (cihaz)" sütunuyla güncellenecektir.
+
+## 6. V0.2 durumu (0.2.0)
+
+V0.2 veri katmanı yalnızca standart kütüphane + `tzdata` kullanır (sqlite3, zipfile, gzip, json,
+urllib, tomllib, zoneinfo). Derleme gerektiren bağımlılık **yoktur**.
+
+| Ölçüm (geliştirme konteyneri, x86-64 Linux, Python 3.13) | Değer |
+|---|---|
+| EV arşivi içe aktarma (402.056 M15 bar, zip'ten doğrudan) | 5,5 sn; tekrar içe aktarma 6,4 sn, tepe RSS ≈ 66 MB |
+| `market.db` boyutu | 52 MB |
+| H1 akışlı türetme (DB'den) | 2,1 sn, tepe RSS 21 MB |
+| Tüm M15'i belleğe Bar nesnesi olarak yükleme | 2,0 sn, tepe RSS 364 MB (kaçınılmalı; akışlı API kullanılır) |
+| Yedek / geri yükleme (52 MB) | 0,27 sn / 0,19 sn, integrity ok |
+
+**Cihazda doğrulanmadı.** ARM telefonlarda sürelerin 3–10× uzun olması beklenebilir (tahmin,
+ölçüm değil). Cihazda: `sh scripts/install_termux.sh` → çıktıyı ve `var/env_probe_termux.json`
+dosyasını gönderin.
