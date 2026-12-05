@@ -59,19 +59,33 @@ Yazma çakışmasını azaltmak için **3 dosya**, her birinin tek yazıcı sür
 - Zaman damgaları: `INTEGER` epoch ms **UTC**. Gösterim katmanında Europe/Istanbul.
 - `bars` birincil anahtar `(symbol, timeframe, ts_open)`; `ts_close`, `source`, `fetched_at`,
   `status` (`final` / `forming` / `indicative` / `rejected`), fiyatlar `REAL`.
-- **Tekrar saklama yok:** Kanonik veri 15m (+ varsa 5m). 1h/4h, belgelenmiş çapa (UTC 00:00)
-  ile deterministik olarak türetilir; sağlayıcının kendi 1h verisi yalnızca çapraz doğrulama için
-  örneklenir (tam kopya tutulmaz). Feature'lar diske yazılmaz; süreç içi önbellek.
+- **Tekrar saklama yok:** Kanonik veri 15m bid+ask (`bars` tablosunda `bo,bh,bl,bc,ao,ah,al,ac`).
+  1h/4h, belgelenmiş çapa (UTC 00:00) ile deterministik olarak türetilir (EV H1 dosyasının M15
+  toplamıyla birebir aynı olduğu doğrulandı); sağlayıcının kendi 1h verisi yalnızca çapraz
+  doğrulama için örneklenir. Feature'lar diske yazılmaz; süreç içi önbellek.
 - Migration: `database/migrations/NNNN_*.sql` + `schema_version` tablosu; her migration test edilir.
 - Yedekleme: SQLite `backup` API ile tutarlı anlık kopya → `backups/YYYYMMDD/`; geri yükleme testi
   otomatik. Ham piyasa verisi isteğe bağlı (yeniden indirilebilir, lisans kısıtı).
 - Karar kaydı: `decisions.prev_hash` + `hash = sha256(prev_hash || canonical_json(row))`
   (ai-hedge-fund ledger fikri). Doğrulama komutu zinciri baştan sona kontrol eder.
 
+## 3a. Veri kaynakları (v0.1.1 kararı)
+
+| Dönem | Kaynak | Fiyat tabanı | Not |
+|---|---|---|---|
+| 2010-01-01 → 2026-12-01 | EV Trading Labs M15 (kullanıcı arşivi) | **bid + ask OHLC** | Ana geçmiş kaynak; gerçek spread geçmişi |
+| 2026-12-02 → canlı | Twelve Data 15min | mid (spread yok) | bid/ask = mid ± modellenmiş yarım spread (EV'den saat+volatilite bazlı) |
+| İsteğe bağlı | EV arşivinin yeni sürümleri | bid + ask | Kullanıcı yeni arşiv verirse TD verisinin yerini alır, fark raporlanır |
+
+Backtest dolum kuralı: long giriş/short çıkış **ask**, short giriş/long çıkış **bid** üzerinden;
+stop/hedef tetiklemesi ilgili tarafın high/low'u ile. TD dönemi için aynı kural modellenmiş
+bid/ask ile uygulanır ve raporlarda "modellenmiş spread" olarak işaretlenir.
+
 ## 4. Zaman, mum ve piyasa takvimi
 
 - **Mum durumu:** Bir mum yalnızca `now_utc >= ts_close + provider_grace` olduğunda `final`.
   V0.1 ölçümü: Twelve Data hâlâ oluşan mumu döndürüyor → bu filtre zorunlu.
+- **Takvim tarihseldir:** EV verisinde 2010–2011'de haftalık açılış NY 17:00, sonrasında 18:00.
 - **XAU/USD işlem haftası:** Pazar ~22:00/23:00 UTC açılış → Cuma ~21:00/22:00 UTC kapanış,
   her gün New York 17:00–18:00 bakım arası (UTC karşılığı DST'ye göre değişir). Takvim New York
   saatine göre tanımlanıp UTC'ye `zoneinfo` ile çevrilir; tatiller ve erken kapanışlar
@@ -147,9 +161,11 @@ quant-agent-x1/
 ## 8. Veri bölünmesi ve doğrulama protokolü
 
 - Kronolojik: **%60 geliştirme / %20 doğrulama / %20 kilitli nihai test.** Sınır tarihleri
-  veri indirildikten sonra, **araştırmadan önce** hesaplanıp `config/data_split.lock.json`'a
-  veri parmak izi (sha256) ile yazılır ve git'e commitlenir. Twelve Data XAU/USD intraday
-  verisi 2020-01-24'te başladığı için aralık ≈ 2020-01-24 → son kapanmış mum.
+  **araştırmadan önce** hesaplanıp `config/data_split.lock.json`'a veri parmak izi (sha256) ile
+  yazılır ve git'e commitlenir. Geçmiş veri EV Trading Labs (2010-01-01 → 2026-12-01); bar
+  sayısına göre öneri: geliştirme 2010-01-01→2020-02-13, doğrulama →2023-07-10, kilitli test
+  →2026-12-01; 2026-12-02 sonrası forward (Twelve Data + paper). Bkz.
+  `reports/v0.2-pre/DATA_INTAKE_REPORT.md`.
 - Araştırma ve keşif kodu veriye yalnızca `DataView(phase="development")` ile erişir; bu nesne
   bitiş tarihini zorla keser (test: kilitli döneme erişim denemesi exception).
 - Geliştirme içinde walk-forward (genişleyen/kayan pencere), örtüşen etiketler için purge,

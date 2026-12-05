@@ -282,3 +282,12 @@ Planlanan katkılar ve geçici çözüm:
   saklamada fiyatlar normalize edilmeli (örn. 0.01'e yuvarlama kararı V0.2'de).
 - `start_date` + `outputsize` birlikte kullanıldığında en eski değil **en yeni** N bar dönüyor →
   sayfalama `end_date` ile geriye doğru yapılmalı.
+
+---
+
+## 9. EV Trading Labs XAUUSD geçmiş verisi (kullanıcı tarafından sağlandı, v0.1.1)
+
+Ayrıntı: `reports/v0.2-pre/DATA_INTAKE_REPORT.md`. Özet: 2010-01-01 → 2026-12-01 M15/H1,
+**bid ve ask OHLC ayrı**; 402.056 M15 barda 0 geçersiz OHLC, 0 tekrar, 0 negatif spread; H1
+M15'ten birebir türetilmiş; Twelve Data ile 2022'de getiri korelasyonu 0.9992 (TD ≈ EV mid).
+**Karar: geçmiş için ana kaynak EV Trading Labs, güncel/canlı için Twelve Data.**

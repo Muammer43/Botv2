@@ -1,6 +1,6 @@
 # THIRD_PARTY_NOTICES
 
-QUANT AGENT X1 PROFESSIONAL — sürüm 0.1.0
+QUANT AGENT X1 PROFESSIONAL — sürüm 0.1.1
 
 ## Durum (V0.1)
 
@@ -17,6 +17,12 @@ Bu depodaki kod (prototipler, scriptler, testler) sıfırdan yazılmıştır. A�
 | FinRobot | Apache License 2.0 (NOTICE dosyası ile) | Copyright © 2024-2026 AI4Finance Foundation. "FinRobot" ve "AI4Finance" AI4Finance Foundation'ın ticari markalarıdır. | Mimari fikir referansı |
 | ta-lib-python | BSD 2-Clause | Copyright (C) 2012-2013 Silfur Capital, LLC | Opsiyonel çalışma zamanı bağımlılığı ve test referansı (kod kopyalanmadı) |
 | TA-Lib (C) | BSD 3-Clause | TA-Lib contributors | ta-lib-python aracılığıyla, opsiyonel |
+
+## Veri
+
+- **Historical XAUUSD data: EV Trading Labs** (https://evtradelabs.com/data) — "Free use with
+  attribution to EV Trading Labs". Ham veri bu depoyla dağıtılmaz.
+- **Live/recent XAU/USD data: Twelve Data** — kullanıcının API planı ve kullanım şartları geçerlidir.
 
 ## Çalışma zamanı bağımlılıkları (opsiyonel, kurulursa)
 

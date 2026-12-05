@@ -27,6 +27,11 @@ ikisi de aşağıdaki tüm kaynaklarla uyumlu).
 
 ## Veri ve servis koşulları (lisans dışı ama bağlayıcı)
 
+- **EV Trading Labs XAUUSD verisi** (manifest: `"Free use with attribution to EV Trading Labs"`,
+  kaynak evtradelabs.com/data): kullanım serbest, **atıf zorunlu** → `THIRD_PARTY_NOTICES.md` ve
+  web terminalinin veri kaynağı alanında "Geçmiş veri: EV Trading Labs" gösterilecek. Ham veri
+  repo'ya konmaz (yeniden dağıtım koşulu manifestte açık değil).
+
 - **Twelve Data:** API kullanım koşulları veri yeniden dağıtımını kısıtlayabilir. Bot verileri
   yalnızca yerelde saklar; repo'ya veya yedek paketine ham piyasa verisi **konmayacak**
   (V0.2'de `.gitignore` ve yedekleme kapsamı buna göre).

@@ -2,7 +2,7 @@
 
 Otonom strateji araştırma ve paper trading sistemi (XAU/USD, Android/Termux hedefli).
 
-**Mevcut sürüm: 0.1.0 — V0.1 Source Code Intelligence.** Bu sürümde çalışan bir işlem botu,
+**Mevcut sürüm: 0.1.1 — V0.1 Source Code Intelligence + geçmiş veri denetimi.** Bu sürümde çalışan bir işlem botu,
 strateji, backtest motoru veya web terminali **yoktur**. V0.1 teslimatı: kaynak inceleme
 belgeleri, mimari, yol haritası, uyumluluk probları ve testli teknik prototipler.
 
@@ -17,6 +17,7 @@ belgeleri, mimari, yol haritası, uyumluluk probları ve testli teknik prototipl
 | `docs/TERMUX_COMPATIBILITY.md` | Doğrulanmış / doğrulanmamış uyumluluk |
 | `docs/DEPENDENCY_MATRIX.md`, `docs/LICENSE_REVIEW.md`, `THIRD_PARTY_NOTICES.md` | Bağımlılık ve lisans |
 | `reports/v0.1/V0.1_TEST_REPORT.md` | Gerçek test sonuçları |
+| `reports/v0.2-pre/DATA_INTAKE_REPORT.md` | EV Trading Labs geçmiş veri denetimi ve kaynak kararı |
 
 ## Hızlı kontrol
 
@@ -34,3 +35,11 @@ yapmaz. Termux cihaz sonucu için: `python3 scripts/termux_compat_check.py --jso
 
 Paper trading amaçlıdır; gerçek emir gönderen broker entegrasyonu kapsam dışıdır. Kârlılık
 garanti edilmez; doğrulanmış avantaj yoksa sistem işlem açmadan bekleyecek şekilde tasarlanır.
+
+## Veri kaynakları
+
+- Geçmiş (2010-01-01 → 2026-12-01): **EV Trading Labs** XAUUSD M15 bid/ask — "Free use with attribution to EV Trading Labs".
+- Güncel/canlı (2026-12-02 →): **Twelve Data**.
+
+Ham veri depoya konmaz. Denetimi yeniden çalıştırmak için arşivi bir klasöre açıp:
+`python3 -I tools/data_audit/evtradelabs_audit.py <klasör> --json reports/v0.2-pre/evtradelabs_audit.json`
