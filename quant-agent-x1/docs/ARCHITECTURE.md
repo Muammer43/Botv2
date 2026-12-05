@@ -93,6 +93,7 @@ V0.1 taslağındaki modül adları tek bir `qax/` Python paketi altında topland
 | `qax/data/providers` | `evtradelabs` (zip/klasör, güvenli okuma), `twelvedata` (stdlib istemci), `csv_provider` |
 | `qax/indicators` | SMA/EMA/RSI/ATR (akış + toplu), onaylı pivotlar (V0.1 prototiplerinden) |
 | `qax/research` | istatistik çekirdeği, geliştirme-fazı çerçevesi, analizler, bulgu kaydı (`research.db`), rapor + SVG |
+| `qax/backtest` | fiyat serisi, nedensel özellikler, maliyet modeli, olay sıralı motor + risk koruyucu, strateji arayüzü, metrikler, referans koşucu |
 | `main.py` | CLI: init-db, import-evtl, sync-td, crosscheck-td, fit-spread, quality-report, split-lock/verify, backup/restore, status |
 
 `bars` tablosu tek satırda bid OHLC (`bo..bc`), ask OHLC (`ao..ac`) veya mid OHLC (`mo..mc`) tutar;
@@ -170,6 +171,11 @@ quant-agent-x1/
   Stop ötesine gap → açılış fiyatından (kötü) dolum. Limit emirleri fiyat **içinden geçerse**
   dolar (dokunma yetmez).
 - Dönem sonu açık pozisyon son kapanışta **maliyetli** kapatılır ve raporda ayrı gösterilir.
+- **v0.4.0 uygulama kararları:** strateji yalnızca `Context` üzerinden geçmişi okur (negatif gecikme →
+  `LookAheadError`), boyutlandırmaz, G/Ç yapmaz; stop/hedef dolum fiyatına göre mesafe olarak verilir;
+  tek pozisyon, ters sinyal önce kapatır; swap 17:00 NY rollover başına (Çarşamba ×3); broker
+  stop-out (özsermaye < kullanılan teminatın %50'si) her şeye uygulanır; al-tut **kıyası** risk
+  koruyucusundan muaftır (ölçüt, işlem değildir). Maliyet varsayımları `config/default.toml [costs]`.
 - Zorunlu testler (V0.4): batch=incremental, gelecek mum değişiminde geçmiş sinyal değişmez,
   eksik mum, çakışan stop/hedef, gap, komisyon, long/short PnL simetrisi, yeniden başlatma
   tutarlılığı, aynı veride bit-bit deterministik sonuç.

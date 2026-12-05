@@ -1,0 +1,3006 @@
+{
+ "capital": 10000.0,
+ "costs": {
+  "broker_leverage": 20.0,
+  "commission_per_oz_side": 0.035,
+  "slippage_atr_fraction": 0.01,
+  "slippage_per_oz": 0.02,
+  "spread_mult": 1.0,
+  "stop_out_level": 0.5,
+  "swap_long_rate": 0.055,
+  "swap_short_rate": 0.015,
+  "swap_triple_weekday": 2
+ },
+ "lock_id": "58312e73fdac3488",
+ "phase": "development",
+ "risk": {
+  "daily_loss_limit": 0.02,
+  "hard_drawdown_stop": 0.15,
+  "max_effective_leverage": 2.0,
+  "max_open_risk": 0.015,
+  "risk_per_trade": 0.005,
+  "weekly_loss_limit": 0.04
+ },
+ "runs": [
+  {
+   "avg_bars_held": 16183.0,
+   "avg_loss": -2601.6724056963267,
+   "avg_mae_r": null,
+   "avg_mfe_r": null,
+   "avg_win": null,
+   "bars": 16184,
+   "cagr_pct": -2.9348577763675388,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 0.6300000000000001,
+    "gross_pnl": 4257.539999999999,
+    "net_pnl": -2601.6724056963267,
+    "slippage": 0.9121288213265162,
+    "spread_cost_est": 4.3649999999991,
+    "swap": 6857.670276874999
+   },
+   "exit_reasons": {
+    "end_of_data": 1
+   },
+   "expectancy_r": null,
+   "exposure_pct": 99.9938210578349,
+   "final_equity": 7398.327594303704,
+   "halted": false,
+   "hash": "19a8e4108c1837b5d3e542a6f65a290796e612ce257bbb3cb255699d7976d127",
+   "long_short": {
+    "long": {
+     "n": 1,
+     "net": -2601.6724056963267
+    },
+    "short": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "longest_drawdown_days": 3095.8333333333335,
+   "max_drawdown_pct": 70.09891333330464,
+   "params": {},
+   "profit_factor": 0.0,
+   "seconds": 0.14,
+   "sharpe": -0.029787797716761617,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.04146612671175295,
+   "strategy": "buy_and_hold",
+   "tf": "H4",
+   "total_return_pct": -26.016724056962957,
+   "trades": 1,
+   "trades_per_year": 0.09885425594298344,
+   "win_rate_pct": 0.0,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 13526.0,
+   "avg_loss": -9834.102306533046,
+   "avg_mae_r": null,
+   "avg_mfe_r": null,
+   "avg_win": null,
+   "bars": 16184,
+   "cagr_pct": -33.3156930154701,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 1.2600000000000002,
+    "gross_pnl": 1626.4349999999972,
+    "net_pnl": -9834.102306533046,
+    "slippage": 1.6920190330619898,
+    "spread_cost_est": 7.650000000001228,
+    "swap": 11457.585287499982
+   },
+   "exit_reasons": {
+    "broker_stop_out": 1
+   },
+   "expectancy_r": null,
+   "exposure_pct": 83.57637172516066,
+   "final_equity": 165.89769346693947,
+   "halted": false,
+   "hash": "e28838dd19cb0e35282e70efa91c9c8624607f05c6d25dbbef1b0cf933f6ebf1",
+   "long_short": {
+    "long": {
+     "n": 1,
+     "net": -9834.102306533046
+    },
+    "short": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "longest_drawdown_days": 3095.8333333333335,
+   "max_drawdown_pct": 98.90292621616807,
+   "params": {},
+   "profit_factor": 0.0,
+   "seconds": 0.13,
+   "sharpe": -0.34530928887523665,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.45917641261190156,
+   "strategy": "buy_and_hold",
+   "tf": "H4",
+   "total_return_pct": -98.3410230653306,
+   "trades": 1,
+   "trades_per_year": 0.09885425594298344,
+   "win_rate_pct": 0.0,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 16183.0,
+   "avg_loss": null,
+   "avg_mae_r": null,
+   "avg_mfe_r": null,
+   "avg_win": 4255.9978711786725,
+   "bars": 16184,
+   "cagr_pct": 3.5674588201807467,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 0.6300000000000001,
+    "gross_pnl": 4257.539999999999,
+    "net_pnl": 4255.9978711786725,
+    "slippage": 0.9121288213265162,
+    "spread_cost_est": 4.3649999999991,
+    "swap": 0.0
+   },
+   "exit_reasons": {
+    "end_of_data": 1
+   },
+   "expectancy_r": null,
+   "exposure_pct": 99.9938210578349,
+   "final_equity": 14255.997871178672,
+   "halted": false,
+   "hash": "2505fe1b336a1632bf6d7417b65408624fe67dca15eb4e4bc89269d8b416d2ab",
+   "long_short": {
+    "long": {
+     "n": 1,
+     "net": 4255.9978711786725
+    },
+    "short": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "longest_drawdown_days": 3095.8333333333335,
+   "max_drawdown_pct": 44.638454048905096,
+   "params": {},
+   "profit_factor": null,
+   "seconds": 0.14,
+   "sharpe": 0.2770265496653004,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": 0.3833232992535408,
+   "strategy": "buy_and_hold_spot_no_swap",
+   "tf": "H4",
+   "total_return_pct": 42.55997871178672,
+   "trades": 1,
+   "trades_per_year": 0.09885425594298344,
+   "win_rate_pct": 100.0,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 4.419437340153452,
+   "avg_loss": -23.018751579325233,
+   "avg_mae_r": 0.6027954567166043,
+   "avg_mfe_r": 0.4970725121977788,
+   "avg_win": 21.467835618206426,
+   "bars": 60261,
+   "cagr_pct": -1.573211581721523,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 146.09,
+    "gross_pnl": -1029.0234121001279,
+    "net_pnl": -1482.0986311333163,
+    "slippage": 248.11355938041038,
+    "spread_cost_est": 1028.5349999999967,
+    "swap": 58.87165965277778
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 72,
+    "time": 318
+   },
+   "expectancy_r": -0.08642304915914664,
+   "exposure_pct": 2.8675262607656693,
+   "final_equity": 8517.901368866673,
+   "halted": true,
+   "hash": "118214a0a123236b7d9b04531c2556c7d1b1be0895bc11c3a0598a155b54098a",
+   "long_short": {
+    "long": {
+     "n": 223,
+     "net": -1015.8325354508052
+    },
+    "short": {
+     "n": 168,
+     "net": -466.2660956825111
+    }
+   },
+   "longest_drawdown_days": 3690.625,
+   "max_drawdown_pct": 15.012053304299044,
+   "params": {
+    "longs": true,
+    "max_bars": 5,
+    "pivot_left_right": 5,
+    "shorts": true,
+    "stop_atr": 2.0
+   },
+   "profit_factor": 0.7099703718920936,
+   "seconds": 0.19,
+   "sharpe": -0.7495329264772316,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.9868524397740931,
+   "strategy": "pivot_breakout",
+   "tf": "H1",
+   "total_return_pct": -14.820986311333273,
+   "trades": 391,
+   "trades_per_year": 38.6507064806775,
+   "win_rate_pct": 43.22250639386189,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 4.254658385093168,
+   "avg_loss": -23.762627981568425,
+   "avg_mae_r": 0.6386779269742986,
+   "avg_mfe_r": 0.3993595554434114,
+   "avg_win": 21.07631528228309,
+   "bars": 60261,
+   "cagr_pct": -1.5869952610277238,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 110.88000000000001,
+    "gross_pnl": -1152.3377064117474,
+    "net_pnl": -1494.1580553122378,
+    "slippage": 196.43485098382362,
+    "spread_cost_est": 777.8499999999999,
+    "swap": 34.50549791666666
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 36,
+    "time": 124
+   },
+   "expectancy_r": -0.2180404658860666,
+   "exposure_pct": 1.136721926287317,
+   "final_equity": 8505.84194468777,
+   "halted": true,
+   "hash": "801023f7398131fed8f534821adc2f5d80da3152f45a0663f3d1993209988781",
+   "long_short": {
+    "long": {
+     "n": 88,
+     "net": -631.1601871476821
+    },
+    "short": {
+     "n": 73,
+     "net": -862.9978681645557
+    }
+   },
+   "longest_drawdown_days": 3690.625,
+   "max_drawdown_pct": 15.098379544260155,
+   "params": {
+    "longs": true,
+    "max_bars": 5,
+    "pivot_left_right": 5,
+    "shorts": true,
+    "stop_atr": 2.0
+   },
+   "profit_factor": 0.42313316196687867,
+   "seconds": 0.18,
+   "sharpe": -1.189279401555341,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.3381558455780274,
+   "strategy": "pivot_breakout",
+   "tf": "H1",
+   "total_return_pct": -14.941580553122291,
+   "trades": 161,
+   "trades_per_year": 15.914996786161323,
+   "win_rate_pct": 32.298136645962735,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 4.76303317535545,
+   "avg_loss": -19.438678282772255,
+   "avg_mae_r": 0.4386389199912007,
+   "avg_mfe_r": 0.5193136068128443,
+   "avg_win": 22.620547737112723,
+   "bars": 16184,
+   "cagr_pct": 0.8757899069663289,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 189.14000000000001,
+    "gross_pnl": 2041.4613320749786,
+    "net_pnl": 922.1566495328279,
+    "slippage": 488.7382595560392,
+    "spread_cost_est": 840.0849999999956,
+    "swap": 441.4264229861111
+   },
+   "exit_reasons": {
+    "stop": 67,
+    "time": 777
+   },
+   "expectancy_r": 0.027246476643360336,
+   "exposure_pct": 24.839347503707366,
+   "final_equity": 10922.156649532812,
+   "halted": false,
+   "hash": "a67812bf282e844382582854a9e2ad6682cd29691c0ad02dc523a7d64e5e4dcc",
+   "long_short": {
+    "long": {
+     "n": 438,
+     "net": 496.05188082608674
+    },
+    "short": {
+     "n": 406,
+     "net": 426.1047687067412
+    }
+   },
+   "longest_drawdown_days": 1316.5,
+   "max_drawdown_pct": 6.587349842609025,
+   "params": {
+    "longs": true,
+    "max_bars": 5,
+    "pivot_left_right": 5,
+    "shorts": true,
+    "stop_atr": 2.0
+   },
+   "profit_factor": 1.1098131180971504,
+   "seconds": 0.11,
+   "sharpe": 0.325819571094083,
+   "skip_reasons": {
+    "below_min_units": 3
+   },
+   "skipped_entries": 3,
+   "sortino": 0.5252109967320359,
+   "strategy": "pivot_breakout",
+   "tf": "H4",
+   "total_return_pct": 9.221566495328126,
+   "trades": 844,
+   "trades_per_year": 83.43299201587803,
+   "win_rate_pct": 48.81516587677725,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 4.737841043890866,
+   "avg_loss": -17.958562204805002,
+   "avg_mae_r": 0.454419638575619,
+   "avg_mfe_r": 0.4927862223491081,
+   "avg_win": 20.022969740260958,
+   "bars": 16184,
+   "cagr_pct": -0.9236576475493474,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 334.6,
+    "gross_pnl": 1081.6852122420976,
+    "net_pnl": -895.9934592508836,
+    "slippage": 868.8891928818696,
+    "spread_cost_est": 1506.100000000004,
+    "swap": 774.1894786111111
+   },
+   "exit_reasons": {
+    "stop": 75,
+    "time": 768
+   },
+   "expectancy_r": -0.024010243497943472,
+   "exposure_pct": 24.67869500741473,
+   "final_equity": 9104.006540749144,
+   "halted": false,
+   "hash": "c7da22b396b8004398ab42d6e4ae78ffafbfceafa704671585772c0b5f95b143",
+   "long_short": {
+    "long": {
+     "n": 439,
+     "net": -632.6992837938848
+    },
+    "short": {
+     "n": 404,
+     "net": -263.29417545699874
+    }
+   },
+   "longest_drawdown_days": 2891.1666666666665,
+   "max_drawdown_pct": 12.567490678156833,
+   "params": {
+    "longs": true,
+    "max_bars": 5,
+    "pivot_left_right": 5,
+    "shorts": true,
+    "stop_atr": 2.0
+   },
+   "profit_factor": 0.8933925825054072,
+   "seconds": 0.11,
+   "sharpe": -0.32217882716744994,
+   "skip_reasons": {
+    "below_min_units": 6
+   },
+   "skipped_entries": 6,
+   "sortino": -0.4930690694941001,
+   "strategy": "pivot_breakout",
+   "tf": "H4",
+   "total_return_pct": -8.959934592508567,
+   "trades": 843,
+   "trades_per_year": 83.33413775993503,
+   "win_rate_pct": 44.48398576512456,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 4.817767653758542,
+   "avg_loss": -19.054111785615653,
+   "avg_mae_r": 0.4161424327579617,
+   "avg_mfe_r": 0.49314279000292827,
+   "avg_win": 19.905204271206397,
+   "bars": 16184,
+   "cagr_pct": 0.42661648739459324,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 96.04,
+    "gross_pnl": 1127.7829964697812,
+    "net_pnl": 440.0503549565119,
+    "slippage": 246.24388172160246,
+    "spread_cost_est": 445.05999999999506,
+    "swap": 345.44875979166665
+   },
+   "exit_reasons": {
+    "stop": 30,
+    "time": 409
+   },
+   "expectancy_r": 0.0259395606760758,
+   "exposure_pct": 13.068462679189322,
+   "final_equity": 10440.050354956493,
+   "halted": false,
+   "hash": "bfbca5ce6fdf8049eefe62ec647598722e66312e5f2aa22ef041eaeec64ec595",
+   "long_short": {
+    "long": {
+     "n": 439,
+     "net": 440.0503549565119
+    },
+    "short": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "longest_drawdown_days": 1764.5,
+   "max_drawdown_pct": 5.236220251266921,
+   "params": {
+    "longs": true,
+    "max_bars": 5,
+    "pivot_left_right": 5,
+    "shorts": false,
+    "stop_atr": 2.0
+   },
+   "profit_factor": 1.1084261565703992,
+   "seconds": 0.09,
+   "sharpe": 0.24282919108849133,
+   "skip_reasons": {
+    "below_min_units": 2
+   },
+   "skipped_entries": 2,
+   "sortino": 0.3827086169670818,
+   "strategy": "pivot_breakout",
+   "tf": "H4",
+   "total_return_pct": 4.400503549564938,
+   "trades": 439,
+   "trades_per_year": 43.39701835896973,
+   "win_rate_pct": 51.48063781321184,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 4.782312925170068,
+   "avg_loss": -18.047602930063693,
+   "avg_mae_r": 0.43278164081923687,
+   "avg_mfe_r": 0.4656023157207722,
+   "avg_win": 17.980074164593614,
+   "bars": 16184,
+   "cagr_pct": -0.6573279497247508,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 176.96,
+    "gross_pnl": 614.3441285257991,
+    "net_pnl": -645.3744419426562,
+    "slippage": 455.6820119962328,
+    "spread_cost_est": 828.3899999999946,
+    "swap": 627.0765584722222
+   },
+   "exit_reasons": {
+    "stop": 36,
+    "time": 405
+   },
+   "expectancy_r": -0.03629333181410253,
+   "exposure_pct": 13.031389026198715,
+   "final_equity": 9354.62555805734,
+   "halted": false,
+   "hash": "5fb427b7fb0a4b4453c7a7c7ab4e52fcb7ced87a27a5118910b67e3abe0bdb38",
+   "long_short": {
+    "long": {
+     "n": 441,
+     "net": -645.3744419426562
+    },
+    "short": {
+     "n": 0,
+     "net": 0
+    }
+   },
+   "longest_drawdown_days": 2954.5,
+   "max_drawdown_pct": 9.584105062066428,
+   "params": {
+    "longs": true,
+    "max_bars": 5,
+    "pivot_left_right": 5,
+    "shorts": false,
+    "stop_atr": 2.0
+   },
+   "profit_factor": 0.8497497241270912,
+   "seconds": 0.09,
+   "sharpe": -0.35611520052182444,
+   "skip_reasons": {
+    "below_min_units": 3
+   },
+   "skipped_entries": 3,
+   "sortino": -0.5283087446167869,
+   "strategy": "pivot_breakout",
+   "tf": "H4",
+   "total_return_pct": -6.453744419426599,
+   "trades": 441,
+   "trades_per_year": 43.594726870855695,
+   "win_rate_pct": 46.03174603174603,
+   "years": 10.115902349988593
+  },
+  {
+   "avg_bars_held": 13.162538699690403,
+   "avg_loss": -34.36603496631898,
+   "avg_mae_r": 0.8021826131165977,
+   "avg_mfe_r": 0.8408059837541078,
+   "avg_win": 38.52221904428593,
+   "bars": 60261,
+   "cagr_pct": -1.5939013528236234,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 230.58,
+    "gross_pnl": -615.1173874812666,
+    "net_pnl": -1500.1944492302655,
+    "slippage": 388.5432072351094,
+    "spread_cost_est": 1243.630000000005,
+    "swap": 265.95385451388887
+   },
+   "exit_reasons": {
+    "stop": 260,
+    "target": 132,
+    "time": 254
+   },
+   "expectancy_r": -0.0539563251495954,
+   "exposure_pct": 14.110286918570884,
+   "final_equity": 8499.805550769712,
+   "halted": true,
+   "hash": "d51b8959ed67be7198f8ab8046745a0fdc4ea6ef4763a78f207fbf46128b90a9",
+   "long_short": {
+    "long": {
+     "n": 322,
+     "net": -1353.1817903465826
+    },
+    "short": {
+     "n": 324,
+     "net": -147.01265888368292
+    }
+   },
+   "longest_drawdown_days": 3689.9583333333335,
+   "max_drawdown_pct": 15.001944492302888,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 0,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8794104828947781,
+   "seconds": 0.28,
+   "sharpe": -0.43771998667056944,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.6347907770424471,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -15.001944492302888,
+   "trades": 646,
+   "trades_per_year": 63.85768896807587,
+   "win_rate_pct": 43.962848297213625,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.5,
+   "avg_loss": -34.30046372790635,
+   "avg_mae_r": 0.8500722117785979,
+   "avg_mfe_r": 0.7395151423152385,
+   "avg_win": 33.56280462007913,
+   "bars": 60261,
+   "cagr_pct": -1.6033925635832058,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 139.58,
+    "gross_pnl": -966.0041413898387,
+    "net_pnl": -1508.4841144921706,
+    "slippage": 252.01631865788744,
+    "spread_cost_est": 937.5499999999945,
+    "swap": 150.88365444444443
+   },
+   "exit_reasons": {
+    "stop": 100,
+    "target": 40,
+    "time": 86
+   },
+   "expectancy_r": -0.15885122660930162,
+   "exposure_pct": 4.687940790892949,
+   "final_equity": 8491.515885507826,
+   "halted": true,
+   "hash": "615b2d0b68cd6eaacb6dcd6d879948355e8ab939b41480c716bacb467aae53ef",
+   "long_short": {
+    "long": {
+     "n": 120,
+     "net": -859.1328330479757
+    },
+    "short": {
+     "n": 106,
+     "net": -649.351281444195
+    }
+   },
+   "longest_drawdown_days": 3689.9583333333335,
+   "max_drawdown_pct": 15.084841144921734,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 0,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6718019841567778,
+   "seconds": 0.2,
+   "sharpe": -0.7874463692192156,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.0573801102878564,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -15.084841144921734,
+   "trades": 226,
+   "trades_per_year": 22.340306047655027,
+   "win_rate_pct": 40.70796460176991,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.874015748031496,
+   "avg_loss": -33.317902062402894,
+   "avg_mae_r": 0.8201694141068674,
+   "avg_mfe_r": 0.7793632303915796,
+   "avg_win": 32.7305848013934,
+   "bars": 60261,
+   "cagr_pct": -1.5498309256692822,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 76.65,
+    "gross_pnl": -1162.2807204816934,
+    "net_pnl": -1461.6075162879279,
+    "slippage": 139.41148726456746,
+    "spread_cost_est": 511.500000000005,
+    "swap": 83.26530854166667
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 107,
+    "stop_gap": 1,
+    "target": 40,
+    "time": 105
+   },
+   "expectancy_r": -0.13531970541864832,
+   "exposure_pct": 5.426395180962812,
+   "final_equity": 8538.392483712074,
+   "halted": true,
+   "hash": "87686403b11e17a548d03095c1124810052606179020def492aa2eb8ff8fcdcf",
+   "long_short": {
+    "long": {
+     "n": 127,
+     "net": -489.61587675605864
+    },
+    "short": {
+     "n": 127,
+     "net": -971.991639531869
+    }
+   },
+   "longest_drawdown_days": 3684.375,
+   "max_drawdown_pct": 15.041936321775706,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 1,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7035909871243351,
+   "seconds": 0.21,
+   "sharpe": -0.7235405494687847,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.986505073025569,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.61607516287926,
+   "trades": 254,
+   "trades_per_year": 25.108131575683082,
+   "win_rate_pct": 41.732283464566926,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.457317073170731,
+   "avg_loss": -34.21785970485191,
+   "avg_mae_r": 0.852326299578033,
+   "avg_mfe_r": 0.7107365767242787,
+   "avg_win": 32.45617462077322,
+   "bars": 60261,
+   "cagr_pct": -1.568461129826182,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 112.56000000000002,
+    "gross_pnl": -1072.4974175530438,
+    "net_pnl": -1477.9388634069553,
+    "slippage": 188.91996557613368,
+    "spread_cost_est": 774.7000000000107,
+    "swap": 103.96148027777778
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 75,
+    "target": 24,
+    "time": 64
+   },
+   "expectancy_r": -0.21252636850125484,
+   "exposure_pct": 3.390252402051078,
+   "final_equity": 8522.061136593049,
+   "halted": true,
+   "hash": "bbbb6b44212e8f00f43cb6fea46b7a8d4ed0ddd1c817ba9b0be71834118243ac",
+   "long_short": {
+    "long": {
+     "n": 85,
+     "net": -433.4223475171469
+    },
+    "short": {
+     "n": 79,
+     "net": -1044.5165158898085
+    }
+   },
+   "longest_drawdown_days": 3684.375,
+   "max_drawdown_pct": 15.148130141796013,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 1,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.5765487138865777,
+   "seconds": 0.19,
+   "sharpe": -0.9086242785660231,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.1847529380576949,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.779388634069512,
+   "trades": 164,
+   "trades_per_year": 16.211549521307187,
+   "win_rate_pct": 37.80487804878049,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.903536977491962,
+   "avg_loss": -35.00697507544684,
+   "avg_mae_r": 0.8182523361553533,
+   "avg_mfe_r": 0.834307602280611,
+   "avg_win": 39.57938403065653,
+   "bars": 60261,
+   "cagr_pct": -1.3259003305824746,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 219.38000000000002,
+    "gross_pnl": -417.7229966214529,
+    "net_pnl": -1263.0897427495104,
+    "slippage": 377.3758849475014,
+    "spread_cost_est": 1189.7299999999937,
+    "swap": 248.61086118055556
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 249,
+    "target": 130,
+    "time": 242
+   },
+   "expectancy_r": -0.046266840507982916,
+   "exposure_pct": 13.318730190338693,
+   "final_equity": 8736.910257250465,
+   "halted": true,
+   "hash": "30093b6ee5a1a06b9d773204b2a556d2b7e00bcd1b5730a1ad0b3f982ea5ebe7",
+   "long_short": {
+    "long": {
+     "n": 298,
+     "net": -482.4661244923436
+    },
+    "short": {
+     "n": 324,
+     "net": -780.6236182571668
+    }
+   },
+   "longest_drawdown_days": 3494.4583333333335,
+   "max_drawdown_pct": 15.028440935427057,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 2,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8960199197661908,
+   "seconds": 0.27,
+   "sharpe": -0.3621803000159871,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.536136628807986,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -12.630897427495347,
+   "trades": 622,
+   "trades_per_year": 61.48526708690896,
+   "win_rate_pct": 44.21221864951769,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.341772151898734,
+   "avg_loss": -34.827763851392525,
+   "avg_mae_r": 0.849044263174086,
+   "avg_mfe_r": 0.6957805164141595,
+   "avg_win": 34.60062920616973,
+   "bars": 60261,
+   "cagr_pct": -1.4088246168749485,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 115.36000000000001,
+    "gross_pnl": -906.0850070875238,
+    "net_pnl": -1337.0831050662841,
+    "slippage": 194.47517047876008,
+    "spread_cost_est": 786.8100000000031,
+    "swap": 121.1629275
+   },
+   "exit_reasons": {
+    "stop": 67,
+    "target": 22,
+    "time": 69
+   },
+   "expectancy_r": -0.19509860211743763,
+   "exposure_pct": 3.498116526443305,
+   "final_equity": 8662.916894933713,
+   "halted": true,
+   "hash": "bf9a64f8881f9d5424e9a94b24a112202fbec8b442fbe21953b036e091a46df6",
+   "long_short": {
+    "long": {
+     "n": 80,
+     "net": -585.6008226474141
+    },
+    "short": {
+     "n": 78,
+     "net": -751.4822824188699
+    }
+   },
+   "longest_drawdown_days": 3618.625,
+   "max_drawdown_pct": 15.02789274817593,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 2,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6082520482235303,
+   "seconds": 0.19,
+   "sharpe": -0.8210556117812527,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.059458252240503,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -13.370831050662868,
+   "trades": 158,
+   "trades_per_year": 15.61844405101546,
+   "win_rate_pct": 37.9746835443038,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.01171875,
+   "avg_loss": -34.909625600096035,
+   "avg_mae_r": 0.8491075884454414,
+   "avg_mfe_r": 0.7353494858151911,
+   "avg_win": 38.176248958214636,
+   "bars": 60261,
+   "cagr_pct": -1.5732187979417445,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 79.45,
+    "gross_pnl": -1167.1895053968651,
+    "net_pnl": -1482.1049486768968,
+    "slippage": 145.87638494669815,
+    "spread_cost_est": 530.0100000000011,
+    "swap": 89.58905833333333
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 115,
+    "target": 40,
+    "time": 100
+   },
+   "expectancy_r": -0.1384135643384385,
+   "exposure_pct": 5.527621513084748,
+   "final_equity": 8517.895051323094,
+   "halted": true,
+   "hash": "02029e64439225943750b91c98cb4aa258113d16b2beada357b5e37335f1df62",
+   "long_short": {
+    "long": {
+     "n": 109,
+     "net": -260.0437721930599
+    },
+    "short": {
+     "n": 147,
+     "net": -1222.0611764838368
+    }
+   },
+   "longest_drawdown_days": 3687.7083333333335,
+   "max_drawdown_pct": 15.045119590177425,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 3,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7243150580146852,
+   "seconds": 0.21,
+   "sharpe": -0.6996479885608776,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.978558802605978,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.821049486769066,
+   "trades": 256,
+   "trades_per_year": 25.305833399113656,
+   "win_rate_pct": 39.84375,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.487654320987655,
+   "avg_loss": -35.94981795869313,
+   "avg_mae_r": 0.8597500955816862,
+   "avg_mfe_r": 0.668471967890648,
+   "avg_win": 36.35367080008671,
+   "bars": 60261,
+   "cagr_pct": -1.5772816766141062,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 113.54,
+    "gross_pnl": -1076.8031594272452,
+    "net_pnl": -1485.661183781496,
+    "slippage": 190.98179907647295,
+    "spread_cost_est": 775.3800000000176,
+    "swap": 104.33622527777777
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 78,
+    "target": 21,
+    "time": 62
+   },
+   "expectancy_r": -0.223999068207503,
+   "exposure_pct": 3.357063440699623,
+   "final_equity": 8514.338816218518,
+   "halted": true,
+   "hash": "62af3a5f96f1a6b33709f1d83389a83e2e0a40b53e4216df0d78f48049610fca",
+   "long_short": {
+    "long": {
+     "n": 69,
+     "net": -396.4443086561763
+    },
+    "short": {
+     "n": 93,
+     "net": -1089.2168751253198
+    }
+   },
+   "longest_drawdown_days": 3687.7083333333335,
+   "max_drawdown_pct": 15.049876581067888,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 3,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.594843408106162,
+   "seconds": 0.19,
+   "sharpe": -0.8808602217998499,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.191752854851099,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.856611837814814,
+   "trades": 162,
+   "trades_per_year": 16.01384769787661,
+   "win_rate_pct": 37.03703703703704,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.223713646532438,
+   "avg_loss": -35.55422196556537,
+   "avg_mae_r": 0.7996247982757629,
+   "avg_mfe_r": 0.8355913809002529,
+   "avg_win": 41.33920688823489,
+   "bars": 60261,
+   "cagr_pct": -0.9263433392353471,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 158.13000000000002,
+    "gross_pnl": -226.81690768888507,
+    "net_pnl": -898.5185921166702,
+    "slippage": 275.35835401111825,
+    "spread_cost_est": 923.1800000000125,
+    "swap": 238.21333041666668
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 179,
+    "stop_gap": 1,
+    "target": 94,
+    "time": 172
+   },
+   "expectancy_r": -0.04782128349444469,
+   "exposure_pct": 9.80899752742238,
+   "final_equity": 9101.4814078833,
+   "halted": true,
+   "hash": "ed5e1ba31bd7e29a4ddc2bde32e0411d2f65dc53ca3dd885aa29f56029df5488",
+   "long_short": {
+    "long": {
+     "n": 231,
+     "net": -488.7532458855117
+    },
+    "short": {
+     "n": 216,
+     "net": -409.7653462311585
+    }
+   },
+   "longest_drawdown_days": 3571.625,
+   "max_drawdown_pct": 15.036355646860077,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 4,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.899715145723897,
+   "seconds": 0.25,
+   "sharpe": -0.2930704828203238,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.4311732866826889,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -8.985185921166995,
+   "trades": 447,
+   "trades_per_year": 44.18635753673361,
+   "win_rate_pct": 43.624161073825505,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.764705882352942,
+   "avg_loss": -37.09371114372877,
+   "avg_mae_r": 0.8339626536495534,
+   "avg_mfe_r": 0.7617851052198978,
+   "avg_win": 39.83103769292173,
+   "bars": 60261,
+   "cagr_pct": -1.0671308728811946,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 134.68,
+    "gross_pnl": -478.2049496815621,
+    "net_pnl": -1028.5134222053755,
+    "slippage": 244.15513738492422,
+    "spread_cost_est": 922.0099999999993,
+    "swap": 171.4733351388889
+   },
+   "exit_reasons": {
+    "stop": 92,
+    "target": 40,
+    "time": 72
+   },
+   "expectancy_r": -0.1136752744578269,
+   "exposure_pct": 4.3212027679593765,
+   "final_equity": 8971.486577794616,
+   "halted": true,
+   "hash": "029262d3b15a9a8a9c54187fbcf11b472d234e97e3bad9bfbd52051ca5c64935",
+   "long_short": {
+    "long": {
+     "n": 108,
+     "net": -718.1999683212083
+    },
+    "short": {
+     "n": 96,
+     "net": -310.3134538841672
+    }
+   },
+   "longest_drawdown_days": 3571.625,
+   "max_drawdown_pct": 15.004315793235001,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 4,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7669963541526048,
+   "seconds": 0.2,
+   "sharpe": -0.5266815844381706,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.7423909877453687,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -10.285134222053838,
+   "trades": 204,
+   "trades_per_year": 20.165585989918696,
+   "win_rate_pct": 41.666666666666664,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.028828828828829,
+   "avg_loss": -34.19218623344679,
+   "avg_mae_r": 0.8002414656014597,
+   "avg_mfe_r": 0.8129128328133145,
+   "avg_win": 36.02645918917587,
+   "bars": 60261,
+   "cagr_pct": -1.5847796580914286,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 187.60000000000002,
+    "gross_pnl": -769.1614511958646,
+    "net_pnl": -1492.2206493299238,
+    "slippage": 321.1479882035032,
+    "spread_cost_est": 1056.1800000000133,
+    "swap": 214.31120993055555
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 223,
+    "stop_gap": 4,
+    "target": 114,
+    "time": 213
+   },
+   "expectancy_r": -0.05600506824452559,
+   "exposure_pct": 11.999468976618378,
+   "final_equity": 8507.779350670064,
+   "halted": true,
+   "hash": "e6187916f24d7afe935cf625750bf7b75bac88a0fc89a37b3c6ace16119debf9",
+   "long_short": {
+    "long": {
+     "n": 282,
+     "net": -638.3379317137378
+    },
+    "short": {
+     "n": 273,
+     "net": -853.8827176161861
+    }
+   },
+   "longest_drawdown_days": 3690.1666666666665,
+   "max_drawdown_pct": 15.021768574796667,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 5,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8573785824512323,
+   "seconds": 0.27,
+   "sharpe": -0.47623374184633943,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.6822623159985226,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.922206493299361,
+   "trades": 555,
+   "trades_per_year": 54.86225600198468,
+   "win_rate_pct": 44.86486486486486,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.732758620689655,
+   "avg_loss": -33.06191178965399,
+   "avg_mae_r": 0.8339708262790125,
+   "avg_mfe_r": 0.6765475309851865,
+   "avg_win": 28.447367780375465,
+   "bars": 60261,
+   "cagr_pct": -1.5911947379834257,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 83.30000000000001,
+    "gross_pnl": -1186.3630200368184,
+    "net_pnl": -1497.8291439387438,
+    "slippage": 139.1547475130364,
+    "spread_cost_est": 606.3400000000029,
+    "swap": 89.01137638888889
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 53,
+    "target": 12,
+    "time": 50
+   },
+   "expectancy_r": -0.30742143574348496,
+   "exposure_pct": 2.6435007716433514,
+   "final_equity": 8502.170856061235,
+   "halted": true,
+   "hash": "5742122da0cbe083556468af38bac50e034c9620f13a93682344fd0286d9011d",
+   "long_short": {
+    "long": {
+     "n": 64,
+     "net": -655.5579706553756
+    },
+    "short": {
+     "n": 52,
+     "net": -842.2711732833683
+    }
+   },
+   "longest_drawdown_days": 3690.1666666666665,
+   "max_drawdown_pct": 15.055441257500124,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 5,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.4191824760474514,
+   "seconds": 0.19,
+   "sharpe": -1.1331472659474953,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.37393741535515,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.978291439387647,
+   "trades": 116,
+   "trades_per_year": 11.466705758973376,
+   "win_rate_pct": 32.758620689655174,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.583881578947368,
+   "avg_loss": -34.225997567586894,
+   "avg_mae_r": 0.8250995901202981,
+   "avg_mfe_r": 0.8221995445920227,
+   "avg_win": 41.42958540422405,
+   "bars": 60261,
+   "cagr_pct": -1.527024958989187,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 214.55,
+    "gross_pnl": -633.9215297074898,
+    "net_pnl": -1441.577280309229,
+    "slippage": 362.06826372673885,
+    "spread_cost_est": 1144.7800000000057,
+    "swap": 231.037486875
+   },
+   "exit_reasons": {
+    "stop": 262,
+    "stop_gap": 1,
+    "target": 131,
+    "time": 214
+   },
+   "expectancy_r": -0.05739531737625057,
+   "exposure_pct": 12.69643716499892,
+   "final_equity": 8558.422719690783,
+   "halted": true,
+   "hash": "66e740e2354b1b8d9a025963a91425c4e67cf37110cbba1c21e94ad34c9ef3e0",
+   "long_short": {
+    "long": {
+     "n": 292,
+     "net": -1507.513816847999
+    },
+    "short": {
+     "n": 316,
+     "net": 65.93653653876994
+    }
+   },
+   "longest_drawdown_days": 3689.4583333333335,
+   "max_drawdown_pct": 15.089373550828144,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 6,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8803427133777115,
+   "seconds": 0.29,
+   "sharpe": -0.42181991611676256,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.6175532915239403,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.415772803092164,
+   "trades": 608,
+   "trades_per_year": 60.101354322894935,
+   "win_rate_pct": 42.10526315789474,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.486486486486486,
+   "avg_loss": -33.27414500051541,
+   "avg_mae_r": 0.815256886238819,
+   "avg_mfe_r": 0.7136155432884819,
+   "avg_win": 35.70907379813189,
+   "bars": 60261,
+   "cagr_pct": -1.5415090168516055,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 137.76000000000002,
+    "gross_pnl": -916.3890897273059,
+    "net_pnl": -1454.3033734307535,
+    "slippage": 245.33802148122513,
+    "spread_cost_est": 910.720000000008,
+    "swap": 154.81626222222224
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 97,
+    "stop_gap": 1,
+    "target": 38,
+    "time": 85
+   },
+   "expectancy_r": -0.15049194395135504,
+   "exposure_pct": 4.599990043311594,
+   "final_equity": 8545.696626569259,
+   "halted": true,
+   "hash": "c684e5ec745511a5beaa9e912d5c5baf30c6d60e2e6cf977591e3c474b8a7b24",
+   "long_short": {
+    "long": {
+     "n": 104,
+     "net": -826.950059025945
+    },
+    "short": {
+     "n": 118,
+     "net": -627.3533144048083
+    }
+   },
+   "longest_drawdown_days": 3689.4583333333335,
+   "max_drawdown_pct": 15.13944321800097,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 6,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6786271395579532,
+   "seconds": 0.24,
+   "sharpe": -0.7398099984203851,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.9954260662936282,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.543033734307409,
+   "trades": 222,
+   "trades_per_year": 21.944902400793875,
+   "win_rate_pct": 38.73873873873874,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.161904761904761,
+   "avg_loss": -36.567217154515575,
+   "avg_mae_r": 0.8157539659999292,
+   "avg_mfe_r": 0.8013427324018607,
+   "avg_win": 40.53005215080535,
+   "bars": 60261,
+   "cagr_pct": -0.9887481979133583,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 106.12,
+    "gross_pnl": -526.3141028327655,
+    "net_pnl": -956.3475088434401,
+    "slippage": 192.08440941345222,
+    "spread_cost_est": 683.5750000000146,
+    "swap": 131.82899659722221
+   },
+   "exit_reasons": {
+    "stop": 132,
+    "target": 65,
+    "time": 118
+   },
+   "expectancy_r": -0.06462128077272526,
+   "exposure_pct": 6.880071688156519,
+   "final_equity": 9043.65249115656,
+   "halted": true,
+   "hash": "a9a03f35f1b15636a86a319aac3c929cd4da262c3acf0ec37af1949145af7f12",
+   "long_short": {
+    "long": {
+     "n": 155,
+     "net": -979.9474596039289
+    },
+    "short": {
+     "n": 160,
+     "net": 23.599950760488753
+    }
+   },
+   "longest_drawdown_days": 3555.75,
+   "max_drawdown_pct": 15.144575677839434,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 7,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8530722534606732,
+   "seconds": 0.22,
+   "sharpe": -0.3876682378149655,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.5478857777604607,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -9.563475088434403,
+   "trades": 315,
+   "trades_per_year": 31.138037190315632,
+   "win_rate_pct": 43.492063492063494,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.866666666666667,
+   "avg_loss": -34.65609457870875,
+   "avg_mae_r": 0.823937134021133,
+   "avg_mfe_r": 0.7541573864501728,
+   "avg_win": 38.92345733637813,
+   "bars": 60261,
+   "cagr_pct": -1.2444030512829607,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 169.12,
+    "gross_pnl": -521.5293608034676,
+    "net_pnl": -1189.81527367672,
+    "slippage": 308.1314577343631,
+    "spread_cost_est": 1124.3400000000177,
+    "swap": 191.0344551388889
+   },
+   "exit_reasons": {
+    "stop": 119,
+    "target": 54,
+    "time": 97
+   },
+   "expectancy_r": -0.11329206248605135,
+   "exposure_pct": 5.764922586747648,
+   "final_equity": 8810.184726323294,
+   "halted": true,
+   "hash": "80311be4d8b0b7d3873ff0b6aa66dcd680bbd3ffcbe6378beb29d1fc4a005ce7",
+   "long_short": {
+    "long": {
+     "n": 130,
+     "net": -1060.5842478788052
+    },
+    "short": {
+     "n": 140,
+     "net": -129.23102579791478
+    }
+   },
+   "longest_drawdown_days": 3558.125,
+   "max_drawdown_pct": 15.047293748949553,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 7,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.784075066167966,
+   "seconds": 0.23,
+   "sharpe": -0.530186826908668,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.7394596694964901,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -11.898152736767065,
+   "trades": 270,
+   "trades_per_year": 26.689746163127683,
+   "win_rate_pct": 41.111111111111114,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.77494199535963,
+   "avg_loss": -34.07109775946967,
+   "avg_mae_r": 0.8079692892013649,
+   "avg_mfe_r": 0.8069861676211445,
+   "avg_win": 40.40536168608999,
+   "bars": 60261,
+   "cagr_pct": -1.343543680626147,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 143.43,
+    "gross_pnl": -699.2191611682554,
+    "net_pnl": -1278.8804341306904,
+    "slippage": 254.31353067076807,
+    "spread_cost_est": 886.9899999999899,
+    "swap": 181.91774229166666
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 178,
+    "stop_gap": 1,
+    "target": 92,
+    "time": 159
+   },
+   "expectancy_r": -0.06299238919291301,
+   "exposure_pct": 9.136921060055425,
+   "final_equity": 8721.119565869289,
+   "halted": true,
+   "hash": "8854f9184024240182d31239fd3341d1de174bdd018553917efd4e4346a29049",
+   "long_short": {
+    "long": {
+     "n": 209,
+     "net": -985.2290433987586
+    },
+    "short": {
+     "n": 222,
+     "net": -293.6513907319318
+    }
+   },
+   "longest_drawdown_days": 3635.4166666666665,
+   "max_drawdown_pct": 15.047677494073831,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 8,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8504556205436825,
+   "seconds": 0.25,
+   "sharpe": -0.4536035629734884,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.6645095223710384,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -12.788804341307113,
+   "trades": 431,
+   "trades_per_year": 42.60474294928901,
+   "win_rate_pct": 41.76334106728538,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.440758293838863,
+   "avg_loss": -33.401090873315255,
+   "avg_mae_r": 0.8327766441334618,
+   "avg_mfe_r": 0.7260995900144657,
+   "avg_win": 40.06634785038396,
+   "bars": 60261,
+   "cagr_pct": -1.386445384710444,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 136.92000000000002,
+    "gross_pnl": -793.5273025858953,
+    "net_pnl": -1317.1699538209796,
+    "slippage": 241.8716587350839,
+    "spread_cost_est": 944.3300000000002,
+    "swap": 144.8509925
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 93,
+    "target": 41,
+    "time": 76
+   },
+   "expectancy_r": -0.15135388612669015,
+   "exposure_pct": 4.356051177378404,
+   "final_equity": 8682.830046179017,
+   "halted": true,
+   "hash": "633b45aad32045569a2e829f62b00a2b109827a036d77f33eb53cf231cafa754",
+   "long_short": {
+    "long": {
+     "n": 102,
+     "net": -503.49828671603285
+    },
+    "short": {
+     "n": 109,
+     "net": -813.6716671049466
+    }
+   },
+   "longest_drawdown_days": 3628.2083333333335,
+   "max_drawdown_pct": 15.030110452860457,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 8,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7034967053938976,
+   "seconds": 0.2,
+   "sharpe": -0.694903010078341,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.9699464932481813,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -13.171699538209836,
+   "trades": 211,
+   "trades_per_year": 20.85754237192571,
+   "win_rate_pct": 36.96682464454976,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.604105571847507,
+   "avg_loss": -35.37908341213825,
+   "avg_mae_r": 0.8537773454838853,
+   "avg_mfe_r": 0.7820999244712116,
+   "avg_win": 38.77089893367504,
+   "bars": 60261,
+   "cagr_pct": -1.298337961694107,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 111.09000000000002,
+    "gross_pnl": -755.034217490931,
+    "net_pnl": -1238.3700210504035,
+    "slippage": 204.23331689280545,
+    "spread_cost_est": 708.9599999999899,
+    "swap": 168.01248666666666
+   },
+   "exit_reasons": {
+    "stop": 138,
+    "target": 60,
+    "time": 143
+   },
+   "expectancy_r": -0.08508799424480278,
+   "exposure_pct": 7.698179585469873,
+   "final_equity": 8761.629978949599,
+   "halted": true,
+   "hash": "c1c07b858545de815321422b424f76468ef7e19450f00daff268721cad33d1d7",
+   "long_short": {
+    "long": {
+     "n": 179,
+     "net": 67.61715244540194
+    },
+    "short": {
+     "n": 162,
+     "net": -1305.9871734958053
+    }
+   },
+   "longest_drawdown_days": 3375.75,
+   "max_drawdown_pct": 15.025947954690865,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 9,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8204980208620292,
+   "seconds": 0.23,
+   "sharpe": -0.5052238284545143,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.7188461268336475,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -12.383700210504012,
+   "trades": 341,
+   "trades_per_year": 33.708160894913114,
+   "win_rate_pct": 42.81524926686217,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.891891891891891,
+   "avg_loss": -35.08779959162666,
+   "avg_mae_r": 0.8410328886018565,
+   "avg_mfe_r": 0.7565457269071828,
+   "avg_win": 36.28186743945325,
+   "bars": 60261,
+   "cagr_pct": -1.3614182215759163,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 139.58,
+    "gross_pnl": -700.1920770495371,
+    "net_pnl": -1294.851809512846,
+    "slippage": 253.64241843553086,
+    "spread_cost_est": 939.9799999999957,
+    "swap": 201.43731402777777
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 99,
+    "target": 39,
+    "time": 83
+   },
+   "expectancy_r": -0.13690429937341062,
+   "exposure_pct": 4.74934036939314,
+   "final_equity": 8705.14819048714,
+   "halted": true,
+   "hash": "0b3f1112b5d7d7ea37b35b375b54d8de0b1f60f51e93515783a14b291991a781",
+   "long_short": {
+    "long": {
+     "n": 129,
+     "net": -293.3857829865178
+    },
+    "short": {
+     "n": 93,
+     "net": -1001.4660265263283
+    }
+   },
+   "longest_drawdown_days": 3599.5833333333335,
+   "max_drawdown_pct": 15.022892336162963,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 9,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7182962433337617,
+   "seconds": 0.2,
+   "sharpe": -0.6644819766945919,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.8956612562242492,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -12.948518095128602,
+   "trades": 222,
+   "trades_per_year": 21.944902400793875,
+   "win_rate_pct": 40.990990990990994,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.879518072289157,
+   "avg_loss": -35.26775030597413,
+   "avg_mae_r": 0.8400061654193274,
+   "avg_mfe_r": 0.7217012703119985,
+   "avg_win": 35.72783504676012,
+   "bars": 60261,
+   "cagr_pct": -1.5397061549368374,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 63.21000000000001,
+    "gross_pnl": -1226.3007445739686,
+    "net_pnl": -1452.720258922183,
+    "slippage": 103.69370087599188,
+    "spread_cost_est": 439.13500000000965,
+    "swap": 59.51581347222222
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 76,
+    "target": 27,
+    "time": 62
+   },
+   "expectancy_r": -0.2061094367461088,
+   "exposure_pct": 3.5478999684704866,
+   "final_equity": 8547.279741077793,
+   "halted": true,
+   "hash": "f1dd2dcf7b5f54b013ae58e24d0ba3ec9df5f28ea3516f8bf5a6effee29c84c5",
+   "long_short": {
+    "long": {
+     "n": 84,
+     "net": -649.4033076942283
+    },
+    "short": {
+     "n": 82,
+     "net": -803.3169512279545
+    }
+   },
+   "longest_drawdown_days": 3681.1666666666665,
+   "max_drawdown_pct": 15.041930654324497,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 10,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6039309593917664,
+   "seconds": 0.2,
+   "sharpe": -0.8649053973694135,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.143811591628687,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.527202589222066,
+   "trades": 166,
+   "trades_per_year": 16.40925134473776,
+   "win_rate_pct": 37.34939759036145,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.096153846153847,
+   "avg_loss": -37.65105370311801,
+   "avg_mae_r": 0.9002061487918163,
+   "avg_mfe_r": 0.6045222776664765,
+   "avg_win": 33.18831515545358,
+   "bars": 60261,
+   "cagr_pct": -1.6018886136293653,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 80.36000000000001,
+    "gross_pnl": -1226.1016859111426,
+    "net_pnl": -1507.1710439328394,
+    "slippage": 130.791703993919,
+    "spread_cost_est": 583.0400000000157,
+    "swap": 69.91765402777779
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 54,
+    "target": 14,
+    "time": 35
+   },
+   "expectancy_r": -0.34600345418862233,
+   "exposure_pct": 2.0875856690064882,
+   "final_equity": 8492.82895606718,
+   "halted": true,
+   "hash": "e37b5977bd6ec6c335d6ace12054e43235e599edf9d6820523adc13ac40b9e83",
+   "long_short": {
+    "long": {
+     "n": 57,
+     "net": -732.5085542000004
+    },
+    "short": {
+     "n": 47,
+     "net": -774.6624897328389
+    }
+   },
+   "longest_drawdown_days": 3690.875,
+   "max_drawdown_pct": 15.0717104393282,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 10,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.42814309838178,
+   "seconds": 0.18,
+   "sharpe": -1.1326178761388375,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.4043908289508071,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -15.0717104393282,
+   "trades": 104,
+   "trades_per_year": 10.280494818389924,
+   "win_rate_pct": 32.69230769230769,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.570776255707763,
+   "avg_loss": -32.761298437304525,
+   "avg_mae_r": 0.8603681838599696,
+   "avg_mfe_r": 0.7670163015051559,
+   "avg_win": 42.14113209018219,
+   "bars": 60261,
+   "cagr_pct": -1.5732584215756074,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 69.79,
+    "gross_pnl": -1219.824319633482,
+    "net_pnl": -1482.1396376807008,
+    "slippage": 126.20329082499647,
+    "spread_cost_est": 472.06000000000995,
+    "swap": 66.32202722222222
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 98,
+    "target": 40,
+    "time": 80
+   },
+   "expectancy_r": -0.1603041356369094,
+   "exposure_pct": 4.568460530027712,
+   "final_equity": 8517.860362319305,
+   "halted": true,
+   "hash": "9533a559f8e60c7fbafbdff57b455bfed58939da34ea811a1e6c2545f8b4cb7b",
+   "long_short": {
+    "long": {
+     "n": 121,
+     "net": -474.4900174224683
+    },
+    "short": {
+     "n": 98,
+     "net": -1007.6496202582325
+    }
+   },
+   "longest_drawdown_days": 3618.625,
+   "max_drawdown_pct": 15.088307908924081,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 11,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6836324155237984,
+   "seconds": 0.2,
+   "sharpe": -0.767598603433666,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.0491238222081671,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.82139637680695,
+   "trades": 219,
+   "trades_per_year": 21.648349665648013,
+   "win_rate_pct": 34.70319634703196,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.0,
+   "avg_loss": -35.89277129526229,
+   "avg_mae_r": 0.8923454502985705,
+   "avg_mfe_r": 0.6687622946727431,
+   "avg_win": 40.559928247977965,
+   "bars": 60261,
+   "cagr_pct": -1.5833149766907972,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 93.94000000000001,
+    "gross_pnl": -1155.8325675536992,
+    "net_pnl": -1490.9396588632692,
+    "slippage": 158.97647436512534,
+    "spread_cost_est": 674.0000000000027,
+    "swap": 82.19061694444444
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 65,
+    "target": 22,
+    "time": 43
+   },
+   "expectancy_r": -0.2770810030392291,
+   "exposure_pct": 2.608652362224324,
+   "final_equity": 8509.060341136747,
+   "halted": true,
+   "hash": "ec8513029f82777db3201e84e342f17bcdab6d54cb4375072b66eeb5f2eb0a43",
+   "long_short": {
+    "long": {
+     "n": 72,
+     "net": -556.0438420039939
+    },
+    "short": {
+     "n": 59,
+     "net": -934.8958168592752
+    }
+   },
+   "longest_drawdown_days": 3691.1666666666665,
+   "max_drawdown_pct": 15.057313823324868,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 11,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.5332728459260844,
+   "seconds": 0.19,
+   "sharpe": -0.983643108778376,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.2665888127896077,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.90939658863254,
+   "trades": 131,
+   "trades_per_year": 12.949469434702692,
+   "win_rate_pct": 32.06106870229008,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.119148936170212,
+   "avg_loss": -34.19821545102508,
+   "avg_mae_r": 0.8470257424264129,
+   "avg_mfe_r": 0.7671603472165983,
+   "avg_win": 34.70810272380204,
+   "bars": 60261,
+   "cagr_pct": -1.504297732941029,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 73.15,
+    "gross_pnl": -1132.7878162486575,
+    "net_pnl": -1421.57408620749,
+    "slippage": 133.65743169494334,
+    "spread_cost_est": 496.33500000000424,
+    "swap": 81.97883826388889
+   },
+   "exit_reasons": {
+    "stop": 106,
+    "target": 40,
+    "time": 89
+   },
+   "expectancy_r": -0.14355747104439792,
+   "exposure_pct": 5.116078392326712,
+   "final_equity": 8578.425913792487,
+   "halted": true,
+   "hash": "dd2f29c8225a97a58d53b8b3561726f5a33a426556a6b3be304917e9dbe1c925",
+   "long_short": {
+    "long": {
+     "n": 106,
+     "net": -234.2745240224681
+    },
+    "short": {
+     "n": 129,
+     "net": -1187.2995621850216
+    }
+   },
+   "longest_drawdown_days": 3614.75,
+   "max_drawdown_pct": 15.020102425223847,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 12,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7009448719924974,
+   "seconds": 0.21,
+   "sharpe": -0.7386221192946831,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.0019284404495417,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.21574086207512,
+   "trades": 235,
+   "trades_per_year": 23.229964253092614,
+   "win_rate_pct": 40.851063829787236,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.644578313253012,
+   "avg_loss": -35.09426383845187,
+   "avg_mae_r": 0.846010890378738,
+   "avg_mfe_r": 0.6959143789283438,
+   "avg_win": 35.56498410049047,
+   "bars": 60261,
+   "cagr_pct": -1.5306619263466437,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 116.06000000000002,
+    "gross_pnl": -1030.1470785216468,
+    "net_pnl": -1444.7744249685854,
+    "slippage": 196.41655339138296,
+    "spread_cost_est": 793.1300000000142,
+    "swap": 102.15079305555555
+   },
+   "exit_reasons": {
+    "stop": 78,
+    "target": 29,
+    "time": 59
+   },
+   "expectancy_r": -0.20304512901607275,
+   "exposure_pct": 3.4831814938351506,
+   "final_equity": 8555.22557503142,
+   "halted": true,
+   "hash": "218cab31559c73839dcb1e659b1af7b5f7f07b0a92679a5db7ae1042dc5c71c0",
+   "long_short": {
+    "long": {
+     "n": 73,
+     "net": -304.3593304251205
+    },
+    "short": {
+     "n": 93,
+     "net": -1140.415094543465
+    }
+   },
+   "longest_drawdown_days": 3661.4583333333335,
+   "max_drawdown_pct": 15.033504938482245,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 12,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6041500730007358,
+   "seconds": 0.19,
+   "sharpe": -0.8702121535188801,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.142419937091338,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.447744249685801,
+   "trades": 166,
+   "trades_per_year": 16.40925134473776,
+   "win_rate_pct": 37.34939759036145,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.538934426229508,
+   "avg_loss": -36.372055704148785,
+   "avg_mae_r": 0.8306634413580326,
+   "avg_mfe_r": 0.8280777454492549,
+   "avg_win": 44.908937576166394,
+   "bars": 60261,
+   "cagr_pct": -1.1310294082807482,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 174.09,
+    "gross_pnl": -407.521133085512,
+    "net_pnl": -1086.9595611599955,
+    "slippage": 304.4025203661499,
+    "spread_cost_est": 1033.6950000000024,
+    "swap": 200.94590770833332
+   },
+   "exit_reasons": {
+    "stop": 209,
+    "target": 106,
+    "time": 173
+   },
+   "expectancy_r": -0.05316611159854633,
+   "exposure_pct": 10.154162725477507,
+   "final_equity": 8913.04043884001,
+   "halted": true,
+   "hash": "1b3097398d229a80456cf79930b571b25df632a08d23862c39535239fcc97002",
+   "long_short": {
+    "long": {
+     "n": 261,
+     "net": -1418.161414527718
+    },
+    "short": {
+     "n": 227,
+     "net": 331.2018533677226
+    }
+   },
+   "longest_drawdown_days": 2933.5416666666665,
+   "max_drawdown_pct": 15.152315326806542,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 13,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8944011705825139,
+   "seconds": 0.25,
+   "sharpe": -0.34387847774378694,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.5039043473322546,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -10.869595611599902,
+   "trades": 488,
+   "trades_per_year": 48.23924491706041,
+   "win_rate_pct": 42.00819672131148,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.286666666666667,
+   "avg_loss": -35.339288360398086,
+   "avg_mae_r": 0.8401289178334953,
+   "avg_mfe_r": 0.787883727075029,
+   "avg_win": 41.144832226071514,
+   "bars": 60261,
+   "cagr_pct": -1.4202210871031018,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 193.62,
+    "gross_pnl": -609.3909216685331,
+    "net_pnl": -1347.2079171566038,
+    "slippage": 348.30596854362574,
+    "spread_cost_est": 1282.1799999999864,
+    "swap": 195.89102694444443
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 133,
+    "stop_gap": 1,
+    "target": 66,
+    "time": 99
+   },
+   "expectancy_r": -0.10281717661569054,
+   "exposure_pct": 6.1167255770730655,
+   "final_equity": 8652.792082843393,
+   "halted": true,
+   "hash": "461cbcd6b372e66e7a5364869cd05c163a1e33e5a4373f91bfedc42c739deec0",
+   "long_short": {
+    "long": {
+     "n": 153,
+     "net": -973.4760659145763
+    },
+    "short": {
+     "n": 147,
+     "net": -373.7318512420274
+    }
+   },
+   "longest_drawdown_days": 3575.2916666666665,
+   "max_drawdown_pct": 15.040049160270563,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 13,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7870273691872214,
+   "seconds": 0.22,
+   "sharpe": -0.5719986884200501,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.8037744501241325,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -13.472079171566076,
+   "trades": 300,
+   "trades_per_year": 29.655273514586316,
+   "win_rate_pct": 40.333333333333336,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.290135396518375,
+   "avg_loss": -34.46114728224401,
+   "avg_mae_r": 0.8141403353390548,
+   "avg_mfe_r": 0.8099736907145234,
+   "avg_win": 39.78432400842293,
+   "bars": 60261,
+   "cagr_pct": -1.4052650258936539,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 177.31000000000003,
+    "gross_pnl": -623.4781228814334,
+    "net_pnl": -1333.9185183920933,
+    "slippage": 306.8404232189931,
+    "spread_cost_est": 1002.6599999999946,
+    "swap": 226.28997229166666
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 208,
+    "stop_gap": 2,
+    "target": 104,
+    "time": 202
+   },
+   "expectancy_r": -0.061657961054908755,
+   "exposure_pct": 11.402067672292196,
+   "final_equity": 8666.081481607911,
+   "halted": true,
+   "hash": "91bab2e2ed934eb0de7787dc5766f9bf948ae341391addd85ec9583c1f220fef",
+   "long_short": {
+    "long": {
+     "n": 253,
+     "net": -1002.6773879706437
+    },
+    "short": {
+     "n": 264,
+     "net": -331.24113042144967
+    }
+   },
+   "longest_drawdown_days": 3516.4166666666665,
+   "max_drawdown_pct": 15.035653094702361,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 14,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8687867919071125,
+   "seconds": 0.31,
+   "sharpe": -0.42890030093549913,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.6272249056350439,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -13.339185183920888,
+   "trades": 517,
+   "trades_per_year": 51.105921356803755,
+   "win_rate_pct": 42.94003868471954,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.309803921568628,
+   "avg_loss": -33.06855726962313,
+   "avg_mae_r": 0.8003123036324431,
+   "avg_mfe_r": 0.7332203814272978,
+   "avg_win": 34.92284777241047,
+   "bars": 60261,
+   "cagr_pct": -1.5906565930411287,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 148.26000000000002,
+    "gross_pnl": -865.3395785968621,
+    "net_pnl": -1497.358789466471,
+    "slippage": 274.0060348973865,
+    "spread_cost_est": 988.7099999999957,
+    "swap": 209.7531759722222
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 104,
+    "stop_gap": 1,
+    "target": 46,
+    "time": 103
+   },
+   "expectancy_r": -0.13236097337516253,
+   "exposure_pct": 5.6321667413418295,
+   "final_equity": 8502.641210533528,
+   "halted": true,
+   "hash": "dfb8f3930d042b92e76df5b6528fa5b7d66693e53efdf3f7412cb9e627ed4abb",
+   "long_short": {
+    "long": {
+     "n": 121,
+     "net": -751.4440649630808
+    },
+    "short": {
+     "n": 134,
+     "net": -745.9147245033903
+    }
+   },
+   "longest_drawdown_days": 3656.9166666666665,
+   "max_drawdown_pct": 15.09854393012856,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 14,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7040494184585165,
+   "seconds": 0.21,
+   "sharpe": -0.7444608651514504,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.0345638965987198,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.97358789466472,
+   "trades": 255,
+   "trades_per_year": 25.20698248739837,
+   "win_rate_pct": 40.0,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.127579737335834,
+   "avg_loss": -36.28592570322623,
+   "avg_mae_r": 0.8142639302570167,
+   "avg_mfe_r": 0.8326859418797136,
+   "avg_win": 43.40584983987979,
+   "bars": 60261,
+   "cagr_pct": -0.9619966658524381,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 192.50000000000003,
+    "gross_pnl": -174.52362047735846,
+    "net_pnl": -931.5982493620897,
+    "slippage": 339.39596624584203,
+    "spread_cost_est": 1098.2150000000165,
+    "swap": 225.17866263888888
+   },
+   "exit_reasons": {
+    "stop": 209,
+    "stop_gap": 2,
+    "target": 116,
+    "time": 206
+   },
+   "expectancy_r": -0.03956674366419812,
+   "exposure_pct": 11.611158128806359,
+   "final_equity": 9068.401750637919,
+   "halted": true,
+   "hash": "25044264ba41048128fcb3f1dcfc004947c24a9fd07158858078ddabe32df685",
+   "long_short": {
+    "long": {
+     "n": 283,
+     "net": -1227.2578054142575
+    },
+    "short": {
+     "n": 250,
+     "net": 295.6595560521679
+    }
+   },
+   "longest_drawdown_days": 2840.875,
+   "max_drawdown_pct": 15.143484069649682,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 15,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.914987357899154,
+   "seconds": 0.26,
+   "sharpe": -0.29223794200647485,
+   "skip_reasons": {
+    "below_min_units": 2
+   },
+   "skipped_entries": 2,
+   "sortino": -0.4277053763256468,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -9.315982493620812,
+   "trades": 533,
+   "trades_per_year": 52.68753594424835,
+   "win_rate_pct": 43.33958724202627,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.686440677966102,
+   "avg_loss": -34.60507101805934,
+   "avg_mae_r": 0.8284377840663696,
+   "avg_mfe_r": 0.793784839997259,
+   "avg_win": 40.57793027402609,
+   "bars": 60261,
+   "cagr_pct": -1.50687317254522,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 225.96,
+    "gross_pnl": -530.8881416430265,
+    "net_pnl": -1423.8429543327052,
+    "slippage": 408.5613546341228,
+    "spread_cost_est": 1425.8599999999963,
+    "swap": 258.43345805555555
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 147,
+    "stop_gap": 1,
+    "target": 79,
+    "time": 126
+   },
+   "expectancy_r": -0.0892453596997359,
+   "exposure_pct": 7.45258127146911,
+   "final_equity": 8576.157045667298,
+   "halted": true,
+   "hash": "e23e12c1244d9ccb49a25bcaded38c9a568594af9573e6ce0bead5a44e2d8917",
+   "long_short": {
+    "long": {
+     "n": 179,
+     "net": -849.212922246709
+    },
+    "short": {
+     "n": 175,
+     "net": -574.6300320859963
+    }
+   },
+   "longest_drawdown_days": 3557.1666666666665,
+   "max_drawdown_pct": 15.07946275142109,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 15,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8040690469641553,
+   "seconds": 0.23,
+   "sharpe": -0.5821422662974579,
+   "skip_reasons": {
+    "below_min_units": 2
+   },
+   "skipped_entries": 2,
+   "sortino": -0.8164094233017276,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.238429543327024,
+   "trades": 354,
+   "trades_per_year": 34.99322274721185,
+   "win_rate_pct": 40.67796610169491,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.267080745341614,
+   "avg_loss": -31.86034946583811,
+   "avg_mae_r": 0.8313725237714283,
+   "avg_mfe_r": 0.7196032990585775,
+   "avg_win": 39.90020091464406,
+   "bars": 60261,
+   "cagr_pct": -1.559090681166897,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 55.650000000000006,
+    "gross_pnl": -1255.5525018521778,
+    "net_pnl": -1469.7281945953448,
+    "slippage": 95.21992684038915,
+    "spread_cost_est": 381.90499999999656,
+    "swap": 63.30576590277778
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 73,
+    "target": 22,
+    "time": 65
+   },
+   "expectancy_r": -0.22330967361881313,
+   "exposure_pct": 3.5445810723353413,
+   "final_equity": 8530.271805404644,
+   "halted": true,
+   "hash": "77e13c79db36df033b22c57730ffc474a5dc754c6422cbef81dd87bd4fa7b0f1",
+   "long_short": {
+    "long": {
+     "n": 81,
+     "net": -490.55531111932964
+    },
+    "short": {
+     "n": 80,
+     "net": -979.1728834760153
+    }
+   },
+   "longest_drawdown_days": 3624.5416666666665,
+   "max_drawdown_pct": 15.034307532532942,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 16,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.580633432168138,
+   "seconds": 0.2,
+   "sharpe": -0.9627289691070323,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.275086401161478,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.697281945953566,
+   "trades": 161,
+   "trades_per_year": 15.914996786161323,
+   "win_rate_pct": 31.677018633540374,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.798245614035087,
+   "avg_loss": -34.35891527341012,
+   "avg_mae_r": 0.8708486959518887,
+   "avg_mfe_r": 0.6562026938355618,
+   "avg_win": 38.80784314932389,
+   "bars": 60261,
+   "cagr_pct": -1.5964410122034534,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 83.16000000000001,
+    "gross_pnl": -1199.5793215002393,
+    "net_pnl": -1502.4133132185311,
+    "slippage": 138.51887310718055,
+    "spread_cost_est": 581.340000000004,
+    "swap": 81.1551186111111
+   },
+   "exit_reasons": {
+    "stop": 56,
+    "target": 14,
+    "time": 44
+   },
+   "expectancy_r": -0.30858139991153555,
+   "exposure_pct": 2.4211347305886064,
+   "final_equity": 8497.586686781457,
+   "halted": true,
+   "hash": "2d9d471cea522fed820f4612ec3d15a55437851fcf1516a98713302daf3f0e9d",
+   "long_short": {
+    "long": {
+     "n": 54,
+     "net": -812.8054452830177
+    },
+    "short": {
+     "n": 60,
+     "net": -689.6078679355134
+    }
+   },
+   "longest_drawdown_days": 3687.4166666666665,
+   "max_drawdown_pct": 15.06007826297071,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 16,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.4601601255082393,
+   "seconds": 0.19,
+   "sharpe": -1.1197665779251182,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.4234425494715095,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -15.024133132185435,
+   "trades": 114,
+   "trades_per_year": 11.2690039355428,
+   "win_rate_pct": 28.94736842105263,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.049792531120332,
+   "avg_loss": -34.21969650929985,
+   "avg_mae_r": 0.8189650344057936,
+   "avg_mfe_r": 0.8255591927543849,
+   "avg_win": 39.96763924304122,
+   "bars": 60261,
+   "cagr_pct": -1.3509371433862882,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 158.69000000000003,
+    "gross_pnl": -652.0458420920552,
+    "net_pnl": -1285.489888252609,
+    "slippage": 281.1094974105536,
+    "spread_cost_est": 930.3849999999891,
+    "swap": 193.64454875
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 195,
+    "stop_gap": 1,
+    "target": 98,
+    "time": 187
+   },
+   "expectancy_r": -0.05987010701197418,
+   "exposure_pct": 10.437928345032443,
+   "final_equity": 8714.510111747399,
+   "halted": true,
+   "hash": "f9be93fb0584572187952b91517e85948a2cdedf447b0c1608d2df1b6bbe4588",
+   "long_short": {
+    "long": {
+     "n": 246,
+     "net": -1429.821329040268
+    },
+    "short": {
+     "n": 236,
+     "net": 144.33144078765895
+    }
+   },
+   "longest_drawdown_days": 3647.2083333333335,
+   "max_drawdown_pct": 15.075511995219426,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 17,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8643834343164826,
+   "seconds": 0.25,
+   "sharpe": -0.42843094082876654,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.626285584102162,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -12.854898882526012,
+   "trades": 482,
+   "trades_per_year": 47.64613944676868,
+   "win_rate_pct": 42.531120331950206,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 13.139130434782608,
+   "avg_loss": -33.265184982979335,
+   "avg_mae_r": 0.8120029976344273,
+   "avg_mfe_r": 0.772802867919375,
+   "avg_win": 35.76086798668359,
+   "bars": 60261,
+   "cagr_pct": -1.3678537554505765,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 140.42000000000002,
+    "gross_pnl": -734.3678844387427,
+    "net_pnl": -1300.595672876258,
+    "slippage": 257.7165477430707,
+    "spread_cost_est": 947.5799999999881,
+    "swap": 168.09124069444445
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 94,
+    "target": 40,
+    "time": 95
+   },
+   "expectancy_r": -0.12194754618988041,
+   "exposure_pct": 5.014852060204776,
+   "final_equity": 8699.404327123742,
+   "halted": true,
+   "hash": "476f699afc315aeaac164f72339fc1f70cb326739a71f2bfabfa436f54dfeb12",
+   "long_short": {
+    "long": {
+     "n": 121,
+     "net": -986.6359911944174
+    },
+    "short": {
+     "n": 109,
+     "net": -313.95968168184066
+    }
+   },
+   "longest_drawdown_days": 3647.2083333333335,
+   "max_drawdown_pct": 15.077334617472548,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 17,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.7166825818039934,
+   "seconds": 0.21,
+   "sharpe": -0.6681369163044341,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.9045364324334704,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -13.00595672876258,
+   "trades": 230,
+   "trades_per_year": 22.735709694516178,
+   "win_rate_pct": 40.0,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.922448979591836,
+   "avg_loss": -34.15265184022107,
+   "avg_mae_r": 0.8186984353623984,
+   "avg_mfe_r": 0.7937343084146975,
+   "avg_win": 37.70645591618046,
+   "bars": 60261,
+   "cagr_pct": -1.5944439556011103,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 164.29000000000002,
+    "gross_pnl": -868.4520135757782,
+    "net_pnl": -1500.6685573512004,
+    "slippage": 286.206542108755,
+    "spread_cost_est": 941.6349999999981,
+    "swap": 181.72000166666666
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 206,
+    "target": 94,
+    "time": 189
+   },
+   "expectancy_r": -0.06786268192671341,
+   "exposure_pct": 10.507625163870497,
+   "final_equity": 8499.331442648825,
+   "halted": true,
+   "hash": "fbe422bce3355317894d7aaaa9acaff56b08a997cd7570790783b1d323af15a8",
+   "long_short": {
+    "long": {
+     "n": 245,
+     "net": -919.6377252948813
+    },
+    "short": {
+     "n": 245,
+     "net": -581.030832056319
+    }
+   },
+   "longest_drawdown_days": 3691.5416666666665,
+   "max_drawdown_pct": 15.006685573511746,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 18,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.841942336980157,
+   "seconds": 0.26,
+   "sharpe": -0.5072678695171344,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -0.7278303402186603,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -15.006685573511746,
+   "trades": 490,
+   "trades_per_year": 48.43694674049098,
+   "win_rate_pct": 43.265306122448976,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 11.833333333333334,
+   "avg_loss": -37.17219611610839,
+   "avg_mae_r": 0.9322075944092529,
+   "avg_mfe_r": 0.569659917461679,
+   "avg_win": 33.518539254583416,
+   "bars": 60261,
+   "cagr_pct": -1.614870774977839,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 70.14,
+    "gross_pnl": -1286.6986355911565,
+    "net_pnl": -1518.4995013963426,
+    "slippage": 114.93726177740827,
+    "spread_cost_est": 505.9200000000028,
+    "swap": 46.723604027777775
+   },
+   "exit_reasons": {
+    "stop": 56,
+    "target": 11,
+    "time": 29
+   },
+   "expectancy_r": -0.3814696806423163,
+   "exposure_pct": 1.885133004762616,
+   "final_equity": 8481.500498603673,
+   "halted": true,
+   "hash": "21eeb08226df38af543ff406d66cd3fe574f56a8f9a76ec42e46a46778319e85",
+   "long_short": {
+    "long": {
+     "n": 42,
+     "net": -422.4212622107675
+    },
+    "short": {
+     "n": 54,
+     "net": -1096.0782391855753
+    }
+   },
+   "longest_drawdown_days": 3691.5416666666665,
+   "max_drawdown_pct": 15.184995013963276,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 18,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.39029236820337937,
+   "seconds": 0.18,
+   "sharpe": -1.2225426078421846,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.4596404717861737,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -15.184995013963276,
+   "trades": 96,
+   "trades_per_year": 9.489687524667621,
+   "win_rate_pct": 30.208333333333332,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.778846153846153,
+   "avg_loss": -35.40632252592755,
+   "avg_mae_r": 0.836254171453339,
+   "avg_mfe_r": 0.8109223821756837,
+   "avg_win": 39.502978531412275,
+   "bars": 60261,
+   "cagr_pct": -1.3322320583022629,
+   "cost_mult": 1.0,
+   "costs": {
+    "commission": 224.21,
+    "gross_pnl": -412.99299634435556,
+    "net_pnl": -1268.7595622383215,
+    "slippage": 378.2447652689654,
+    "spread_cost_est": 1228.9399999999982,
+    "swap": 253.311800625
+   },
+   "exit_reasons": {
+    "halt": 1,
+    "stop": 257,
+    "stop_gap": 2,
+    "target": 136,
+    "time": 228
+   },
+   "expectancy_r": -0.044759637935226124,
+   "exposure_pct": 13.23243889082491,
+   "final_equity": 8731.240437761688,
+   "halted": true,
+   "hash": "c134bb6c69960934cd1ed16dd385ae30cc53350b63e6b3f438c054fa54d4299b",
+   "long_short": {
+    "long": {
+     "n": 302,
+     "net": -638.072711120678
+    },
+    "short": {
+     "n": 322,
+     "net": -630.6868511176435
+    }
+   },
+   "longest_drawdown_days": 3565.5,
+   "max_drawdown_pct": 15.028995010023948,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 19,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.8964327586325137,
+   "seconds": 0.28,
+   "sharpe": -0.36309020904007344,
+   "skip_reasons": {
+    "below_min_units": 1
+   },
+   "skipped_entries": 1,
+   "sortino": -0.5348499462583748,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -12.68759562238312,
+   "trades": 624,
+   "trades_per_year": 61.68296891033954,
+   "win_rate_pct": 44.55128205128205,
+   "years": 10.116244581336984
+  },
+  {
+   "avg_bars_held": 12.936305732484076,
+   "avg_loss": -36.04725031290905,
+   "avg_mae_r": 0.8724668267958873,
+   "avg_mfe_r": 0.6916744462281931,
+   "avg_win": 37.300606120649114,
+   "bars": 60261,
+   "cagr_pct": -1.4857776415202473,
+   "cost_mult": 2.0,
+   "costs": {
+    "commission": 114.24000000000001,
+    "gross_pnl": -993.7403562733618,
+    "net_pnl": -1405.2426259803472,
+    "slippage": 191.77908331809633,
+    "spread_cost_est": 804.5700000000054,
+    "swap": 105.4831863888889
+   },
+   "exit_reasons": {
+    "stop": 74,
+    "target": 27,
+    "time": 56
+   },
+   "expectancy_r": -0.21518182839921218,
+   "exposure_pct": 3.370339025240205,
+   "final_equity": 8594.75737401966,
+   "halted": true,
+   "hash": "3949624d1e6c8be24203cae01c5561f86bd9d2113fe58f352bbf0de4006a3e9b",
+   "long_short": {
+    "long": {
+     "n": 71,
+     "net": -7.646485822638914
+    },
+    "short": {
+     "n": 86,
+     "net": -1397.5961401577083
+    }
+   },
+   "longest_drawdown_days": 3676.4166666666665,
+   "max_drawdown_pct": 15.244047704787999,
+   "params": {
+    "max_bars": 20,
+    "p": 0.02,
+    "seed": 19,
+    "stop_atr": 2.0,
+    "target_atr": 3.0
+   },
+   "profit_factor": 0.6062287737294005,
+   "seconds": 0.19,
+   "sharpe": -0.8662495175894508,
+   "skip_reasons": {},
+   "skipped_entries": 0,
+   "sortino": -1.1526620276236468,
+   "strategy": "random_entry",
+   "tf": "H1",
+   "total_return_pct": -14.052426259803397,
+   "trades": 157,
+   "trades_per_year": 15.519593139300172,
+   "win_rate_pct": 36.94267515923567,
+   "years": 10.116244581336984
+  }
+ ],
+ "timing": {
+  "load_H1": 1.5,
+  "load_H4": 1.2
+ }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QUANT AGENT X1 - command line (V0.3: data layer + market research; no trading, no web terminal yet).
+"""QUANT AGENT X1 - command line (V0.4: data layer, market research, backtest core; no live/paper loop or web terminal yet).
 
     python3 main.py init-db
     python3 main.py import-evtl <zip-or-folder> [--end 2026-12-02]
@@ -11,6 +11,7 @@
     python3 main.py backup | restore <backup-dir>
     python3 main.py status
     python3 main.py research [--out reports/v0.3]   # development data only
+    python3 main.py backtest-ref [--out reports/v0.4]   # reference backtests, development data only
 """
 
 from __future__ import annotations
@@ -167,6 +168,20 @@ def cmd_research(cfg, a):
     _print({k: res[k] for k in ("run_id", "lock_id", "phase", "n_tests", "seconds", "timing")} | summ)
 
 
+def cmd_backtest_ref(cfg, a):
+    from qax.backtest.run import run_reference, write_markdown
+    from qax.data import split
+    s = _store(cfg)
+    if not split.verify_lock(s.con, LOCK_PATH)["ok"]:
+        print("Split kilidi doğrulanamadı.", file=sys.stderr)
+        return 1
+    view = split.DataView(s, json.loads(LOCK_PATH.read_text()), "development")
+    t0 = time.monotonic()
+    res = run_reference(view, cfg, Path(a.out), random_seeds=a.seeds, log=lambda m: print(m, file=sys.stderr))
+    write_markdown(res, Path(a.out) / "BACKTEST_REFERENCE_DEV.md")
+    _print({"runs": len(res["runs"]), "seconds": round(time.monotonic() - t0, 1), "timing": res["timing"]})
+
+
 def cmd_status(cfg, a):
     from qax.data.sync import freshness
     s = _store(cfg)
@@ -191,6 +206,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("restore"); p.add_argument("backup_dir"); p.add_argument("--yes", action="store_true")
     sub.add_parser("status")
     p = sub.add_parser("research"); p.add_argument("--out", default="reports/v0.3")
+    p = sub.add_parser("backtest-ref"); p.add_argument("--out", default="reports/v0.4"); p.add_argument("--seeds", type=int, default=20)
     a = ap.parse_args(argv)
     env = ROOT / ".env"
     load_env_file(env)

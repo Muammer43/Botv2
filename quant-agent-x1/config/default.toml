@@ -46,3 +46,18 @@ page_size = 5000
 lookback_days = 365
 quantile_normal = 0.5
 quantile_conservative = 0.9
+
+[costs]
+# Assumptions for research/paper (broker-specific in reality; chosen conservatively, see ARCHITECTURE §6).
+# Spread is NOT here: history uses the real EV bid/ask; mid-only data uses the spread model.
+commission_usd_per_oz_per_side = 0.035   # = 3.5 $ per 100 oz lot per side (7 $ round turn)
+slippage_usd_per_oz = 0.02               # fixed part, every market/stop fill
+slippage_atr_fraction = 0.01             # + 1 % of ATR(14) of the decision timeframe
+swap_long_annual_rate = 0.055            # financing charged on long notional, per night / 360
+swap_short_annual_rate = 0.015           # charged on short notional too (no credit assumed)
+swap_triple_weekday = 2                  # Wednesday (0 = Monday) counts 3 nights
+broker_leverage = 20.0                   # margin = notional / broker_leverage
+stop_out_margin_level = 0.5              # broker liquidates when equity < 50 % of used margin (applies to everything)
+
+[backtest]
+max_positions = 1                        # V0.4: one position per strategy, no pyramiding

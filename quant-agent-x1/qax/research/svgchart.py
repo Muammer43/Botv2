@@ -101,7 +101,7 @@ def line_chart(title, xs, ys, ylabel, xlabel="", note="", band=None) -> str:
         p.parts.append(f'<circle cx="{X(a):.1f}" cy="{p.y(b):.1f}" r="6" fill="transparent"><title>{escape(f"{a}: {b:.4g}")}</title></circle>')
     for t in _ticks(x0, x1, 10):
         if x0 <= t <= x1:
-            p.parts.append(f'<text class="ax" x="{X(t):.1f}" y="{H - MB + 16}" text-anchor="middle">{_fmt(t)}</text>')
+            p.parts.append(f'<text class="ax" x="{X(t):.1f}" y="{H - MB + 16}" text-anchor="middle">{t:g}</text>')
     if xlabel:
         p.parts.append(f'<text class="ax" x="{(ML + W - MR) / 2}" y="{H - MB + 34}" text-anchor="middle">{escape(xlabel)}</text>')
     return p.svg()

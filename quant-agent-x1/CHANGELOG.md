@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 0.4.0 — 2026-12-05 — V0.4 Backtest Core
+
+### Added
+- `qax/backtest/`: bid/ask price series, causal features, cost model (real spread with stress
+  multiplier, commission, slippage, swap with Wednesday triple, broker stop-out), event-driven
+  single-position engine (next-open fills, gap/stop/target rules, time exits, end-of-data close),
+  risk guard (risk per trade, daily/weekly limits, 15 % hard-drawdown halt, 2x leverage, minimum
+  unit), look-ahead-proof strategy `Context`, snapshot/restore, metrics, deterministic result hash.
+- Reference strategies: buy-and-hold benchmark, random entry null model, pivot breakout.
+- `main.py backtest-ref`; `[costs]` and `[backtest]` config sections; 23 new tests in `tests/v04/`
+  (all ARCHITECTURE §7 mandatory tests, 7/7 mutations caught); results in `reports/v0.4/`.
+
+### Result
+- Random entry: 20/20 seeds lose (median -0.062R per trade). Pivot breakout H4: PF 1.11 at 1x cost,
+  negative at 2x - far below the robustness gate. Nothing here is a strategy candidate.
+
 ## 0.3.0 — 2026-12-05 — V0.3 Quantitative Market Research
 
 ### Added

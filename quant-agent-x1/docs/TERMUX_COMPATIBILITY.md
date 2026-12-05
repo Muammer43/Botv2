@@ -103,6 +103,7 @@ urllib, tomllib, zoneinfo). Derleme gerektiren bağımlılık **yoktur**.
 | Yedek / geri yükleme (52 MB) | 0,27 sn / 0,19 sn, integrity ok |
 
 | V0.3 `research` (221 test, M15+H1+H4 geliştirme verisi) | 28,5 sn, tepe RSS 110 MB |
+| V0.4 `backtest-ref` (49 backtest, H1 60k + H4 16k bar) | 13,5 sn, tepe RSS 41 MB |
 
 **Cihazda doğrulanmadı.** ARM telefonlarda sürelerin 3–10× uzun olması beklenebilir (tahmin,
 ölçüm değil). Cihazda: `sh scripts/install_termux.sh` → çıktıyı ve `var/env_probe_termux.json`

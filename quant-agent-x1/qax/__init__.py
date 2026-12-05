@@ -1,3 +1,3 @@
 """QUANT AGENT X1 PROFESSIONAL."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
