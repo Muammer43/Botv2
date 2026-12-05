@@ -1,0 +1,21 @@
+M15: 240953 bars, 77 tests so far, 20.4 s
+H1: 60261 bars, 154 tests so far, 5.8 s
+H4: 16184 bars, 221 tests so far, 2.3 s
+
+{
+ "charts": 8,
+ "lock_id": "58312e73fdac3488",
+ "n_tests": 221,
+ "net_ci_above_zero": 1,
+ "phase": "development",
+ "run_id": 1,
+ "seconds": 28.5,
+ "significant_q05": 5,
+ "timing": {
+  "H1": 5.8,
+  "H4": 2.3,
+  "M15": 20.4
+ }
+}
+
+wall 29.1 s; child peak RSS MB 110

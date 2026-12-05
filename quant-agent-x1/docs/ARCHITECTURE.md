@@ -91,6 +91,8 @@ V0.1 taslağındaki modül adları tek bir `qax/` Python paketi altında topland
 | `qax/database` | bağlantı (WAL), ileri-yönlü checksum'lı migration, yedek/geri yükleme |
 | `qax/data` | Bar, doğrulama, takvim, MarketStore (tek yazar), resample, clock, spread modeli, split kilidi/DataView, kalite raporu, çapraz kontrol, senkron |
 | `qax/data/providers` | `evtradelabs` (zip/klasör, güvenli okuma), `twelvedata` (stdlib istemci), `csv_provider` |
+| `qax/indicators` | SMA/EMA/RSI/ATR (akış + toplu), onaylı pivotlar (V0.1 prototiplerinden) |
+| `qax/research` | istatistik çekirdeği, geliştirme-fazı çerçevesi, analizler, bulgu kaydı (`research.db`), rapor + SVG |
 | `main.py` | CLI: init-db, import-evtl, sync-td, crosscheck-td, fit-spread, quality-report, split-lock/verify, backup/restore, status |
 
 `bars` tablosu tek satırda bid OHLC (`bo..bc`), ask OHLC (`ao..ac`) veya mid OHLC (`mo..mc`) tutar;

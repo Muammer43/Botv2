@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 0.3.0 — 2026-12-05 — V0.3 Quantitative Market Research
+
+### Added
+- `qax/research/`: statistics core (Newey-West HAC, block bootstrap, robust ACF, Ljung-Box,
+  Lo-MacKinlay variance ratio, Benjamini-Hochberg), development-only research frame, analyses
+  (unconditional distributions, sigma-normalised past-return buckets, dependence, sessions with
+  US/UK DST, day of week, efficiency-ratio regimes with random-walk thresholds and an "uncertain"
+  class, volatility regimes, confirmed-pivot breakouts), research.db finding registry, Turkish
+  Markdown report and dependency-free SVG charts.
+- `qax/indicators/` (promoted V0.1 indicator and pivot prototypes).
+- `main.py research`; 17 new tests in `tests/v03/`; results in `reports/v0.3/`.
+
+### Result
+- 221 tests on development data: no direction edge that survives spread; volatility clustering strong.
+  One weak hypothesis candidate (H4 upside pivot breakout, 5 bars; q = 0.17). No strategy proposed.
+
 ## 0.2.0 — 2026-12-05 — V0.2 Data Intelligence Foundation
 
 ### Added

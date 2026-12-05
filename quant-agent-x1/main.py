@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QUANT AGENT X1 - command line (V0.2: data layer only; no trading, no web terminal yet).
+"""QUANT AGENT X1 - command line (V0.3: data layer + market research; no trading, no web terminal yet).
 
     python3 main.py init-db
     python3 main.py import-evtl <zip-or-folder> [--end 2026-12-02]
@@ -10,6 +10,7 @@
     python3 main.py split-lock | split-verify
     python3 main.py backup | restore <backup-dir>
     python3 main.py status
+    python3 main.py research [--out reports/v0.3]   # development data only
 """
 
 from __future__ import annotations
@@ -150,6 +151,22 @@ def cmd_restore(cfg, a):
     _print(restore(Path(a.backup_dir), cfg.data_dir))
 
 
+def cmd_research(cfg, a):
+    from qax.data import split
+    from qax.research import report
+    from qax.research.run import run_research
+    s = _store(cfg)
+    v = split.verify_lock(s.con, LOCK_PATH)
+    if not v["ok"]:
+        print(f"Split kilidi doğrulanamadı: {v}", file=sys.stderr)
+        return 1
+    lock = json.loads(LOCK_PATH.read_text())
+    view = split.DataView(s, lock, "development")
+    res = run_research(view, cfg.db_path("research"), log=lambda m: print(m, file=sys.stderr))
+    summ = report.write(res, Path(a.out))
+    _print({k: res[k] for k in ("run_id", "lock_id", "phase", "n_tests", "seconds", "timing")} | summ)
+
+
 def cmd_status(cfg, a):
     from qax.data.sync import freshness
     s = _store(cfg)
@@ -173,6 +190,7 @@ def main(argv=None) -> int:
     sub.add_parser("split-lock"); sub.add_parser("split-verify"); sub.add_parser("backup")
     p = sub.add_parser("restore"); p.add_argument("backup_dir"); p.add_argument("--yes", action="store_true")
     sub.add_parser("status")
+    p = sub.add_parser("research"); p.add_argument("--out", default="reports/v0.3")
     a = ap.parse_args(argv)
     env = ROOT / ".env"
     load_env_file(env)

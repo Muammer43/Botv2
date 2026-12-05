@@ -102,6 +102,8 @@ urllib, tomllib, zoneinfo). Derleme gerektiren bağımlılık **yoktur**.
 | Tüm M15'i belleğe Bar nesnesi olarak yükleme | 2,0 sn, tepe RSS 364 MB (kaçınılmalı; akışlı API kullanılır) |
 | Yedek / geri yükleme (52 MB) | 0,27 sn / 0,19 sn, integrity ok |
 
+| V0.3 `research` (221 test, M15+H1+H4 geliştirme verisi) | 28,5 sn, tepe RSS 110 MB |
+
 **Cihazda doğrulanmadı.** ARM telefonlarda sürelerin 3–10× uzun olması beklenebilir (tahmin,
 ölçüm değil). Cihazda: `sh scripts/install_termux.sh` → çıktıyı ve `var/env_probe_termux.json`
 dosyasını gönderin.

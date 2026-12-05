@@ -2,10 +2,9 @@
 
 Otonom strateji araştırma ve paper trading sistemi (XAU/USD, Android/Termux hedefli).
 
-**Mevcut sürüm: 0.2.0 — V0.2 Data Intelligence Foundation.** Veri katmanı çalışır durumda:
-geçmiş veri içe aktarma, Twelve Data senkronu, doğrulama, piyasa takvimi, spread modeli, kalite
-raporu, kilitli veri bölünmesi, yedek/geri yükleme. Bu sürümde hâlâ **işlem botu, strateji,
-backtest motoru veya web terminali yoktur.** Paper sermaye: 10.000 $.
+**Mevcut sürüm: 0.3.0 — V0.3 Quantitative Market Research.** Veri katmanı (V0.2) ve yalnızca
+geliştirme verisi üzerinde istatistiksel piyasa araştırması (V0.3) çalışır durumda. Bu sürümde hâlâ
+**işlem botu, strateji, backtest motoru veya web terminali yoktur.** Paper sermaye: 10.000 $.
 
 ## Belgeler
 
@@ -20,6 +19,7 @@ backtest motoru veya web terminali yoktur.** Paper sermaye: 10.000 $.
 | `reports/v0.1/V0.1_TEST_REPORT.md` | Gerçek test sonuçları |
 | `reports/v0.2-pre/DATA_INTAKE_REPORT.md` | EV Trading Labs geçmiş veri denetimi ve kaynak kararı |
 | `reports/v0.2/V0.2_TEST_REPORT.md` | V0.2 test ve gerçek veri sonuçları |
+| `reports/v0.3/V0.3_TEST_REPORT.md`, `MARKET_RESEARCH_DEV.md` | V0.3 testleri ve piyasa araştırması bulguları |
 
 ## V0.2 kullanım
 
@@ -33,6 +33,7 @@ python3 main.py sync-td                          # 2026-12-02 → son kapanmış
 python3 main.py fit-spread && python3 main.py quality-report
 python3 main.py split-verify                     # config/data_split.lock.json ile karşılaştırır
 python3 main.py backup && python3 main.py status
+python3 main.py research                         # V0.3: yalnızca geliştirme verisi → reports/v0.3
 ```
 
 Termux: `sh scripts/install_termux.sh` (önce okuyun; cihazda henüz doğrulanmadı).
