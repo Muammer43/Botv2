@@ -52,7 +52,7 @@ src/player/    first-person controller + interaction
 src/anomaly/   Dynamic Anomaly Engine (definitions, effects, anchors, manager)
 src/ui/        HUD, TouchControls, menus, theme
 data/i18n/     strings.json (EN/TR)      assets/  generated placeholders
-tests/         custom test framework (13 files)    tools/  asset generator, screenshots, light-zone probe
+tests/         custom test framework (12 files)    tools/  asset generator, screenshots, light-zone probe
 scripts/       setup / build / test scripts          docs/   design, architecture, roadmap, reports, Play requirements
 ```
 

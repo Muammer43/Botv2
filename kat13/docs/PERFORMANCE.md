@@ -4,9 +4,9 @@
 > headless container and software renderers (llvmpipe/lavapipe) whose speed says nothing about phones.
 
 ## Measured (headless, `test_performance`, informational)
-* Scene statistics at the default preset: ~700 nodes, ~220 meshes, ~11 lights, ~130 collision objects; **1 shadow-casting light** (flashlight).
+* Scene statistics at the default preset: 753 nodes, 226 meshes, 10 lights, 137 collision objects; **1 shadow-casting light** (flashlight).
 * Only 3 scripts run per-frame callbacks while idle (Player, InteractionManager, GameManager); anomalies, ambience, lights flicker, lift and autosave use Timers/Tweens. The touch UI redraws only when state changes.
-* 4 scene reloads: object count and static memory (~31 MB) flat — no runtime leak observed.
+* 4 scene reloads: object count (1883→1886) and static memory (56.6 MB, headless) flat; note static memory is higher than the 31 MB seen under Godot 4.3 (different engine version; not investigated) — no runtime leak observed.
 
 ## Design measures for mobile
 * **Renderer:** Mobile (Vulkan) with automatic OpenGL fallback. Evaluation (software renderers, Godot 4.7): `tools/light_zone_probe.gd` — mean luminance inside rooms with only corridor lights on: Forward+ / Mobile / Compatibility all stayed dark (electrical room 0.0015 on all three), corridor control lit (0.34 / 0.31 / 0.37) → light zones work in all three; Mobile chosen as the default for Android (cheaper than Forward+, supports Vulkan features), Compatibility kept as fallback. Must be re-checked on real GPUs.
