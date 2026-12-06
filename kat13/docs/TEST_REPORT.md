@@ -31,14 +31,14 @@ Event injection note: screen events are handed to `TouchControls._input()` direc
 ## 2. Build verification (performed)
 | Check | Result |
 |---|---|
-| Debug APK `scripts/build_android.sh apk` | built, `build/android/kat13-debug.apk` ≈ 86 MB (earlier build; re-run only after the lift/touch changes for the AAB — see below) |
+| Debug APK `scripts/build_android.sh apk` | built after the lift/touch/settings work (contains the elevator scripts), `build/android/kat13-debug.apk` ≈ 86 MB |
 | `aapt2 dump badging` (APK) | package `app.kat13.missingfloor`, versionCode 1 / name 0.1.0, **targetSdk 36**, compileSdk 36, `native-code: 'arm64-v8a'` only, landscape, Vulkan feature *not required* |
 | ELF alignment (APK + AAB libs) | all `LOAD` segments of `libgodot_android.so`, `libc++_shared.so` = **0x4000 (16 KB)**; `zipalign -c -P 16` passes on the APK |
 | Release AAB `scripts/build_android.sh aab` | built after all gameplay changes: `kat13-release.aab` ≈ 28 MB; `jarsigner -verify` → "jar verified"; signed with a generated **TEST key** |
 | Renderer evaluation | `tools/light_zone_probe.gd` on software renderers: Forward+/Mobile/Compatibility all keep closed rooms dark with only corridor lights on (electrical room 0.0015 on all three) |
 | Screenshots | 14 renders in `docs/screenshots/` (menu, rooms, corridor, anomalies, lift, touch HUD, settings incl. Touch tab) — Mobile renderer on lavapipe |
 
-The debug APK was built **before** the lift/touch/settings work finished; only the AAB was rebuilt afterwards. The APK should be rebuilt (`scripts/build_android.sh apk`) before any device test.
+Both packages were built after the last gameplay change (the final test run followed; no game code changed after the builds, only docs). `build/` is git-ignored: rebuild with `scripts/build_android.sh`.
 
 ## 3. Not run / cannot be verified here
 | Check | Why |
