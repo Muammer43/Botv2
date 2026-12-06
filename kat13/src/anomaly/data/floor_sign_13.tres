@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnomalyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/anomaly/anomaly_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://src/anomaly/effects/sign_change_effect.gd" id="2_fx"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"floor_sign_13"
+category = 0
+name_key = "ANOMALY_FLOOR_SIGN_13"
+difficulty = 1
+allowed_tags = PackedStringArray("floor_sign")
+min_night = 1
+max_night = 99
+min_shift_time = 0.0
+weight = 1.0
+cooldown = 90.0
+lifetime = 80.0
+tension = 0.35
+effect_script = ExtResource("2_fx")
+start_params = {
+"text_key": "ANOMALY_SIGN_13"
+}
+end_params = {}
+detect_range = 5.0
+success_flags = PackedStringArray("saw_floor_13")
+fail_flags = PackedStringArray("missed_floor_13")

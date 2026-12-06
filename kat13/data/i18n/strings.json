@@ -1,0 +1,442 @@
+{
+	"GAME_SUBTITLE": {
+		"en": "THE MISSING FLOOR",
+		"tr": "KAYIP KAT"
+	},
+	"MENU_CONTINUE": {
+		"en": "Continue",
+		"tr": "Devam Et"
+	},
+	"MENU_NEW_GAME": {
+		"en": "New Game",
+		"tr": "Yeni Oyun"
+	},
+	"MENU_SETTINGS": {
+		"en": "Settings",
+		"tr": "Ayarlar"
+	},
+	"MENU_QUIT": {
+		"en": "Quit",
+		"tr": "Çıkış"
+	},
+	"MENU_SEED": {
+		"en": "Seed (optional, blank = random)",
+		"tr": "Tohum (isteğe bağlı, boş = rastgele)"
+	},
+	"MENU_PLACEHOLDER_NOTICE": {
+		"en": "V0.1 Playable Foundation - placeholder assets",
+		"tr": "V0.1 Oynanabilir Temel - yer tutucu varlıklar"
+	},
+	"MENU_LOAD_FAILED": {
+		"en": "Could not load the save file.",
+		"tr": "Kayıt dosyası yüklenemedi."
+	},
+	"PAUSE_TITLE": {
+		"en": "PAUSED",
+		"tr": "DURAKLATILDI"
+	},
+	"PAUSE_RESUME": {
+		"en": "Resume",
+		"tr": "Devam Et"
+	},
+	"PAUSE_SAVE": {
+		"en": "Save Game",
+		"tr": "Oyunu Kaydet"
+	},
+	"PAUSE_SAVED": {
+		"en": "Game saved.",
+		"tr": "Oyun kaydedildi."
+	},
+	"PAUSE_SAVE_FAILED": {
+		"en": "Saving failed.",
+		"tr": "Kayıt başarısız."
+	},
+	"PAUSE_QUIT_MENU": {
+		"en": "Save & Quit to Main Menu",
+		"tr": "Kaydet ve Ana Menüye Dön"
+	},
+	"PAUSE_SEED": {
+		"en": "Seed: %d",
+		"tr": "Tohum: %d"
+	},
+	"PAUSE_SUMMARY": {
+		"en": "Reports: %d correct, %d false, %d missed",
+		"tr": "Raporlar: %d doğru, %d yanlış, %d kaçırılan"
+	},
+	"SET_TITLE": {
+		"en": "Settings",
+		"tr": "Ayarlar"
+	},
+	"SET_BACK": {
+		"en": "Back",
+		"tr": "Geri"
+	},
+	"SET_RESET_DEFAULTS": {
+		"en": "Reset all to defaults",
+		"tr": "Tümünü varsayılana döndür"
+	},
+	"SET_TAB_GRAPHICS": {
+		"en": "Graphics",
+		"tr": "Grafik"
+	},
+	"SET_TAB_AUDIO": {
+		"en": "Audio",
+		"tr": "Ses"
+	},
+	"SET_TAB_CONTROLS": {
+		"en": "Controls",
+		"tr": "Kontroller"
+	},
+	"SET_TAB_ACCESS": {
+		"en": "Accessibility",
+		"tr": "Erişilebilirlik"
+	},
+	"SET_TAB_LANGUAGE": {
+		"en": "Language",
+		"tr": "Dil"
+	},
+	"SET_PRESET": {
+		"en": "Quality preset",
+		"tr": "Kalite ön ayarı"
+	},
+	"SET_PRESET_LOW": {
+		"en": "Low (Android profile)",
+		"tr": "Düşük (Android profili)"
+	},
+	"SET_PRESET_MED": {
+		"en": "Medium",
+		"tr": "Orta"
+	},
+	"SET_PRESET_HIGH": {
+		"en": "High",
+		"tr": "Yüksek"
+	},
+	"SET_SHADOWS": {
+		"en": "Shadows",
+		"tr": "Gölgeler"
+	},
+	"SET_SHADOWS_OFF": {
+		"en": "Off",
+		"tr": "Kapalı"
+	},
+	"SET_SHADOWS_FLASH": {
+		"en": "Flashlight only",
+		"tr": "Yalnızca el feneri"
+	},
+	"SET_SHADOWS_ALL": {
+		"en": "All lights",
+		"tr": "Tüm ışıklar"
+	},
+	"SET_MSAA": {
+		"en": "Anti-aliasing (MSAA)",
+		"tr": "Kenar yumuşatma (MSAA)"
+	},
+	"SET_OFF": {
+		"en": "Off",
+		"tr": "Kapalı"
+	},
+	"SET_MSAA_2X": {
+		"en": "2x",
+		"tr": "2x"
+	},
+	"SET_MSAA_4X": {
+		"en": "4x",
+		"tr": "4x"
+	},
+	"SET_FOV": {
+		"en": "Field of view",
+		"tr": "Görüş alanı"
+	},
+	"SET_BRIGHTNESS": {
+		"en": "Brightness",
+		"tr": "Parlaklık"
+	},
+	"SET_FULLSCREEN": {
+		"en": "Fullscreen",
+		"tr": "Tam ekran"
+	},
+	"SET_VSYNC": {
+		"en": "V-Sync",
+		"tr": "Dikey senkron"
+	},
+	"SET_VOL_MASTER": {
+		"en": "Master volume",
+		"tr": "Ana ses"
+	},
+	"SET_VOL_MUSIC": {
+		"en": "Music volume",
+		"tr": "Müzik sesi"
+	},
+	"SET_VOL_SFX": {
+		"en": "Effects volume",
+		"tr": "Efekt sesi"
+	},
+	"SET_VOL_AMBIENCE": {
+		"en": "Ambience volume",
+		"tr": "Ortam sesi"
+	},
+	"SET_VOL_VOICE": {
+		"en": "Voice volume",
+		"tr": "Konuşma sesi"
+	},
+	"SET_MOUSE_SENS": {
+		"en": "Mouse sensitivity",
+		"tr": "Fare hassasiyeti"
+	},
+	"SET_GAMEPAD_SENS": {
+		"en": "Gamepad look sensitivity",
+		"tr": "Gamepad bakış hassasiyeti"
+	},
+	"SET_INVERT_Y": {
+		"en": "Invert vertical look",
+		"tr": "Dikey bakışı ters çevir"
+	},
+	"SET_CROUCH_TOGGLE": {
+		"en": "Crouch is a toggle (not hold)",
+		"tr": "Eğilme tuşu aç/kapa olsun (basılı tutma yerine)"
+	},
+	"SET_REBIND_HINT": {
+		"en": "Click a key to rebind it, then press the new key. Esc cancels.",
+		"tr": "Değiştirmek için bir tuşa tıkla, sonra yeni tuşa bas. Esc iptal eder."
+	},
+	"SET_RESET_BINDINGS": {
+		"en": "Reset key bindings",
+		"tr": "Tuş atamalarını sıfırla"
+	},
+	"SET_PRESS_KEY": {
+		"en": "Press a key...",
+		"tr": "Bir tuşa bas..."
+	},
+	"SET_CAMERA_MOTION": {
+		"en": "Camera motion (head bob / sway)",
+		"tr": "Kamera sallanması (adım sallanması / sallanma)"
+	},
+	"SET_REDUCE_FLASHING": {
+		"en": "Reduce flashing lights",
+		"tr": "Yanıp sönen ışıkları azalt"
+	},
+	"SET_SUBTITLES": {
+		"en": "Subtitles for sounds",
+		"tr": "Sesler için altyazı"
+	},
+	"SET_LANGUAGE": {
+		"en": "Language",
+		"tr": "Dil"
+	},
+	"SET_LANG_AUTO": {
+		"en": "Automatic (system)",
+		"tr": "Otomatik (sistem)"
+	},
+	"SET_LANG_EN": {
+		"en": "English",
+		"tr": "English"
+	},
+	"SET_LANG_TR": {
+		"en": "Türkçe",
+		"tr": "Türkçe"
+	},
+	"ACTION_MOVE_FORWARD": {
+		"en": "Move forward",
+		"tr": "İleri"
+	},
+	"ACTION_MOVE_BACK": {
+		"en": "Move back",
+		"tr": "Geri"
+	},
+	"ACTION_MOVE_LEFT": {
+		"en": "Move left",
+		"tr": "Sola"
+	},
+	"ACTION_MOVE_RIGHT": {
+		"en": "Move right",
+		"tr": "Sağa"
+	},
+	"ACTION_SPRINT": {
+		"en": "Sprint",
+		"tr": "Koş"
+	},
+	"ACTION_CROUCH": {
+		"en": "Crouch",
+		"tr": "Eğil"
+	},
+	"ACTION_INTERACT": {
+		"en": "Interact",
+		"tr": "Etkileşim"
+	},
+	"ACTION_FLASHLIGHT": {
+		"en": "Flashlight",
+		"tr": "El feneri"
+	},
+	"ACTION_REPORT": {
+		"en": "Report anomaly",
+		"tr": "Anomali bildir"
+	},
+	"PROMPT_OPEN": {
+		"en": "Open",
+		"tr": "Aç"
+	},
+	"PROMPT_CLOSE": {
+		"en": "Close",
+		"tr": "Kapat"
+	},
+	"PROMPT_LOCKED": {
+		"en": "Locked",
+		"tr": "Kilitli"
+	},
+	"PROMPT_UNLOCK": {
+		"en": "Unlock with key",
+		"tr": "Anahtarla aç"
+	},
+	"PROMPT_PICKUP": {
+		"en": "Pick up %s",
+		"tr": "%s al"
+	},
+	"PROMPT_EXAMINE": {
+		"en": "Examine",
+		"tr": "İncele"
+	},
+	"PROMPT_PRESS": {
+		"en": "Press button",
+		"tr": "Düğmeye bas"
+	},
+	"PROMPT_BREAKER_OFF": {
+		"en": "Cut the corridor power",
+		"tr": "Koridor elektriğini kes"
+	},
+	"PROMPT_BREAKER_ON": {
+		"en": "Restore the corridor power",
+		"tr": "Koridor elektriğini ver"
+	},
+	"ITEM_KEY_ELECTRICAL": {
+		"en": "Electrical room key",
+		"tr": "Elektrik odası anahtarı"
+	},
+	"MSG_DOOR_LOCKED": {
+		"en": "It's locked.",
+		"tr": "Kilitli."
+	},
+	"MSG_NEED_KEY": {
+		"en": "Locked. You need a key.",
+		"tr": "Kilitli. Bir anahtar gerekiyor."
+	},
+	"MSG_UNLOCKED": {
+		"en": "Unlocked.",
+		"tr": "Kilit açıldı."
+	},
+	"MSG_KEY_COLLECTED": {
+		"en": "Picked up: %s",
+		"tr": "Alındı: %s"
+	},
+	"MSG_ENTRANCE_LOCKED": {
+		"en": "The front door stays locked until the shift ends.",
+		"tr": "Ön kapı vardiya bitene kadar kilitli."
+	},
+	"MSG_STAIRS_LOCKED": {
+		"en": "The stairwell door is locked. (Not available in V0.1)",
+		"tr": "Merdiven kapısı kilitli. (V0.1'de erişilemez)"
+	},
+	"MSG_ELEVATOR_OUT": {
+		"en": "Out of service for maintenance.",
+		"tr": "Asansör bakımda."
+	},
+	"MSG_REPORT_OK": {
+		"en": "Anomaly logged.",
+		"tr": "Anomali kaydedildi."
+	},
+	"MSG_REPORT_FALSE": {
+		"en": "Nothing out of place here. (False report)",
+		"tr": "Burada olağandışı bir şey yok. (Yanlış bildirim)"
+	},
+	"MSG_BREAKER_OFF": {
+		"en": "The corridor lights die.",
+		"tr": "Koridor ışıkları söndü."
+	},
+	"MSG_BREAKER_ON": {
+		"en": "The corridor lights hum back to life.",
+		"tr": "Koridor ışıkları uğuldayarak geri geldi."
+	},
+	"MSG_SHIFT_DONE": {
+		"en": "Test shift complete. The summary is in the pause menu.",
+		"tr": "Test vardiyası tamamlandı. Özet duraklatma menüsünde."
+	},
+	"OBJ_START": {
+		"en": "Patrol the corridor. If something looks wrong, look at it and press [%s] to report it.",
+		"tr": "Koridoru devriye gez. Yanlış görünen bir şey olursa ona bak ve bildirmek için [%s] tuşuna bas."
+	},
+	"OBJ_KEY": {
+		"en": "You have the electrical room key. The door is on the north side of the corridor. [%s] reports an anomaly.",
+		"tr": "Elektrik odası anahtarı sende. Kapı koridorun kuzey tarafında. Anomali bildirmek için [%s]."
+	},
+	"OBJ_DONE": {
+		"en": "Test shift complete. You may keep exploring.",
+		"tr": "Test vardiyası tamamlandı. Dolaşmaya devam edebilirsin."
+	},
+	"HUD_FLASHLIGHT_ON": {
+		"en": "Flashlight on",
+		"tr": "El feneri açık"
+	},
+	"SIGN_GROUND_FLOOR": {
+		"en": "GROUND FLOOR",
+		"tr": "ZEMİN KAT"
+	},
+	"SIGN_APARTMENT": {
+		"en": "Apt. %d",
+		"tr": "Daire %d"
+	},
+	"SIGN_SECURITY": {
+		"en": "SECURITY",
+		"tr": "GÜVENLİK"
+	},
+	"SIGN_ELECTRICAL": {
+		"en": "ELECTRICAL",
+		"tr": "ELEKTRİK"
+	},
+	"SIGN_EXIT": {
+		"en": "EXIT",
+		"tr": "ÇIKIŞ"
+	},
+	"SIGN_STAIRS": {
+		"en": "STAIRS",
+		"tr": "MERDİVEN"
+	},
+	"SIGN_BREAKER": {
+		"en": "MAIN BREAKER",
+		"tr": "ANA SİGORTA"
+	},
+	"SIGN_DIRECTORY": {
+		"en": "FLOOR DIRECTORY\n12   11   10   9\n8   7   6   5\n4   3   2   1\nGROUND",
+		"tr": "KAT REHBERİ\n12   11   10   9\n8   7   6   5\n4   3   2   1\nZEMİN"
+	},
+	"SIGN_NOTICE": {
+		"en": "NOTICE\nLift out of service.\nNight guard: patrol\nat the top of each hour.",
+		"tr": "DUYURU\nAsansör bakımda.\nGece görevlisi: her saat\nbaşı devriye."
+	},
+	"SUB_DOOR_CREAK": {
+		"en": "[A door creaks]",
+		"tr": "[Bir kapı gıcırdıyor]"
+	},
+	"SUB_MURMUR": {
+		"en": "[Muffled voices, far away]",
+		"tr": "[Uzaktan boğuk sesler]"
+	},
+	"SUB_THUD": {
+		"en": "[A dull thud from above]",
+		"tr": "[Yukarıdan boğuk bir gümleme]"
+	},
+	"ANOMALY_FLOOR_SIGN_13": {
+		"en": "The floor sign reads 13",
+		"tr": "Kat tabelası 13 yazıyor"
+	},
+	"ANOMALY_DOOR_AJAR": {
+		"en": "An apartment door is ajar",
+		"tr": "Bir daire kapısı aralık"
+	},
+	"ANOMALY_SIGN_13": {
+		"en": "FLOOR 13",
+		"tr": "KAT 13"
+	},
+	"ANOMALY_INDICATOR_13": {
+		"en": "13",
+		"tr": "13"
+	}
+}

@@ -1,0 +1,30 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/game/game_root.gd" id="1_root"]
+[ext_resource type="Script" path="res://src/world/building_slice.gd" id="2_level"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://src/anomaly/anomaly_manager.gd" id="4_anom"]
+[ext_resource type="Script" path="res://src/world/ambient_events.gd" id="5_amb"]
+[ext_resource type="Script" path="res://src/ui/hud.gd" id="6_hud"]
+[ext_resource type="Script" path="res://src/ui/pause_menu.gd" id="7_pause"]
+
+[node name="GameRoot" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="Level" type="Node3D" parent="."]
+script = ExtResource("2_level")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="AnomalyManager" type="Node" parent="."]
+script = ExtResource("4_anom")
+
+[node name="AmbientEvents" type="Node" parent="."]
+script = ExtResource("5_amb")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("7_pause")

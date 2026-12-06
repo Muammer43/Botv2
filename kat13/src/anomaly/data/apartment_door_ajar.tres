@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnomalyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/anomaly/anomaly_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://src/anomaly/effects/door_ajar_effect.gd" id="2_fx"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"apartment_door_ajar"
+category = 3
+name_key = "ANOMALY_DOOR_AJAR"
+difficulty = 2
+allowed_tags = PackedStringArray("apartment_door")
+min_night = 1
+max_night = 99
+min_shift_time = 0.0
+weight = 1.0
+cooldown = 60.0
+lifetime = 70.0
+tension = 0.45
+effect_script = ExtResource("2_fx")
+start_params = {
+"angle_deg": 14.0
+}
+end_params = {}
+detect_range = 5.0
+success_flags = PackedStringArray()
+fail_flags = PackedStringArray("missed_door_ajar")
