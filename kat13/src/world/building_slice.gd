@@ -373,7 +373,8 @@ func _build_corridor_props() -> void:
 
 	# Fire extinguisher, notice board, mailbox row.
 	Blockout.box(_props, "ExtinguisherMount", Vector3(7.2, 1.0, -HALF_W + 0.07), Vector3(0.1, 0.3, 0.05), &"trim", C, false)
-	Blockout.box(_props, "Extinguisher", Vector3(7.2, 0.95, -HALF_W + 0.17), Vector3(0.13, 0.42, 0.13), &"extinguisher", C)
+	var extinguisher := Blockout.box(_props, "Extinguisher", Vector3(7.2, 0.95, -HALF_W + 0.17), Vector3(0.13, 0.42, 0.13), &"extinguisher", C)
+	_add_anchor(&"extinguisher", ["wall_prop"], extinguisher)
 	var board := Blockout.box(_props, "NoticeBoard", Vector3(22.0, 1.6, HALF_W - 0.06), Vector3(1.2, 0.8, 0.04), &"wood", C, false)
 	Blockout.box(board, "Paper1", Vector3(-0.3, 0.05, -0.03), Vector3(0.3, 0.4, 0.01), &"paper", C, false)
 	Blockout.box(board, "Paper2", Vector3(0.2, -0.05, -0.03), Vector3(0.4, 0.3, 0.01), &"paper", C, false)
@@ -438,7 +439,9 @@ func _build_lights() -> void:
 		f.position = Vector3(3.0 + 5.0 * i, H - 0.04, 0)
 		f.flicker = (i == 2)
 		f.shadow_tier = 2
+		f.reportable = true
 		_lights.add_child(f)
+		_add_anchor(StringName("light_%d" % i), ["ceiling_light"], f)
 	var sec := FluorescentLight.new()
 	sec.name = "SecurityLight"
 	sec.zone = &"security"

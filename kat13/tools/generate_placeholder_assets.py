@@ -250,6 +250,15 @@ def make_audio():
     slide = band(rng.standard_normal(n), 60, 900) * (0.4 + 0.6 * np.sin(np.pi * np.clip(tk / 1.4, 0, 1))) * 0.9
     slide += np.sin(2 * np.pi * 48 * tk) * 0.25
     write_wav(SFX / "lift_doors.wav", fade(slide))
+    # --- V0.2: three muffled knocks behind a door
+    n = int(SR * 1.3)
+    kn = np.zeros(n)
+    for off in (0.0, 0.32, 0.64):
+        st = int(SR * off)
+        k = int(SR * 0.16)
+        tk2 = np.arange(k) / SR
+        kn[st:st + k] += (band(rng.standard_normal(k), 80, 700) * 1.2 + np.sin(2 * np.pi * 140 * tk2)) * env_exp(k, 0.03)
+    write_wav(SFX / "knock.wav", fade(kn * 0.8))
 
 
 if __name__ == "__main__":

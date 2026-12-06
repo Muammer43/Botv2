@@ -16,6 +16,7 @@ extends Node3D
 @onready var hud: HUD = $HUD
 @onready var touch: TouchControls = $TouchControls
 @onready var pause_menu: PauseMenu = $PauseMenu
+var perf_logger: PerfLogger
 
 const AUTOSAVE_SECONDS := 90.0
 var _autosave_timer: Timer
@@ -31,6 +32,9 @@ func _ready() -> void:
 	anomalies.configure(GameManager.run_seed, GameManager.night, AnomalyCatalog.load_all(),
 		level.anchors, anomaly_options)
 	hud.bind_anomaly_manager(anomalies)
+	perf_logger = PerfLogger.new()
+	perf_logger.name = "PerfLogger"
+	add_child(perf_logger)
 	pause_menu.set_save_callback(save_game)
 	touch.player = player
 	touch.set_enabled(true)

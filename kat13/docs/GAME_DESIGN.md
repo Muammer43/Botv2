@@ -17,7 +17,7 @@ skeleton only**: patrol, notice, report (hit/false alarm), expiry of missed anom
 | Interaction | Doors (hinged, collide while swinging, open away from the player), locked door + key, breaker switch, notices |
 | Lighting | Fluorescent fixtures (one flickers), light "zones" so the corridor does not light rooms, breaker kills the corridor zone, flashlight with lag + shadows |
 | Audio | Placeholder ambience loops, 3D one-shots, random distant events (seeded), subtitles/captions for sounds |
-| Anomalies | 2 definitions: **floor_sign_13** (sign text → "FLOOR 13"), **apartment_door_ajar** (a door found slightly open) |
+| Anomalies | 6 definitions (V0.1: 3, V0.2: +3 — see below); first two: **floor_sign_13** (sign text → "FLOOR 13"), **apartment_door_ajar** (a door found slightly open) |
 | Menus | Main menu (Continue/New Game+seed/Settings/Quit), pause menu, settings (graphics, audio, controls+rebinding, accessibility, language) |
 | Persistence | Versioned JSON save: player, doors, active anomalies, flags, keys, stats |
 | Languages | English and Turkish |
@@ -33,6 +33,11 @@ Fear Director (tension pacing), camera/CCTV system, story/night structure and en
 anomaly categories already reserved in the enum, voice acting, real art/audio, Android touch UI.
 See [ROADMAP.md](ROADMAP.md).
 
+
+## V0.2 anomaly pack
+* **light_dies** (LIGHT): one of five corridor ceiling lights goes dark with a buzz while the others keep burning; the player has to notice and report it. Refused if the breaker is already off.
+* **extinguisher_missing** (MISSING_OBJECT): the red extinguisher on the corridor wall vanishes (only the visual; the empty bracket can still be targeted).
+* **door_knock** (SOUND): muffled knocks every ~3.5 s behind one closed apartment door; find the door and report it. Subtitle `[knocking]`.
 
 ## Android V0.1 additions
 * Controls: touch joystick (left), look drag (right), buttons Use / Light / Report / Run (latch) / Crouch (latch) / Pause.

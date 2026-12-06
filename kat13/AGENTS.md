@@ -20,6 +20,11 @@ Claude Code is the only developer of this project. Target platform: **Android / 
 * Code style: tabs, typed GDScript, `class_name` for reusable types; every player-visible string via `data/i18n/strings.json` (EN + TR, tests check both). New test files must be added to `CASES` in `tests/test_runner.gd`.
 * Headless tests cannot inject screen events through the viewport (0×0 window) — touch tests call `TouchControls._input()` directly.
 
+## Current stage: V0.2 (Device Test Kit + Anomaly Pack)
+* The owner waived the V0.1 device gate (2026-12-06); V0.1/V0.2 remain **unverified on a device** — never write otherwise. Next: V0.3 = run on real phones with the test kit.
+* `PerfLogger` (`src/core/perf_logger.gd`, setting `debug/perf_overlay`) = on-screen stats + `user://perf_log.csv`; battery/temperature need `adb` (docs/PERFORMANCE.md).
+* Anomalies now: floor_sign_13, apartment_door_ajar, elevator_opens_empty, light_dies, extinguisher_missing, door_knock (15 anchors). `FluorescentLight.set_blackout()` is separate from the breaker (`set_powered`).
+
 ## Commands
 `scripts/setup_godot_linux.sh` · `scripts/setup_android_linux.sh` · `scripts/run_tests.sh [--filter=x]` · `scripts/build_android.sh apk|aab` · `scripts/run_game.sh`
 Branching: develop on the assigned feature branch; no PR unless asked.

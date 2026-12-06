@@ -23,6 +23,7 @@ const SFX := {
 	&"distant_thud": "res://assets/audio/sfx/distant_thud.wav",
 	&"lift_ding": "res://assets/audio/sfx/lift_ding.wav",
 	&"lift_doors": "res://assets/audio/sfx/lift_doors.wav",
+	&"knock": "res://assets/audio/sfx/knock.wav",
 }
 const AMBIENCE := {
 	&"room_tone": "res://assets/audio/ambience/room_tone.wav",

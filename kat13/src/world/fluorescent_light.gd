@@ -14,8 +14,10 @@ extends Node3D
 @export var hum := true
 @export var shadow_tier := 2          # 0 = never, 1/2 = see SettingsManager.apply_shadow_quality
 @export var housing_size := Vector3(1.2, 0.06, 0.18)
+@export var reportable := false       # adds a small collider so an anomaly on this light can be reported
 
 var powered := true
+var blackout := false                 # anomaly: this fixture is dead even though the zone has power
 var _light: OmniLight3D
 var _housing: MeshInstance3D
 var _housing_mat: StandardMaterial3D
@@ -47,6 +49,18 @@ func _ready() -> void:
 		_light.add_to_group("shadow_tier_%d" % shadow_tier)
 		_light.shadow_enabled = SettingsManager.shadows_enabled_for_tier(shadow_tier)
 
+	if reportable:
+		var body := StaticBody3D.new()
+		body.name = "ReportBody"
+		body.collision_layer = Layers.WORLD
+		body.collision_mask = 0
+		var cs := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = housing_size + Vector3(0.0, 0.04, 0.0)
+		cs.shape = shape
+		body.add_child(cs)
+		add_child(body)
+
 	if hum:
 		_hum_player = AudioManager.make_loop_3d(&"fluorescent_hum", -22.0, 9.0)
 		_hum_player.position = Vector3(0, -0.2, 0)
@@ -69,6 +83,16 @@ func set_powered(on: bool) -> void:
 	powered = on
 	_apply_state()
 	_schedule_flicker()
+
+
+func set_blackout(on: bool) -> void:
+	blackout = on
+	_apply_state()
+	_schedule_flicker()
+
+
+func is_lit() -> bool:
+	return powered and not blackout
 
 
 func _on_power_changed(changed_zone: StringName, on: bool) -> void:
@@ -94,9 +118,9 @@ func _reduce_flashing() -> bool:
 func _apply_state() -> void:
 	if _tween:
 		_tween.kill()
-	_set_level(1.0 if powered else 0.0)
+	_set_level(1.0 if is_lit() else 0.0)
 	if _hum_player:
-		_hum_player.stream_paused = not powered
+		_hum_player.stream_paused = not is_lit()
 
 
 ## level 0..1 scales light + emissive housing.
@@ -113,12 +137,12 @@ func _schedule_flicker() -> void:
 	if _timer == null:
 		return
 	_timer.stop()
-	if flicker and powered and not _reduce_flashing():
+	if flicker and is_lit() and not _reduce_flashing():
 		_timer.start(randf_range(0.8, 4.5))
 
 
 func _on_flicker_timer() -> void:
-	if not (flicker and powered) or _reduce_flashing():
+	if not (flicker and is_lit()) or _reduce_flashing():
 		return
 	if _tween:
 		_tween.kill()

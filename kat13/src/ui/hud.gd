@@ -31,11 +31,14 @@ func _ready() -> void:
 	Events.language_changed.connect(func(_l: String) -> void: _refresh_objective())
 	Events.settings_changed.connect(func(key: String) -> void:
 		if key == "controls/touch_ui":
-			_refresh_objective())
+			_refresh_objective()
+		elif key == "debug/perf_overlay":
+			_sync_overlay())
 	_debug_timer = Timer.new()
 	_debug_timer.wait_time = 0.4
 	_debug_timer.timeout.connect(_update_debug)
 	add_child(_debug_timer)
+	_sync_overlay()
 
 
 func bind_anomaly_manager(m: AnomalyManager) -> void:
@@ -148,6 +151,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		set_debug_visible(not _debug.visible)
 
 
+func _sync_overlay() -> void:
+	set_debug_visible(bool(SettingsManager.get_value("debug/perf_overlay")))
+
+
 func set_debug_visible(v: bool) -> void:
 	_debug.visible = v
 	if v:
@@ -160,12 +167,13 @@ func set_debug_visible(v: bool) -> void:
 func _update_debug() -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var pos := player.global_position if player else Vector3.ZERO
+	var m := PerfLogger.sample()
 	var lines: PackedStringArray = [
-		"KAT 13 v%s  (debug F3)" % GameManager.VERSION,
-		"fps %d   objects %d   static mem %.1f MB" % [
-			Engine.get_frames_per_second(),
-			int(Performance.get_monitor(Performance.OBJECT_COUNT)),
-			Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0],
+		"KAT 13 v%s  (%s %s)" % [GameManager.VERSION, RenderingServer.get_current_rendering_method(),
+			RenderingServer.get_current_rendering_driver_name()],
+		"fps %d   cpu %.1f ms   physics %.1f ms" % [m.fps, m.process_ms, m.physics_ms],
+		"draw %d   prims %d   objects %d   mem %.0f MB   vram %.0f MB" % [
+			m.draw_calls, m.primitives, m.objects, m.static_mem_mb, m.vram_mb],
 		"seed %d  night %d  play %.0fs" % [GameManager.run_seed, GameManager.night, GameManager.play_time],
 		"pos %.1f %.1f %.1f" % [pos.x, pos.y, pos.z],
 		"stats %s" % str(GameManager.stats),

@@ -47,7 +47,7 @@ func test_game_scene_starts_cleanly() -> void:
 	await wait_frames(30)
 	assert_eq(GameManager.state, GameManager.State.PLAYING, "state is PLAYING")
 	assert_true(g.level.doors.size() >= 10, "level has its doors (%d)" % g.level.doors.size())
-	assert_eq(g.level.anchors.size(), 9, "nine anomaly anchors")
+	assert_eq(g.level.anchors.size(), 15, "fifteen anomaly anchors")
 	assert_true(g.anomalies.plan.size() > 0, "anomaly plan generated from the seed")
 	g.queue_free()
 	await wait_frames(2)

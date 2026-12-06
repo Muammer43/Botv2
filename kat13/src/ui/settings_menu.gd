@@ -175,6 +175,7 @@ func _build_graphics(p: VBoxContainer) -> void:
 	if not TouchMode.is_native_mobile():      # window management does not exist on phones
 		_check(p, "SET_FULLSCREEN", "graphics/fullscreen")
 		_check(p, "SET_VSYNC", "graphics/vsync")
+	_check(p, "SET_PERF_OVERLAY", "debug/perf_overlay")
 
 
 func _build_audio(p: VBoxContainer) -> void:

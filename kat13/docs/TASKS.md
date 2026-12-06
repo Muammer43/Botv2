@@ -1,4 +1,11 @@
-# TASKS — V0.1 Android Playable Foundation
+# TASKS — V0.2 Device Test Kit + Anomaly Pack
+
+## V0.2 (container-verified)
+- [x] Performance overlay + CSV `PerfLogger` (Settings → Graphics)
+- [x] Anomalies: ceiling light dies, fire extinguisher missing, door knock (+ tests, EN/TR, placeholder sound)
+- [x] Version 0.2.0 / code 2, APK + AAB rebuilt and re-inspected
+
+## V0.1 (container-verified unless noted)
 
 ## Done (container-verified unless noted)
 - [x] Godot 4.7 migration, Mobile renderer + OpenGL fallback, landscape, aspect-ratio-safe layout
@@ -11,7 +18,7 @@
 - [x] Automated tests, screenshots, docs, Google Play requirement check (official sources, dated)
 
 ## Open — needs a device or a later stage
-- [ ] Install and play on real phones; tune touch layout/sensitivity; measure FPS/thermal/battery per profile (V0.2)
+- [ ] Install and play on real phones; tune touch layout/sensitivity; measure FPS/thermal/battery per profile (V0.3, with the V0.2 test kit)
 - [ ] 16 KB-page device/emulator test; OpenGL-fallback device test
 - [ ] Validate AAB with bundletool; real upload key; real package name
 - [ ] Billing, AdMob (test ads), UMP consent, privacy policy, data-safety inventory, age rating, store listing (V0.8/V0.9)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (Android) — Device Test Kit + Anomaly Pack (not device-verified)
+- **Device test kit:** Settings → Graphics → "Performance overlay + log". Shows fps, CPU/physics ms, draw calls, primitives, objects, memory, VRAM on screen and appends the same numbers once a second to `user://perf_log.csv` (header = model, GPU, renderer, preset, FPS cap, window size). No per-frame work (one Timer).
+- Three new anomalies: **ceiling light dies** (LIGHT), **fire extinguisher missing** (MISSING_OBJECT), **knocking behind an apartment door** (SOUND, new placeholder `knock.wav`). Anomaly catalogue: 6 definitions, 15 anchors (5 ceiling lights, extinguisher).
+- `FluorescentLight`: `blackout` state (independent of the breaker) and an opt-in report collider.
+- Version 0.2.0 / code 2. Tests: 107 -> 121.
+
 ## 0.1.0 (Android) — Android Playable Foundation (in review, not device-verified)
 - **Platform change:** Android/Google Play first (was Windows/Steam). Godot 4.3 -> 4.7, renderer Forward+ -> Mobile (+OpenGL fallback), landscape.
 - Touch controls: joystick (floating/fixed), look drag, Use/Light/Report/Run/Crouch/Pause buttons, multi-touch, sensitivity, scale/opacity, left-handed, safe area.

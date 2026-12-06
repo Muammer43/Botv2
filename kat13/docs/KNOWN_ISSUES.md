@@ -1,7 +1,7 @@
-# KNOWN_ISSUES (V0.1 Android Playable Foundation)
+# KNOWN_ISSUES (V0.2 Device Test Kit + Anomaly Pack; V0.1 items still open)
 
 ## A. Not verified on a physical device (the build container has no phone, no emulator, no KVM)
-1. **Nothing has been run on an Android device.** The APK/AAB were produced and inspected statically (manifest, ABIs, ELF alignment, signature), never installed or launched.
+1. **Nothing has been run on an Android device** (V0.1 and V0.2). The project owner asked to continue to V0.2 without a device test, so the V0.1 gate is open, not passed. The APK/AAB were produced and inspected statically (manifest, ABIs, ELF alignment, signature), never installed or launched.
 2. **Touch ergonomics are unproven:** button sizes/positions, thumb reach, look sensitivity defaults, dead zone, latching sprint/crouch, safe-area handling on real notches/gesture bars. Only logic was tested with injected events.
 3. **Real performance is unknown:** no FPS, frame-time, battery or thermal measurement exists. The Low/30 FPS mobile defaults are a design choice, not a measured result.
 4. **Mobile renderer on real GPUs** (Adreno/Mali/PowerVR) and the **OpenGL fallback path** were not exercised; only software Vulkan/GL (llvmpipe/lavapipe) renders were seen. Light-zone behaviour (`light_cull_mask`) was probed on those software renderers only.
@@ -16,8 +16,15 @@
 * Billing, AdMob, UMP consent, privacy policy, data-safety inventory, age rating, store listing, icon/promo graphics: not started (see ROADMAP).
 * All textures/audio are generated placeholders; no real app icon artwork beyond the placeholder SVG.
 
+## A2. V0.2 specifics
+* The performance log can only be trusted from a real phone; its numbers in the container are meaningless. **Battery level and temperature are not recorded** (GDScript has no API for them) — read them with `adb shell dumpsys battery` / `dumpsys thermalservice` (see docs/PERFORMANCE.md).
+* Where `user://` lives on Android (internal app dir vs `Android/data/<pkg>/files`) was not checked on a device; the exact path is written in the log header (`# user_dir=`) and the doc lists both `adb` ways to fetch it.
+* `Performance.TIME_PROCESS` / `RENDERING_INFO_*` draw-call numbers come back as 0 under the headless dummy renderer; real values are untested.
+* The knock sound is a synthesised placeholder; whether it is audible/localisable ("which door?") on phone speakers is untested. The `door_knock` anomaly only starts on a closed door.
+* `light_dies` is refused when the corridor breaker is off; there is no "light comes back on its own" variant yet.
+
 ## C. Gameplay / content limits of V0.1
-* Only the corridor level exists (security room, corridor, electrical room, lift); apartments are closed doors with alcoves. No nights, evidence, notebook, CCTV, mimic entity, Fear Director.
+* Only the corridor level exists (6 anomalies now) (security room, corridor, electrical room, lift); apartments are closed doors with alcoves. No nights, evidence, notebook, CCTV, mimic entity, Fear Director.
 * Turkish strings are first drafts, not reviewed by a native speaker.
 * The lift "ride" is a short fake ride that returns to the same floor; the "13" button is intentionally dead.
 * The open security-door leaf can catch a player walking diagonally out of the room (found by the playthrough test; the player slides but may stall at the leaf tip).

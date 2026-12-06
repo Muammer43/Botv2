@@ -554,5 +554,29 @@
  "ANOMALY_ELEVATOR_OPENS": {
   "en": "Lift doors open by themselves",
   "tr": "Asansör kapıları kendiliğinden açılıyor"
+ },
+ "ANOMALY_LIGHT_DIES": {
+  "en": "A corridor light has died",
+  "tr": "Koridor lambalarından biri söndü"
+ },
+ "ANOMALY_EXTINGUISHER_MISSING": {
+  "en": "The fire extinguisher is missing",
+  "tr": "Yangın tüpü kayıp"
+ },
+ "ANOMALY_DOOR_KNOCK": {
+  "en": "Knocking behind a door",
+  "tr": "Bir kapının ardından vurma sesi"
+ },
+ "SUB_LIGHT_DIES": {
+  "en": "[a light buzzes and dies]",
+  "tr": "[bir lamba vızıldayıp sönüyor]"
+ },
+ "SUB_KNOCK": {
+  "en": "[knocking]",
+  "tr": "[vurma sesi]"
+ },
+ "SET_PERF_OVERLAY": {
+  "en": "Performance overlay + log",
+  "tr": "Performans paneli + kayıt"
  }
 }

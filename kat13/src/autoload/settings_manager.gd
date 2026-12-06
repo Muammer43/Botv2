@@ -37,6 +37,7 @@ const SCHEMA := {
 	"controls/left_handed": [false],              # mirrors the layout
 	"accessibility/camera_motion": [true],     # head bob / camera shake on or off
 	"accessibility/reduce_flashing": [false],  # no strobing light effects
+	"debug/perf_overlay": [false],            # device test kit: on-screen stats + CSV log in user://
 	"general/language": [""],                  # "" = auto (system), otherwise "en"/"tr"
 }
 

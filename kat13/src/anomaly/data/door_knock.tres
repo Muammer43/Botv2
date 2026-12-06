@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnomalyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/anomaly/anomaly_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://src/anomaly/effects/door_knock_effect.gd" id="2_fx"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"door_knock"
+category = 5
+name_key = "ANOMALY_DOOR_KNOCK"
+difficulty = 3
+allowed_tags = PackedStringArray("apartment_door")
+min_night = 1
+max_night = 99
+min_shift_time = 30.0
+weight = 1.0
+cooldown = 90.0
+lifetime = 60.0
+tension = 0.6
+effect_script = ExtResource("2_fx")
+start_params = {
+"interval": 3.5
+}
+end_params = {}
+detect_range = 6.0
+success_flags = PackedStringArray()
+fail_flags = PackedStringArray("missed_knock")

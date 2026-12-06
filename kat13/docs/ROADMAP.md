@@ -3,11 +3,13 @@
 The target platform changed from Windows/Steam to **Android/Google Play**. Rule: a stage is not left until it is verified;
 anything needing a physical device stays "unverified" until a device test is recorded in TEST_REPORT.md.
 
+> **Decision (2026-12-06):** the project owner told me to move on to V0.2 although V0.1 was never run on a phone. That waives the "verify the prototype first" gate *for scheduling only* — the V0.1 items stay listed as **not verified on device** in KNOWN_ISSUES.md and nothing is claimed that was not run. No phone/emulator is available in the build container, so device verification itself cannot be done by me; V0.2 therefore ships the tools to do it (see below).
+
 | Stage | Content | Status |
 |---|---|---|
 | **V0.1 Android Playable Foundation** | Godot 4.7 + Mobile renderer, touch controls, security room, corridor, working elevator, flashlight, lighting, audio, 3 anomalies, graphics profiles, 30/60 FPS, TR/EN, autosave, APK + AAB pipeline | **Built and tested in a container (APK/AAB produced). NOT yet verified on a physical device → this gate is still open** |
-| V0.2 Device verification & tuning | Install on real phones (low/mid/high), measure FPS/thermals/battery per profile, fix touch ergonomics, 16 KB-page device test | Not started — needs a device |
-| V0.3 Anomaly breadth | More anomaly categories (light, sound, object, mirror…), night scaling, more anchors | Not started |
+| **V0.2 Device test kit + anomaly pack** | Performance overlay and CSV log (`PerfLogger`) for measuring on real phones; three more anomalies (ceiling light dies, fire extinguisher missing, knocking behind a door), 6 anomalies in total | **Built and tested in a container (APK/AAB 0.2.0 produced). Not run on a device** |
+| V0.3 Device verification & tuning | Install on real phones (low/mid/high) with the V0.2 test kit, measure FPS/thermals/battery per profile, fix touch ergonomics, 16 KB-page device test; then more anomaly categories (mirror, camera, time), night scaling | Not started — needs a device |
 | V0.4 Fear Director | Adaptive pacing from player behaviour (stress, stamina, flashlight, reports) | Not started |
 | V0.5 Security cameras | CCTV monitors, camera-only anomalies | Not started |
 | V0.6 Story | 7 nights, evidence collection + task notebook, mimic entity, alternate endings | Not started |

@@ -7,6 +7,9 @@ const PATHS: Array[String] = [
 	"res://src/anomaly/data/floor_sign_13.tres",
 	"res://src/anomaly/data/apartment_door_ajar.tres",
 	"res://src/anomaly/data/elevator_opens_empty.tres",
+	"res://src/anomaly/data/light_dies.tres",
+	"res://src/anomaly/data/extinguisher_missing.tres",
+	"res://src/anomaly/data/door_knock.tres",
 ]
 
 
