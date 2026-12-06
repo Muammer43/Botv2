@@ -202,6 +202,14 @@ func _show_crash_notice(info: Dictionary) -> void:
 	detail.text = tr("CRASH_DETAIL") % [int(info.get("uptime_s", 0)), int(info.get("play_s", 0)), int(info.get("fps", 0)),
 		int(info.get("mem_mb", 0)), int(info.get("vram_mb", 0)), ", ".join(PackedStringArray(ev.slice(maxi(0, ev.size() - 5))))]
 	vb.add_child(detail)
+	var diag := Label.new()
+	diag.name = "DiagInfo"
+	diag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	diag.add_theme_font_size_override("font_size", 16)
+	diag.add_theme_color_override("font_color", Color(1.0, 0.7, 0.2))
+	diag.text = tr("CRASH_DIAG") % [int(info.get("diag", 0)), CrashGuard.diag_names(int(info.get("diag", 0))),
+		CrashGuard.diag_stage, CrashGuard.diag_names()]
+	vb.add_child(diag)
 	var log_box := TextEdit.new()
 	log_box.name = "Log"
 	log_box.editable = false

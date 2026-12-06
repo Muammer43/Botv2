@@ -81,8 +81,10 @@ func _build_environment() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.12, 0.15, 0.16)
 	env.ambient_light_energy = 0.28
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.fog_enabled = true
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR if CrashGuard.disabled("fog") else Environment.TONE_MAPPER_FILMIC
+	if CrashGuard.disabled("lights"):
+		env.ambient_light_energy = 1.2          # diagnosis: no lights, so brighten the ambient to keep it visible
+	env.fog_enabled = not CrashGuard.disabled("fog")
 	env.fog_light_color = Color(0.03, 0.04, 0.04)
 	env.fog_density = 0.025
 	env.adjustment_enabled = true
@@ -284,7 +286,10 @@ func _build_security_room() -> void:
 	lamp.omni_range = 3.2
 	lamp.light_cull_mask = S
 	lamp.position = Vector3(5.35, 1.15, 2.7)
-	_lights.add_child(lamp)
+	if CrashGuard.disabled("lights"):
+		lamp.free()
+	else:
+		_lights.add_child(lamp)
 	Blockout.box(_props, "LampBody", Vector3(5.35, 0.9, 2.7), Vector3(0.1, 0.28, 0.1), &"plastic_dark", S, false)
 
 
@@ -496,6 +501,8 @@ func _build_lights() -> void:
 
 
 func _build_audio() -> void:
+	if CrashGuard.disabled("audio3d"):
+		return
 	var motor := AudioManager.make_loop_3d(&"elevator_motor", -10.0, 18.0)
 	motor.name = "LiftMotor"
 	motor.position = Vector3(ELEVATOR_X, 2.0, -3.5)

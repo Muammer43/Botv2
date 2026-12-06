@@ -19,6 +19,8 @@ var _timer: Timer
 
 
 func start(seed_value: int) -> void:
+	if CrashGuard.disabled("ambient"):
+		return
 	_rng.seed = seed_value ^ 0x13
 	_timer = Timer.new()
 	_timer.one_shot = true

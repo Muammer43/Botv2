@@ -36,16 +36,17 @@ func _ready() -> void:
 	_housing.layers = light_mask
 	add_child(_housing)
 
-	_light = OmniLight3D.new()
-	_light.light_color = color
-	_light.light_energy = energy
-	_light.omni_range = light_range
-	_light.omni_attenuation = 1.3
-	_light.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
-	_light.light_cull_mask = light_mask
-	_light.position = Vector3(0, -0.25, 0)
-	add_child(_light)
-	if shadow_tier > 0:
+	if not CrashGuard.disabled("lights"):
+		_light = OmniLight3D.new()
+		_light.light_color = color
+		_light.light_energy = energy
+		_light.omni_range = light_range
+		_light.omni_attenuation = 1.3
+		_light.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
+		_light.light_cull_mask = light_mask
+		_light.position = Vector3(0, -0.25, 0)
+		add_child(_light)
+	if _light != null and shadow_tier > 0:
 		_light.add_to_group("shadow_tier_%d" % shadow_tier)
 		_light.shadow_enabled = SettingsManager.shadows_enabled_for_tier(shadow_tier)
 
@@ -61,7 +62,7 @@ func _ready() -> void:
 		body.add_child(cs)
 		add_child(body)
 
-	if hum:
+	if hum and not CrashGuard.disabled("audio3d"):
 		_hum_player = AudioManager.make_loop_3d(&"fluorescent_hum", -22.0, 9.0)
 		_hum_player.position = Vector3(0, -0.2, 0)
 		_hum_player.autoplay = false

@@ -186,6 +186,14 @@ func _build_graphics(p: VBoxContainer) -> void:
 		AudioManager.play_ui(&"ui_click", -8.0)
 		CrashGuard.request_renderer("mobile" if on else ""))
 	p.add_child(r)
+	var diag := Button.new()
+	diag.name = "ResetDiag"
+	diag.text = tr("SET_DIAG_RESET") % [CrashGuard.diag_stage, CrashGuard.diag_names()]
+	diag.disabled = CrashGuard.diag_stage == 0
+	diag.pressed.connect(func() -> void:
+		CrashGuard.set_diag_stage(0)
+		_rebuild())
+	p.add_child(diag)
 	var note := Label.new()
 	note.text = tr("SET_RENDERER_NOTE") % RenderingServer.get_current_rendering_method()
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

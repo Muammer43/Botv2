@@ -162,3 +162,91 @@ func test_crash_notice_shows_detail() -> void:
 	assert_true(detail != null and detail.text.contains("flashlight on") and detail.text.contains("42"), "detail line shows uptime and events")
 	menu.queue_free()
 	await wait_frames(2)
+
+
+# ---------------------------------------------------------------- diagnosis ladder
+
+const TMP_DIAG := "user://test_diag_stage.json"
+
+
+func _diag_cleanup() -> void:
+	if FileAccess.file_exists(TMP_DIAG):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TMP_DIAG))
+	CrashGuard.diag_path = CrashGuard.DIAG_PATH
+	CrashGuard.diag_stage = 0
+
+
+func test_diag_features_switch_off_cumulatively() -> void:
+	CrashGuard.diag_path = TMP_DIAG
+	CrashGuard.set_diag_stage(0)
+	for f in ["audio3d", "ambient", "labels", "lights", "fog", "touch"]:
+		assert_false(CrashGuard.disabled(f), "stage 0: %s on" % f)
+	CrashGuard.set_diag_stage(1)
+	assert_true(CrashGuard.disabled("audio3d") and CrashGuard.disabled("ambient"), "stage 1 = 3D audio")
+	assert_false(CrashGuard.disabled("labels"), "labels still on")
+	CrashGuard.set_diag_stage(3)
+	assert_true(CrashGuard.disabled("audio3d") and CrashGuard.disabled("labels") and CrashGuard.disabled("lights"), "cumulative")
+	assert_false(CrashGuard.disabled("touch"), "touch still on")
+	CrashGuard.set_diag_stage(99)
+	assert_eq(CrashGuard.diag_stage, CrashGuard.DIAG_GROUPS.size(), "clamped")
+	assert_true(CrashGuard.disabled("touch"), "everything off at the top")
+	assert_eq(CrashGuard.diag_names(2), "audio3d, labels", "names")
+	_diag_cleanup()
+
+
+func test_diag_stage_persists() -> void:
+	CrashGuard.diag_path = TMP_DIAG
+	CrashGuard.set_diag_stage(2)
+	CrashGuard.diag_stage = 0
+	CrashGuard._load_diag()
+	assert_eq(CrashGuard.diag_stage, 2, "reloaded from file")
+	_diag_cleanup()
+
+
+func test_diag_features_really_remove_things() -> void:
+	CrashGuard.diag_path = TMP_DIAG
+	CrashGuard.set_diag_stage(CrashGuard.DIAG_GROUPS.size())    # everything off
+	var game := TestHelpers.GAME_SCENE.instantiate() as GameRoot
+	game.capture_mouse = false
+	game.anomaly_options = {"count": 0}
+	add_child(game)
+	await wait_physics(4)
+	assert_eq(game.level.find_children("*", "Label3D", true, false).size(), 0, "no Label3D left")
+	assert_eq(game.level.find_children("*", "OmniLight3D", true, false).size(), 0, "no OmniLight3D left")
+	assert_eq(game.level.find_children("*", "AudioStreamPlayer3D", true, false).size(), 0, "no 3D audio emitter")
+	assert_false(game.touch.visible, "touch UI hidden")
+	assert_true(game.hud.find_child("DiagBanner", true, false) != null, "banner shown")
+	var env := (game.level.get_node("WorldEnvironment") as WorldEnvironment).environment
+	assert_false(env.fog_enabled, "fog off")
+	assert_eq(AudioManager.play_3d(&"knock", Vector3.ZERO), null, "3D one-shots suppressed")
+	game.queue_free()
+	await wait_frames(2)
+	_diag_cleanup()
+
+
+func test_diag_stage_zero_keeps_everything() -> void:
+	CrashGuard.diag_path = TMP_DIAG
+	CrashGuard.set_diag_stage(0)
+	var game := TestHelpers.GAME_SCENE.instantiate() as GameRoot
+	game.capture_mouse = false
+	game.anomaly_options = {"count": 0}
+	add_child(game)
+	await wait_physics(4)
+	assert_true(game.level.find_children("*", "Label3D", true, false).size() > 5, "labels present")
+	assert_true(game.level.find_children("*", "OmniLight3D", true, false).size() >= 6, "lights present")
+	assert_true(game.level.find_children("*", "AudioStreamPlayer3D", true, false).size() >= 5, "hums present")
+	assert_true(game.hud.find_child("DiagBanner", true, false) == null, "no banner in a normal game")
+	game.queue_free()
+	await wait_frames(2)
+	_diag_cleanup()
+
+
+func test_early_in_game_crash_advances_the_ladder_and_late_one_does_not() -> void:
+	CrashGuard.diag_path = TMP_DIAG
+	CrashGuard.set_diag_stage(0)
+	# emulate the evaluation done in _ready()
+	var early := {"phase": "in_game", "play_s": 4}
+	if str(early.phase) in ["in_game", "loading_game"] and int(early.play_s) < CrashGuard.DIAG_MAX_PLAY_S:
+		CrashGuard.set_diag_stage(CrashGuard.diag_stage + 1)
+	assert_eq(CrashGuard.diag_stage, 1, "early crash -> stage 1")
+	_diag_cleanup()

@@ -135,6 +135,20 @@ func _build() -> void:
 	_flash_hint.visible = false
 	root.add_child(_flash_hint)
 
+	if CrashGuard.diag_stage > 0:
+		var banner := Label.new()
+		banner.name = "DiagBanner"
+		banner.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		banner.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		banner.offset_right = -110
+		banner.offset_top = 22
+		banner.text = tr("DIAG_BANNER") % [CrashGuard.diag_stage, CrashGuard.diag_names()]
+		banner.add_theme_font_size_override("font_size", 15)
+		banner.add_theme_color_override("font_color", Color(1.0, 0.7, 0.2))
+		banner.add_theme_color_override("font_outline_color", Color.BLACK)
+		banner.add_theme_constant_override("outline_size", 4)
+		root.add_child(banner)
+
 	_debug = Label.new()
 	_debug.position = Vector2(24, 100)
 	_debug.add_theme_font_size_override("font_size", 14)

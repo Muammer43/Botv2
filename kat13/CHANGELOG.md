@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 (Android) — diagnosis ladder (2026-12-06)
+Third phone report (0.3.3, **Compatibility/OpenGL ES 3.2, Mali-G720**): still closes — **so it is not the Vulkan renderer.** Crash screen: phase in game, 6 s uptime (2 s of play), fps 30, 59 MB memory (not a memory kill), events only `state 1`, `state 2` (no anomaly, flashlight or input yet).
+- Container tests never ran real audio, real touch or a real GPU, so the cause is unknown. New **diagnosis ladder** (`CrashGuard.DIAG_GROUPS`): when a run dies within 30 s of play, the next start switches one more suspect group off, cumulatively: 1 positional audio + ambient events, 2 all Label3D, 3 all lights, 4 fog + tonemapper, 5 on-screen controls. An orange "DIAGNOSIS n (off: …)" banner shows the level; Settings → Graphics resets it. The first level at which the game survives names the culprit group.
+- Verified on the desktop: each stage really removes its nodes (test), top stage runs 45 s without script errors. Tests 145 -> 150. Version 0.3.4 / code 7.
+
 ## 0.3.3 (Android) — OpenGL by default on phones (2026-12-06)
 Phone report: on a Mali-G720 phone (2407FPN8EG) the game closes **a few seconds after "New game"** on the Mobile (Vulkan) renderer; the menu draws fine. No crash cause could be found without the device, so phones now start with the **Compatibility renderer (OpenGL ES 3)**: `rendering_method.mobile="gl_compatibility"` in `project.godot` (desktop development keeps `mobile`). The game runs 40 s on the desktop in Compatibility mode and looks the same in a screenshot.
 - Settings → Graphics: "Vulkan renderer (experimental)" opt-in (override file), replaces the OpenGL checkbox.

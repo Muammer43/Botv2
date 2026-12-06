@@ -5,7 +5,7 @@ extends Node
 
 enum State { MENU, LOADING, PLAYING, PAUSED }
 
-const VERSION := "0.3.3"
+const VERSION := "0.3.4"
 const GAME_SCENE := "res://src/game/game_root.tscn"
 const MENU_SCENE := "res://src/ui/main_menu.tscn"
 

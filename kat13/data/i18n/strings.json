@@ -650,5 +650,17 @@
  "SET_VULKAN_RENDERER": {
   "en": "Vulkan renderer (experimental - may crash on some phones)",
   "tr": "Vulkan görüntüleyici (deneysel - bazı telefonlarda oyunu kapatabilir)"
+ },
+ "DIAG_BANNER": {
+  "en": "DIAGNOSIS %d (off: %s)",
+  "tr": "TEŞHİS %d (kapalı: %s)"
+ },
+ "SET_DIAG_RESET": {
+  "en": "Reset diagnosis (now %d, off: %s)",
+  "tr": "Teşhisi sıfırla (şimdi %d, kapalı: %s)"
+ },
+ "CRASH_DIAG": {
+  "en": "Diagnosis level of that run: %d (off: %s). Next start: %d (off: %s). Just press New Game again.",
+  "tr": "O çalıştırmanın teşhis seviyesi: %d (kapalı: %s). Sonraki açılış: %d (kapalı: %s). Yeni Oyun'a tekrar basmanız yeterli."
  }
 }

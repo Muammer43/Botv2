@@ -103,6 +103,8 @@ func play_ui(sound: StringName, volume_db: float = 0.0) -> void:
 ## when subtitles are enabled. Returns the player used (or null).
 func play_3d(sound: StringName, position: Vector3, volume_db: float = 0.0,
 		pitch: float = 1.0, subtitle_key: String = "") -> AudioStreamPlayer3D:
+	if CrashGuard.disabled("audio3d"):
+		return null
 	var stream := get_stream(sound)
 	if stream == null:
 		return null

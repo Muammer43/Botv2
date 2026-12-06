@@ -39,7 +39,15 @@ func _ready() -> void:
 	add_child(perf_logger)
 	pause_menu.set_save_callback(save_game)
 	touch.player = player
-	touch.set_enabled(true)
+	if CrashGuard.disabled("touch"):
+		touch.set_enabled(false)
+		touch.visible = false
+		touch.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		touch.set_enabled(true)
+	if CrashGuard.disabled("labels"):
+		for l in level.find_children("*", "Label3D", true, false):
+			l.free()
 
 	Events.report_result.connect(_on_report_result)
 	Events.shift_completed.connect(_on_shift_completed)

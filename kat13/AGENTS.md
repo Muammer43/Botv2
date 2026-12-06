@@ -29,6 +29,7 @@ Claude Code is the only developer of this project. Target platform: **Android / 
 * Settings panel was off-screen: **never use `set_anchors_preset(FULL_RECT)` on a code-built Control — use `set_anchors_and_offsets_preset`** (the former leaves size 0).
 * "Game closes by itself" — unknown cause, not reproducible on desktop. `CrashGuard` autoload (phase flag + previous log tail on the menu) and the OpenGL fallback (`user://renderer_override.cfg`) exist to diagnose it. Ask the owner for the crash-screen screenshot before guessing.
 * `AnomalyManager.activate()` always checks anchor tags, even with `force`.
+* The crash is **not** renderer-specific (OpenGL ES 3.2 on Mali-G720 also dies ~2 s into play, 59 MB memory). 0.3.4 `CrashGuard.DIAG_GROUPS` ladder switches suspects off after each early crash — read the stage from the owner's crash screenshot / banner; the first surviving stage names the group.
 
 ## Commands
 `scripts/setup_godot_linux.sh` · `scripts/setup_android_linux.sh` · `scripts/run_tests.sh [--filter=x]` · `scripts/build_android.sh apk|aab` · `scripts/run_game.sh`

@@ -16,9 +16,23 @@ const OVERRIDE_PATH := "user://renderer_override.cfg"
 const LOG_DIR := "user://logs"
 
 var previous_crash: Dictionary = {}    # empty = the last run ended cleanly (or first start)
+## Diagnosis ladder (0.3.4). When the game dies within DIAG_MAX_PLAY_S seconds of play, the next start
+## switches one more suspect group off (cumulative), until the game survives; the last group that was
+## switched off before it survived contains the cause. Stage 0 = everything on (normal game).
+const DIAG_PATH := "user://diag_stage.json"
+const DIAG_MAX_PLAY_S := 30
+const DIAG_GROUPS := [
+	{"name": "audio3d", "features": ["audio3d", "ambient"]},   # positional sound (hums, one-shots, ambient events)
+	{"name": "labels", "features": ["labels"]},                 # all Label3D (signs, clock, door numbers)
+	{"name": "lights", "features": ["lights"]},                 # every ceiling/desk OmniLight3D
+	{"name": "fog", "features": ["fog"]},                       # fog + filmic tonemapper
+	{"name": "touch", "features": ["touch"]},                   # on-screen controls
+]
 const HEARTBEAT_SECONDS := 3.0
 const MAX_EVENTS := 8
 
+var diag_stage := 0
+var diag_path := DIAG_PATH
 var phase := "boot"
 var events: Array = []                 # newest last: "12s anomaly_activated light_dies@light_0"
 var _heartbeat: Timer
@@ -29,6 +43,10 @@ var override_path := OVERRIDE_PATH
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	previous_crash = read_flag()
+	_load_diag()
+	if not previous_crash.is_empty() and str(previous_crash.get("phase", "")) in ["in_game", "loading_game"] \
+			and int(previous_crash.get("play_s", 0)) < DIAG_MAX_PLAY_S:
+		set_diag_stage(diag_stage + 1)
 	set_phase("boot")
 	# Breadcrumbs for the next start: what the game was doing when it died. Every call is a small
 	# file write at a rare event; the heartbeat adds uptime/fps/memory so a kill by Android
@@ -64,6 +82,41 @@ func set_phase(p: String) -> void:
 	_write_flag()
 
 
+## True when `feature` is switched off by the diagnosis ladder.
+func disabled(feature: String) -> bool:
+	for i in mini(diag_stage, DIAG_GROUPS.size()):
+		if feature in DIAG_GROUPS[i].features:
+			return true
+	return false
+
+
+func diag_names(stage: int = -1) -> String:
+	var n := diag_stage if stage < 0 else stage
+	var names: PackedStringArray = []
+	for i in mini(n, DIAG_GROUPS.size()):
+		names.append(DIAG_GROUPS[i].name)
+	return ", ".join(names) if not names.is_empty() else "-"
+
+
+func set_diag_stage(stage: int) -> void:
+	diag_stage = clampi(stage, 0, DIAG_GROUPS.size())
+	var f := FileAccess.open(diag_path, FileAccess.WRITE)
+	if f != null:
+		f.store_string(JSON.stringify({"stage": diag_stage}))
+		f.close()
+
+
+func _load_diag() -> void:
+	diag_stage = 0
+	if FileAccess.file_exists(diag_path):
+		var f := FileAccess.open(diag_path, FileAccess.READ)
+		if f != null:
+			var d: Variant = JSON.parse_string(f.get_as_text())
+			f.close()
+			if d is Dictionary:
+				diag_stage = clampi(int(d.get("stage", 0)), 0, DIAG_GROUPS.size())
+
+
 ## Remember a notable event (also written to the flag file straight away).
 func note(text: String) -> void:
 	events.append("%ds %s" % [int(Time.get_ticks_msec() / 1000.0), text])
@@ -90,6 +143,7 @@ func _write_flag() -> void:
 		"fps": int(Engine.get_frames_per_second()),
 		"mem_mb": int(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0),
 		"vram_mb": int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0),
+		"diag": diag_stage,
 		"events": events,
 	}))
 	f.close()
