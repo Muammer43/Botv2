@@ -60,7 +60,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_pad = Pad.new()
 	_pad.owner_tc = self
-	_pad.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pad.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_pad)
 	for b in BUTTONS:

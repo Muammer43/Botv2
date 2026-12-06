@@ -16,6 +16,7 @@ const CASES: Array[String] = [
 	"res://tests/cases/test_anomalies_v02.gd",
 	"res://tests/cases/test_anomalies_v03.gd",
 	"res://tests/cases/test_perf_logger.gd",
+	"res://tests/cases/test_crash_guard.gd",
 	"res://tests/cases/test_save_load.gd",
 	"res://tests/cases/test_scene_flow.gd",
 	"res://tests/cases/test_progression.gd",

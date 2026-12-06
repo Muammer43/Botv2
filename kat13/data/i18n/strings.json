@@ -24,8 +24,8 @@
   "tr": "Tohum (isteğe bağlı, boş = rastgele)"
  },
  "MENU_PLACEHOLDER_NOTICE": {
-  "en": "V0.1 Playable Foundation - placeholder assets",
-  "tr": "V0.1 Oynanabilir Temel - yer tutucu varlıklar"
+  "en": "Prototype (not final) - placeholder assets",
+  "tr": "Prototip (son hali değil) - yer tutucu varlıklar"
  },
  "MENU_LOAD_FAILED": {
   "en": "Could not load the save file.",
@@ -594,5 +594,57 @@
  "SUB_FIGURE": {
   "en": "[a low thud close by]",
   "tr": "[yakında alçak bir tok ses]"
+ },
+ "SET_COMPAT_RENDERER": {
+  "en": "Compatibility renderer (OpenGL) - use if the game crashes",
+  "tr": "Uyumluluk modu (OpenGL) - oyun kapanıyorsa açın"
+ },
+ "SET_RENDERER_NOTE": {
+  "en": "Takes effect after restarting the app. Current renderer: %s",
+  "tr": "Uygulama yeniden başlatılınca geçerli olur. Şu anki görüntüleyici: %s"
+ },
+ "CRASH_TITLE": {
+  "en": "The game closed unexpectedly last time",
+  "tr": "Oyun geçen sefer beklenmedik şekilde kapandı"
+ },
+ "CRASH_BODY": {
+  "en": "Where: %s  -  version %s  -  renderer %s  -  device %s. A screenshot of this screen helps fix it.",
+  "tr": "Nerede: %s  -  sürüm %s  -  görüntüleyici %s  -  cihaz %s. Bu ekranın görüntüsünü gönderirseniz düzeltmeye yardımcı olur."
+ },
+ "CRASH_PHASE_BOOT": {
+  "en": "while starting",
+  "tr": "açılırken"
+ },
+ "CRASH_PHASE_MENU": {
+  "en": "in the main menu",
+  "tr": "ana menüde"
+ },
+ "CRASH_PHASE_LOADING_GAME": {
+  "en": "while loading the game",
+  "tr": "oyun yüklenirken"
+ },
+ "CRASH_PHASE_IN_GAME": {
+  "en": "during play",
+  "tr": "oynarken"
+ },
+ "CRASH_PHASE_?": {
+  "en": "unknown",
+  "tr": "bilinmiyor"
+ },
+ "CRASH_NO_LOG": {
+  "en": "(no log from the previous run was found)",
+  "tr": "(önceki çalıştırmanın kaydı bulunamadı)"
+ },
+ "CRASH_USE_COMPAT": {
+  "en": "Use compatibility mode (OpenGL)",
+  "tr": "Uyumluluk modunu (OpenGL) kullan"
+ },
+ "CRASH_COMPAT_SET": {
+  "en": "Set - close and reopen the game",
+  "tr": "Ayarlandı - oyunu kapatıp yeniden açın"
+ },
+ "CRASH_CLOSE": {
+  "en": "Close",
+  "tr": "Kapat"
  }
 }

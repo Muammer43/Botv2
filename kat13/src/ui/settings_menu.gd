@@ -18,7 +18,7 @@ var _first_focus: Control
 func _ready() -> void:
 	theme = UITheme.get_theme()
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Events.language_changed.connect(func(_l: String) -> void: _rebuild())
 	_rebuild()
 
@@ -39,7 +39,7 @@ func _rebuild() -> void:
 		remove_child(c)
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.7)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER)
@@ -176,6 +176,22 @@ func _build_graphics(p: VBoxContainer) -> void:
 		_check(p, "SET_FULLSCREEN", "graphics/fullscreen")
 		_check(p, "SET_VSYNC", "graphics/vsync")
 	_check(p, "SET_PERF_OVERLAY", "debug/perf_overlay")
+	# Renderer fallback (not a SettingsManager key: it lives in user://renderer_override.cfg and
+	# is read by the engine at start-up, so it needs a restart).
+	var r := CheckBox.new()
+	r.name = "CompatRenderer"
+	r.text = tr("SET_COMPAT_RENDERER")
+	r.button_pressed = CrashGuard.compat_renderer_requested()
+	r.toggled.connect(func(on: bool) -> void:
+		AudioManager.play_ui(&"ui_click", -8.0)
+		CrashGuard.request_compat_renderer(on))
+	p.add_child(r)
+	var note := Label.new()
+	note.text = tr("SET_RENDERER_NOTE") % RenderingServer.get_current_rendering_method()
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 16)
+	note.add_theme_color_override("font_color", UITheme.TEXT_DIM)
+	p.add_child(note)
 
 
 func _build_audio(p: VBoxContainer) -> void:

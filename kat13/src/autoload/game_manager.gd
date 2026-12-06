@@ -5,7 +5,7 @@ extends Node
 
 enum State { MENU, LOADING, PLAYING, PAUSED }
 
-const VERSION := "0.3.0"
+const VERSION := "0.3.1"
 const GAME_SCENE := "res://src/game/game_root.tscn"
 const MENU_SCENE := "res://src/ui/main_menu.tscn"
 
@@ -56,6 +56,7 @@ func quit_to_menu() -> void:
 
 func _enter_game() -> void:
 	set_state(State.LOADING)
+	CrashGuard.set_phase("loading_game")
 	LevelManager.change_scene(GAME_SCENE)
 
 

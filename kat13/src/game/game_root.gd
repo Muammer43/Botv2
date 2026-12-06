@@ -60,6 +60,7 @@ func _ready() -> void:
 	_autosave_timer.start()
 
 	GameManager.set_state(GameManager.State.PLAYING)
+	CrashGuard.set_phase("in_game")
 	if capture_mouse and not TouchMode.is_touch_ui():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not GameManager.has_key(&"electrical_room"):

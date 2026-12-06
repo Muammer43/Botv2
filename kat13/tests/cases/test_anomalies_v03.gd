@@ -158,3 +158,10 @@ func test_plan_deterministic_per_night() -> void:
 		infos.append(a.to_info())
 	var o := AnomalyManager.options_for_night(4)
 	assert_eq(AnomalyManager.build_plan(9, 4, defs, infos, o), AnomalyManager.build_plan(9, 4, defs, infos, o), "same seed+night -> same plan")
+
+
+func test_forced_activation_still_respects_anchor_tags() -> void:
+	# Found in a soak run: force=true put the silhouette on an apartment door.
+	assert_false(game.anomalies.activate(&"figure_in_corridor", &"door_apt_6", true), "figure refused on a door")
+	assert_false(game.anomalies.activate(&"stray_shoes", &"wall_clock", true), "shoes refused on the clock")
+	assert_true(game.anomalies.activate(&"figure_in_corridor", &"figure_a", true), "allowed on its own spot")

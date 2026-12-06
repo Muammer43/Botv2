@@ -23,7 +23,7 @@ func _ready() -> void:
 	_rect = ColorRect.new()
 	_rect.color = Color.BLACK
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rect.modulate.a = 0.0
 	_layer.add_child(_rect)
 	set_process(false)

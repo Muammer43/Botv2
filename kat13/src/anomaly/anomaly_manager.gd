@@ -212,6 +212,8 @@ func activate(def_id: StringName, anchor_id: StringName, force: bool = false,
 	var anchor: AnomalyAnchor = _anchors.get(anchor_id)
 	if def == null or anchor == null:
 		return false
+	if not def.is_allowed_on(anchor.tags):
+		return false            # even when forced: an anomaly never runs on an anchor it was not made for
 	for inst in active:
 		if inst.anchor == anchor:
 			return false

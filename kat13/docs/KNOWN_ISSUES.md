@@ -1,7 +1,13 @@
 # KNOWN_ISSUES (V0.3; V0.1/V0.2 items still open)
 
+## A0. First phone test (2026-12-06, owner's phone, 20:9 landscape)
+* **The game closes by itself — cause unknown.** Not reproduced on the desktop: the game ran 117 s on the Mobile renderer and ~290 s on Forward+ (Vulkan, software lavapipe, Low/30 FPS/touch UI) without a crash, so it is most likely device-specific (GPU driver, memory) — unproven. 0.3.1 adds the crash screen (phase + log tail) and the OpenGL fallback to find out.
+* Settings panel in the top-left corner, cut off — **fixed in 0.3.1** (0×0 root control); fixed layout verified on the desktop at 1900×760 only, not yet on the phone.
+* Whether `project_settings_override` (OpenGL fallback) is honoured on Android, where `user://logs` is written there, and whether a native crash leaves useful lines in the log is unverified.
+* A flag file also stays behind if Android kills the app while it is in the foreground (e.g. low memory) or a debugger stops it; that is reported as "closed unexpectedly" too, which is intended.
+
 ## A. Not verified on a physical device (the build container has no phone, no emulator, no KVM)
-1. **Nothing has been run on an Android device** (V0.1 and V0.2). The project owner asked to continue to V0.2 without a device test, so the V0.1 gate is open, not passed. The APK/AAB were produced and inspected statically (manifest, ABIs, ELF alignment, signature), never installed or launched.
+1. **Only one device contact so far** (0.3.0 on the owner's phone: launched, menu and settings shown, then closed by itself — see A0). Nothing else (gameplay, touch, performance) has been confirmed on a device. The project owner asked to continue to V0.2 without a device test, so the V0.1 gate is open, not passed. The APK/AAB were produced and inspected statically (manifest, ABIs, ELF alignment, signature), never installed or launched.
 2. **Touch ergonomics are unproven:** button sizes/positions, thumb reach, look sensitivity defaults, dead zone, latching sprint/crouch, safe-area handling on real notches/gesture bars. Only logic was tested with injected events.
 3. **Real performance is unknown:** no FPS, frame-time, battery or thermal measurement exists. The Low/30 FPS mobile defaults are a design choice, not a measured result.
 4. **Mobile renderer on real GPUs** (Adreno/Mali/PowerVR) and the **OpenGL fallback path** were not exercised; only software Vulkan/GL (llvmpipe/lavapipe) renders were seen. Light-zone behaviour (`light_cull_mask`) was probed on those software renderers only.

@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
 config/quit_on_go_back=false
+config/project_settings_override="user://renderer_override.cfg"
 
 [audio]
 
@@ -26,6 +27,11 @@ AudioManager="*res://src/autoload/audio_manager.gd"
 SaveManager="*res://src/autoload/save_manager.gd"
 LevelManager="*res://src/autoload/level_manager.gd"
 GameManager="*res://src/autoload/game_manager.gd"
+CrashGuard="*res://src/autoload/crash_guard.gd"
+
+[debug]
+
+file_logging/enable_file_logging=true
 
 [display]
 

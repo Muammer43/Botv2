@@ -13,7 +13,7 @@ var _labels: Dictionary = {}
 
 func _ready() -> void:
 	theme = UITheme.get_theme()
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
 	_build()
@@ -26,12 +26,16 @@ func _ready() -> void:
 	_flicker_timer.start(randf_range(2.0, 5.0))
 	_buttons[&"continue" if SaveManager.has_save() else &"new"].grab_focus()
 	AudioManager.play_ambience(&"room_tone", -14.0)
+	CrashGuard.set_phase("menu")
+	if not CrashGuard.previous_crash.is_empty():
+		_show_crash_notice(CrashGuard.previous_crash)
+		CrashGuard.clear_previous_crash()
 
 
 func _build() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color(0.015, 0.02, 0.02)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	# Faint vertical "corridor" gradient for depth (no image assets).
 	var grad := Gradient.new()
@@ -44,12 +48,12 @@ func _build() -> void:
 	var glow := TextureRect.new()
 	glow.texture = gt
 	glow.stretch_mode = TextureRect.STRETCH_SCALE
-	glow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(glow)
 
 	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 90)
 	margin.add_theme_constant_override("margin_top", 70)
 	margin.add_theme_constant_override("margin_bottom", 40)
@@ -156,6 +160,71 @@ func _on_continue() -> void:
 
 func _on_new() -> void:
 	GameManager.new_game(_seed.text)
+
+
+## Shown once after a run that ended unexpectedly: where it died, the end of its log, and a button
+## that switches the next start to the OpenGL (Compatibility) renderer.
+func _show_crash_notice(info: Dictionary) -> void:
+	var layer := Control.new()
+	layer.name = "CrashNotice"
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(layer)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.8)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(dim)
+	var panel := PanelContainer.new()
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.offset_left = 60
+	panel.offset_right = -60
+	panel.offset_top = 40
+	panel.offset_bottom = -40
+	layer.add_child(panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 10)
+	panel.add_child(vb)
+	var title := Label.new()
+	title.text = tr("CRASH_TITLE")
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", UITheme.ACCENT)
+	vb.add_child(title)
+	var body := Label.new()
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.text = tr("CRASH_BODY") % [tr("CRASH_PHASE_" + String(info.get("phase", "?")).to_upper()),
+		str(info.get("version", "?")), str(info.get("renderer", "?")), OS.get_model_name()]
+	vb.add_child(body)
+	var log_box := TextEdit.new()
+	log_box.name = "Log"
+	log_box.editable = false
+	log_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_box.add_theme_font_size_override("font_size", 14)
+	var tail := CrashGuard.previous_log_tail(40)
+	log_box.text = tail if tail != "" else tr("CRASH_NO_LOG")
+	vb.add_child(log_box)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	vb.add_child(row)
+	if not CrashGuard.compat_renderer_requested():
+		var gl := Button.new()
+		gl.name = "UseCompat"
+		gl.text = tr("CRASH_USE_COMPAT")
+		gl.pressed.connect(func() -> void:
+			CrashGuard.request_compat_renderer(true)
+			gl.text = tr("CRASH_COMPAT_SET")
+			gl.disabled = true)
+		row.add_child(gl)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(spacer)
+	var ok := Button.new()
+	ok.name = "Close"
+	ok.text = tr("CRASH_CLOSE")
+	ok.custom_minimum_size = Vector2(160, 0)
+	ok.pressed.connect(func() -> void:
+		layer.queue_free()
+		_buttons[&"new"].grab_focus())
+	row.add_child(ok)
+	ok.grab_focus.call_deferred()
 
 
 func _on_settings() -> void:

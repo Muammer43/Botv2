@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 (Android) — fixes from the first phone test (2026-12-06)
+First real-device feedback (owner's phone, 20:9 landscape, screenshots): the settings panel sat in the top-left corner, cut off; the game closes by itself (when/where not yet known).
+- **Fix:** UI roots created in code used `set_anchors_preset(FULL_RECT)`, which leaves the size at 0 → the settings screen was 0×0 and its centred panel landed on the corner. Now `set_anchors_and_offsets_preset` everywhere (settings, main menu, pause menu, HUD, touch pad, scene-fade overlay — the fade overlay had the same bug and was likely invisible). Regression test reproduces the phone bug.
+- **Crash diagnosis:** new `CrashGuard` autoload. A flag file records the phase (boot/menu/loading_game/in_game) while the app is in the foreground; after an unexpected exit the main menu shows where it died, the device, the renderer and the last 40 lines of the previous run's log (file logging now enabled on Android too).
+- **Renderer fallback:** Settings → Graphics → "Compatibility renderer (OpenGL)" (also offered on the crash screen) writes `user://renderer_override.cfg`, read through `application/config/project_settings_override` at the next start. Verified on desktop (switches to `gl_compatibility`); not verified on Android.
+- **Fix:** `AnomalyManager.activate(force=true)` ignored anchor tags (found in a soak run: the silhouette was placed on a door). Tags are now always checked.
+- Main-menu footer no longer says "V0.1". `tools/menu_probe` and `tools/soak_probe` reproduce phone layouts / long runs on the desktop. Tests 132 -> 141.
+
 ## 0.3.0 (Android) — Anomaly Breadth + Night Scaling (not device-verified)
 - Three more anomalies in new categories: **stray shoes** (NEW_OBJECT, 3 floor spots), **wall clock runs backwards** (TIME, new `WallClock` prop with HH:MM:SS display), **silhouette in the corridor** (CHARACTER, motionless placeholder figure, a thud when the player comes within 7 m). 9 anomalies, 21 anchors.
 - **Night scaling:** `AnomalyManager.options_for_night(1..7)` (night 1 == old defaults; more anomalies, shorter gaps, 3 concurrent from night 4, lifetimes down to 70 %). `lifetime_scale` option. Wired into `GameRoot`, but only night 1 is reachable until the night structure exists.

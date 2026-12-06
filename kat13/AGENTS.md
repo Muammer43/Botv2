@@ -25,6 +25,11 @@ Claude Code is the only developer of this project. Target platform: **Android / 
 * `PerfLogger` (`src/core/perf_logger.gd`, setting `debug/perf_overlay`) = on-screen stats + `user://perf_log.csv`; battery/temperature need `adb` (docs/PERFORMANCE.md).
 * Anomalies now (9, 21 anchors): floor_sign_13, apartment_door_ajar, elevator_opens_empty, light_dies, extinguisher_missing, door_knock, stray_shoes, clock_backwards, figure_in_corridor. Night curve: `AnomalyManager.options_for_night(n)`; only night 1 reachable in play yet. Wall inner face is at `HALF_W - 0.1` — props on walls must sit at `HALF_W - 0.14` or closer to the corridor centre. `FluorescentLight.set_blackout()` is separate from the breaker (`set_powered`).
 
+## Device feedback (2026-12-06, v0.3.0 on the owner's phone)
+* Settings panel was off-screen: **never use `set_anchors_preset(FULL_RECT)` on a code-built Control — use `set_anchors_and_offsets_preset`** (the former leaves size 0).
+* "Game closes by itself" — unknown cause, not reproducible on desktop. `CrashGuard` autoload (phase flag + previous log tail on the menu) and the OpenGL fallback (`user://renderer_override.cfg`) exist to diagnose it. Ask the owner for the crash-screen screenshot before guessing.
+* `AnomalyManager.activate()` always checks anchor tags, even with `force`.
+
 ## Commands
 `scripts/setup_godot_linux.sh` · `scripts/setup_android_linux.sh` · `scripts/run_tests.sh [--filter=x]` · `scripts/build_android.sh apk|aab` · `scripts/run_game.sh`
 Branching: develop on the assigned feature branch; no PR unless asked.
