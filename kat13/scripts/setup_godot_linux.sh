@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Downloads Godot 4.3-stable (Linux x86_64) into kat13/.tools/ and verifies the
+# Downloads Godot 4.7-stable (Linux x86_64) into kat13/.tools/ and verifies the
 # official SHA-512 checksum. Prints the path of the binary on success.
 set -euo pipefail
-VERSION="4.3-stable"
+VERSION="4.7-stable"
 ZIP="Godot_v${VERSION}_linux.x86_64.zip"
-SHA512="fd52bb4ba8acc30ca5accd1c566d470ad7282f891ccc0995dfafabcf92bcf76280ce182bf9d80ebd885f3ed2165d01e1fc3f2928436b15498dfbd98656c2a45a"
+SHA512="b639ca9c1ddea39bb3df89bd5283a51ca6047467abe6b25e9436566f2b2082ede633025073989ecf39c7d5d3c2493d80ea13e3af6dd5e261bbf89e462d6d2214"
 URL="https://github.com/godotengine/godot-builds/releases/download/${VERSION}/${ZIP}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/.tools/godot"

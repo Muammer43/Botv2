@@ -13,6 +13,7 @@ const ZONE_CORRIDOR := 2
 const ZONE_SECURITY := 4
 const ZONE_ELECTRICAL := 8
 const ZONE_APARTMENT := 16
+const ZONE_LIFT := 32
 const ZONE_ALL := 0xFFFFF
 
 const TEX_DIR := "res://assets/textures/"

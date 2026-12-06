@@ -1,31 +1,27 @@
 # PERFORMANCE
 
-> **No FPS has been measured.** The only environment available was a container without GPU. All numbers
-> below are scene statistics or headless physics timings, not rendering performance.
+> **No FPS, frame-time, battery or temperature has been measured on any device.** The only environments available were a
+> headless container and software renderers (llvmpipe/lavapipe) whose speed says nothing about phones.
 
-## Measured (headless, `test_performance`)
-* Scene: ~687 nodes, 215 meshes, 9 lights, 129 collision objects.
-* Shadow-casting lights at the default preset: **1** (flashlight). All fixtures only cast shadows at preset "High".
-* Idle per-frame (`_process`) scripts: Player, InteractionManager, GameManager only; anomalies/ambience use Timers.
-* 4 scene reloads: object count flat (≈1681–1688), static memory flat (≈31.1 MB).
-* Physics tick ≈4.7 ms/tick headless (dummy renderer, shared CPU) — informational only.
+## Measured (headless, `test_performance`, informational)
+* Scene statistics at the default preset: ~700 nodes, ~220 meshes, ~11 lights, ~130 collision objects; **1 shadow-casting light** (flashlight).
+* Only 3 scripts run per-frame callbacks while idle (Player, InteractionManager, GameManager); anomalies, ambience, lights flicker, lift and autosave use Timers/Tweens. The touch UI redraws only when state changes.
+* 4 scene reloads: object count and static memory (~31 MB) flat — no runtime leak observed.
 
-## Design measures
-* Level is box-built; static geometry + triplanar materials from a small shared cache. No per-frame allocations in gameplay code.
-* Fluorescent flicker via Timer, not `_process`. Flashlight pivot processes only while the light is on.
-* Pooled audio players (4×2D, 12×3D). Anomaly planner is a pure function executed once; one plan Timer + one Timer per active anomaly.
-* Quality presets (Low/Medium/High): shadows (off / flashlight / all lights) and MSAA (off / 2× / 4×). Android/mobile defaults to Low and FOV 80.
+## Design measures for mobile
+* **Renderer:** Mobile (Vulkan) with automatic OpenGL fallback. Evaluation (software renderers, Godot 4.7): `tools/light_zone_probe.gd` — mean luminance inside rooms with only corridor lights on: Forward+ / Mobile / Compatibility all stayed dark (electrical room 0.0015 on all three), corridor control lit (0.34 / 0.31 / 0.37) → light zones work in all three; Mobile chosen as the default for Android (cheaper than Forward+, supports Vulkan features), Compatibility kept as fallback. Must be re-checked on real GPUs.
+* **Graphics profiles** (Settings → Graphics):
 
-## Renderer findings (verified in Godot 4.3 on software GL/Vulkan)
-| Renderer | `light_cull_mask` zones | Flashlight with shadows | Verdict |
+| Profile | Shadows | MSAA | 3D render scale |
 |---|---|---|---|
-| **Forward+** (default) | works | works | chosen |
-| Compatibility | ignored (light leaks across rooms) | rendered black in our software-GL test | fallback only, visuals differ |
-| Mobile | ignored | not tested | used for Android override; light zones must be re-designed (e.g. per-room light sets) in the Android stage |
+| Low (Android default) | off | off | 0.67 |
+| Medium (desktop default) | flashlight only | off | 0.85 |
+| High | all fixtures | 2× | 1.00 |
 
-## Android profile (plan, not implemented)
-`mobile` renderer, Low preset, shadows only on the flashlight, 30/60 fps cap choice, touch UI emitting existing input actions,
-lower texture sizes. Budget targets must be set from **measurements on devices** in V0.7.
+* **FPS cap:** 30 or 60 (`Engine.max_fps`), Android default 30 (battery/heat). UI is rendered at full resolution; only the 3D viewport is scaled.
+* Level geometry is boxes with a handful of shared triplanar materials; fixture shadows are off except on High; lights use `light_cull_mask` zones instead of shadow maps to stop light leaking.
+* Pooled audio players (4×2D, 12×3D); WAV placeholders are short loops.
+* Export: arm64-v8a only; release template (file sizes: debug APK ≈ 86 MB built from the debug template, release AAB ≈ 28 MB; sizes are facts of these builds, not a store-size estimate).
 
-## To do for real numbers
-Run on target hardware with the F3 overlay and Godot's profiler/monitors; record FPS, 1 % lows, draw calls, VRAM per preset in this file.
+## To do (needs devices)
+Profile on low/mid/high phones with Godot's monitors + Android GPU profiler: FPS and 1 % lows per profile, draw calls, memory, 20-minute thermal run, battery % per 10 minutes at 30 vs 60 FPS. Record the numbers here only when measured.

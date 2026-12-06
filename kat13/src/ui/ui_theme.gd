@@ -8,13 +8,15 @@ const ACCENT := Color(0.72, 0.86, 0.62)
 const DANGER := Color(0.78, 0.25, 0.2)
 
 static var _theme: Theme
+static var _touch := false          # bigger hit targets when the touch UI is active
 
 
 static func get_theme() -> Theme:
 	if _theme != null:
 		return _theme
 	var t := Theme.new()
-	t.default_font_size = 20
+	_touch = TouchMode.is_touch_ui()
+	t.default_font_size = 26 if _touch else 20
 	t.set_color("font_color", "Label", TEXT)
 	t.set_color("font_color", "CheckBox", TEXT)
 	t.set_color("font_hover_color", "CheckBox", ACCENT)
@@ -48,11 +50,34 @@ static func get_theme() -> Theme:
 	t.set_stylebox("hover", "OptionButton", _box(Color(0.1, 0.13, 0.11, 0.95), ACCENT))
 	t.set_stylebox("focus", "OptionButton", _box(Color(0.1, 0.13, 0.11, 0.95), ACCENT, 2))
 	t.set_stylebox("pressed", "OptionButton", _box(Color(0.15, 0.2, 0.16), ACCENT))
+	if _touch:
+		var knob := _circle_texture(40)
+		for n in ["grabber", "grabber_highlight", "grabber_disabled"]:
+			t.set_icon(n, "HSlider", knob)
+		t.set_constant("separation", "VBoxContainer", 12)
 	_theme = t
 	return t
 
 
+## Forget the cached theme (call after the touch-UI setting changed; new controls pick it up).
+static func invalidate() -> void:
+	_theme = null
+
+
+static func _circle_texture(size: int) -> ImageTexture:
+	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
+	var c := (size - 1) * 0.5
+	for y in size:
+		for x in size:
+			var d := Vector2(x - c, y - c).length()
+			var a := clampf(c - d + 0.5, 0.0, 1.0)
+			img.set_pixel(x, y, Color(ACCENT.r, ACCENT.g, ACCENT.b, a))
+	return ImageTexture.create_from_image(img)
+
+
 static func _box(bg: Color, border: Color, border_w: int = 1, pad: int = 10) -> StyleBoxFlat:
+	if _touch:
+		pad += 5
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = border

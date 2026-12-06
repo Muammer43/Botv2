@@ -94,6 +94,7 @@ func _build() -> void:
 	_menu_box.add_child(_seed)
 	_buttons[&"settings"] = _button("MENU_SETTINGS", _on_settings)
 	_buttons[&"quit"] = _button("MENU_QUIT", func() -> void: get_tree().quit())
+	_buttons[&"quit"].visible = not TouchMode.is_native_mobile()   # phones leave via Home/Back, not an Exit button
 	(_buttons[&"continue"] as Button).disabled = not SaveManager.has_save()
 
 	var filler := Control.new()

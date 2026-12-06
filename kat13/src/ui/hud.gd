@@ -29,6 +29,9 @@ func _ready() -> void:
 	Events.objective_changed.connect(_on_objective)
 	Events.flashlight_toggled.connect(_on_flashlight)
 	Events.language_changed.connect(func(_l: String) -> void: _refresh_objective())
+	Events.settings_changed.connect(func(key: String) -> void:
+		if key == "controls/touch_ui":
+			_refresh_objective())
 	_debug_timer = Timer.new()
 	_debug_timer.wait_time = 0.4
 	_debug_timer.timeout.connect(_update_debug)

@@ -30,6 +30,7 @@ const ELEVATOR_X := 23.5
 var anchors: Array[AnomalyAnchor] = []
 var doors: Array[Door] = []
 var breaker: BreakerSwitch
+var elevator: Elevator
 var spawn_position := Vector3(3.6, 0.05, 3.3)
 var spawn_yaw := 0.0
 
@@ -104,6 +105,7 @@ func _build_corridor() -> void:
 	for apt in NORTH_APARTMENTS:
 		north.append({"at": apt[1], "width": DOOR_W, "top": DOOR_H})
 	north.append({"at": ELECTRICAL_X, "width": DOOR_W, "top": DOOR_H})
+	north.append({"at": ELEVATOR_X, "width": Elevator.OPENING_W, "top": Elevator.DOOR_H})
 	var south: Array = []
 	for apt in SOUTH_APARTMENTS:
 		south.append({"at": apt[1], "width": DOOR_W, "top": DOOR_H})
@@ -352,23 +354,12 @@ func _build_electrical_room() -> void:
 # ----------------------------------------------------------------- corridor dressing
 
 func _build_corridor_props() -> void:
-	# Sealed lift on the north wall.
-	for side in [-1.0, 1.0]:
-		Blockout.box(_props, "LiftDoor", Vector3(ELEVATOR_X + side * 0.46, 1.1, -HALF_W + 0.13), Vector3(0.9, 2.2, 0.06), &"metal", C)
-	Blockout.box(_props, "LiftFrame", Vector3(ELEVATOR_X, 2.28, -HALF_W + 0.1), Vector3(2.1, 0.16, 0.06), &"trim", C, false)
-	var btn := InfoInteractable.new()
-	btn.name = "LiftButton"
-	btn.prompt_key = "PROMPT_PRESS"
-	btn.message_key = "MSG_ELEVATOR_OUT"
-	btn.sound = &"door_locked"
-	btn.position = Vector3(ELEVATOR_X + 1.5, 1.1, -HALF_W + 0.1)
-	var bshape := CollisionShape3D.new()
-	var bs := BoxShape3D.new()
-	bs.size = Vector3(0.12, 0.2, 0.05)
-	bshape.shape = bs
-	btn.add_child(bshape)
-	_props.add_child(btn)
-	Blockout.box(btn, "Plate", Vector3.ZERO, Vector3(0.12, 0.2, 0.05), &"plastic_dark", C, false)
+	# Passenger lift in the north wall (doors, cabin, buttons: see Elevator).
+	elevator = Elevator.new()
+	elevator.name = "Elevator"
+	elevator.position = Vector3(ELEVATOR_X, 0.0, -HALF_W)
+	add_child(elevator)
+	_add_anchor(&"lift_doors", ["elevator"], elevator)
 
 	# Lift floor indicator: normally "0"; anomaly changes it to "13".
 	var ind := _sign("LiftIndicator", Vector3(ELEVATOR_X, 2.5, -HALF_W + 0.11), 0.0, Vector2(0.34, 0.16),

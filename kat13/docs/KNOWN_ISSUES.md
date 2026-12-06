@@ -1,0 +1,32 @@
+# KNOWN_ISSUES (V0.1 Android Playable Foundation)
+
+## A. Not verified on a physical device (the build container has no phone, no emulator, no KVM)
+1. **Nothing has been run on an Android device.** The APK/AAB were produced and inspected statically (manifest, ABIs, ELF alignment, signature), never installed or launched.
+2. **Touch ergonomics are unproven:** button sizes/positions, thumb reach, look sensitivity defaults, dead zone, latching sprint/crouch, safe-area handling on real notches/gesture bars. Only logic was tested with injected events.
+3. **Real performance is unknown:** no FPS, frame-time, battery or thermal measurement exists. The Low/30 FPS mobile defaults are a design choice, not a measured result.
+4. **Mobile renderer on real GPUs** (Adreno/Mali/PowerVR) and the **OpenGL fallback path** were not exercised; only software Vulkan/GL (llvmpipe/lavapipe) renders were seen. Light-zone behaviour (`light_cull_mask`) was probed on those software renderers only.
+5. **16 KB page-size devices:** the APK/AAB libraries are 16 KB-aligned (verified statically); never run on a 16 KB device/emulator image.
+6. Audio output, vibration, device rotation/lifecycle (home button, call interruptions, back gesture), low-memory kills and the autosave-on-background behaviour were not tested on a device. Android back button handling is implemented but unverified.
+7. Real gamepad support (Bluetooth controllers) untested.
+
+## B. Release blockers that are intentionally not done yet
+* `app.kat13.missingfloor` is a **placeholder package name** (permanent once uploaded).
+* The release AAB in `build/` is signed with a throw-away **TEST key** unless real upload-key env vars are provided; not uploadable as a real release.
+* The AAB was inspected with `jarsigner` and by listing its contents, but **not validated with Google's `bundletool`** (the download was not permitted in this session).
+* Billing, AdMob, UMP consent, privacy policy, data-safety inventory, age rating, store listing, icon/promo graphics: not started (see ROADMAP).
+* All textures/audio are generated placeholders; no real app icon artwork beyond the placeholder SVG.
+
+## C. Gameplay / content limits of V0.1
+* Only the corridor level exists (security room, corridor, electrical room, lift); apartments are closed doors with alcoves. No nights, evidence, notebook, CCTV, mimic entity, Fear Director.
+* Turkish strings are first drafts, not reviewed by a native speaker.
+* The lift "ride" is a short fake ride that returns to the same floor; the "13" button is intentionally dead.
+* The open security-door leaf can catch a player walking diagonally out of the room (found by the playthrough test; the player slides but may stall at the leaf tip).
+* Dark vertical strips beside some apartment doors in screenshots (alcove sides un-lit) — cosmetic.
+* The settings menu keeps a single column of rows; on small phones with the largest button scale some rows may need scrolling (untested on devices).
+* Changing "Touch controls" in settings while the main menu is open does not re-theme already-built menus until the next launch (menu theme sizes are cached).
+
+## D. Test/tooling limits
+* Headless runs use the dummy renderer and a 0×0 window: rendering and real input-event coordinates are not exercised; touch tests feed events straight to `TouchControls._input()`.
+* Exit-time warnings after headless runs (leaked RIDs/ObjectDB instances, static caches) — object counts are flat across scene reloads, so no runtime leak was seen.
+* `test_player_cannot_leave_the_building_shell` is slow (~40 s).
+* `scripts/run_tests.ps1` (Windows) is untested.

@@ -21,6 +21,8 @@ const SFX := {
 	&"power_off": "res://assets/audio/sfx/power_off.wav",
 	&"power_on": "res://assets/audio/sfx/power_on.wav",
 	&"distant_thud": "res://assets/audio/sfx/distant_thud.wav",
+	&"lift_ding": "res://assets/audio/sfx/lift_ding.wav",
+	&"lift_doors": "res://assets/audio/sfx/lift_doors.wav",
 }
 const AMBIENCE := {
 	&"room_tone": "res://assets/audio/ambience/room_tone.wav",

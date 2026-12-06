@@ -45,7 +45,7 @@ func _rebuild() -> void:
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	panel.custom_minimum_size = Vector2(760, 520)
+	panel.custom_minimum_size = Vector2(900 if TouchMode.is_touch_ui() else 760, 540)
 	add_child(panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 12)
@@ -62,6 +62,7 @@ func _rebuild() -> void:
 	_build_graphics(_page(tr("SET_TAB_GRAPHICS")))
 	_build_audio(_page(tr("SET_TAB_AUDIO")))
 	_build_controls(_page(tr("SET_TAB_CONTROLS")))
+	_build_touch(_page(tr("SET_TAB_TOUCH")))
 	_build_access(_page(tr("SET_TAB_ACCESS")))
 	_build_language(_page(tr("SET_TAB_LANGUAGE")))
 	_tabs.current_tab = clampi(keep_tab, 0, _tabs.get_tab_count() - 1)
@@ -167,10 +168,13 @@ func _build_graphics(p: VBoxContainer) -> void:
 	_option(p, "SET_PRESET", "graphics/preset", ["SET_PRESET_LOW", "SET_PRESET_MED", "SET_PRESET_HIGH"])
 	_option(p, "SET_SHADOWS", "graphics/shadows", ["SET_SHADOWS_OFF", "SET_SHADOWS_FLASH", "SET_SHADOWS_ALL"])
 	_option(p, "SET_MSAA", "graphics/msaa", ["SET_OFF", "SET_MSAA_2X", "SET_MSAA_4X"])
+	_slider(p, "SET_RENDER_SCALE", "graphics/render_scale", 0.5, 1.0, 0.05, true)
+	_option(p, "SET_FPS", "graphics/fps_cap", ["SET_FPS_30", "SET_FPS_60"], [30, 60])
 	_slider(p, "SET_FOV", "graphics/fov", 60, 100, 1, false)
 	_slider(p, "SET_BRIGHTNESS", "graphics/brightness", 0.6, 1.8, 0.05, true)
-	_check(p, "SET_FULLSCREEN", "graphics/fullscreen")
-	_check(p, "SET_VSYNC", "graphics/vsync")
+	if not TouchMode.is_native_mobile():      # window management does not exist on phones
+		_check(p, "SET_FULLSCREEN", "graphics/fullscreen")
+		_check(p, "SET_VSYNC", "graphics/vsync")
 
 
 func _build_audio(p: VBoxContainer) -> void:
@@ -181,9 +185,21 @@ func _build_audio(p: VBoxContainer) -> void:
 	_slider(p, "SET_VOL_VOICE", "audio/voice", 0.0, 1.0, 0.05, true)
 
 
+func _build_touch(p: VBoxContainer) -> void:
+	_option(p, "SET_TOUCH_MODE", "controls/touch_ui", ["SET_TOUCH_AUTO", "SET_TOUCH_ON", "SET_TOUCH_OFF"])
+	_slider(p, "SET_TOUCH_LOOK", "controls/touch_look_sensitivity", 0.2, 3.0, 0.1, false)
+	_option(p, "SET_TOUCH_STICK", "controls/touch_stick_mode", ["SET_TOUCH_STICK_FLOATING", "SET_TOUCH_STICK_FIXED"])
+	_slider(p, "SET_TOUCH_SCALE", "controls/touch_button_scale", 0.7, 1.5, 0.05, true)
+	_slider(p, "SET_TOUCH_OPACITY", "controls/touch_opacity", 0.2, 1.0, 0.05, true)
+	_check(p, "SET_LEFT_HANDED", "controls/left_handed")
+	_check(p, "SET_INVERT_Y", "controls/invert_y")
+
+
 func _build_controls(p: VBoxContainer) -> void:
-	_slider(p, "SET_MOUSE_SENS", "controls/mouse_sensitivity", 0.1, 3.0, 0.1, false)
 	_slider(p, "SET_GAMEPAD_SENS", "controls/gamepad_sensitivity", 0.2, 3.0, 0.1, false)
+	if TouchMode.is_native_mobile():
+		return    # keyboard / mouse options are meaningless on a phone
+	_slider(p, "SET_MOUSE_SENS", "controls/mouse_sensitivity", 0.1, 3.0, 0.1, false)
 	_check(p, "SET_INVERT_Y", "controls/invert_y")
 	_check(p, "SET_CROUCH_TOGGLE", "controls/crouch_toggle")
 	var hint := Label.new()

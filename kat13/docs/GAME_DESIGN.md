@@ -1,7 +1,7 @@
-# GAME_DESIGN — KAT 13: THE MISSING FLOOR
+# GAME_DESIGN — KAT 13: THE MISSING FLOOR (Android-first)
 
 ## Premise
-A night guard in a 1990s Turkish apartment block (apartman). The building has 12 floors. One night a
+A night guard in an old (1990s) Turkish apartment block (apartman). The building has 12 floors. One night a
 13th appears. Tone: slow-burn dread, mundane spaces made wrong. No jump-scare spam, no combat.
 
 ## Core loop (target design)
@@ -32,3 +32,11 @@ skeleton only**: patrol, notice, report (hit/false alarm), expiry of missed anom
 Fear Director (tension pacing), camera/CCTV system, story/night structure and endings, the 8 other
 anomaly categories already reserved in the enum, voice acting, real art/audio, Android touch UI.
 See [ROADMAP.md](ROADMAP.md).
+
+
+## Android V0.1 additions
+* Controls: touch joystick (left), look drag (right), buttons Use / Light / Report / Run (latch) / Crouch (latch) / Pause.
+* Third anomaly: the lift doors open by themselves with a bell and a stuttering cabin light — report it from where you see it.
+* The lift is a playable space; its "13" button never responds (foreshadowing, not a puzzle).
+* Defaults favour battery and heat on phones: Low profile, 30 FPS, FOV 80.
+* Planned (see ROADMAP): 7 nights (first two free, five via one-time purchase), Fear Director, CCTV, evidence + notebook, mimic entity, alternate endings, variable apartment layout.

@@ -58,3 +58,12 @@ Headless run uses the dummy renderer (no rendering is exercised); screenshots vi
   `AmbientEvents`/lights without touching the anomaly engine.
 * Camera system: new scene + `AnomalyDefinition.detection` modes (the field already exists).
 * Android: `mobile` renderer override, low preset default (already in `SettingsManager._reset_values`), touch → input actions.
+
+
+## Android-first additions (V0.1 Android)
+* **Platform:** Godot 4.7, Mobile renderer (+ OpenGL fallback), landscape (`handheld/orientation=6`), stretch `canvas_items`/`expand` so any aspect ratio gets extra scene, not bars; `quit_on_go_back=false` (the back button pauses).
+* **Touch input (`TouchControls`, CanvasLayer 20):** tracks every finger by index → roles `stick` / `look` / `button`. It emits `InputEventAction`s (plus polled action state) so `PlayerController` and the interaction code are unchanged, and calls `PlayerController.apply_look()` for camera drags. Floating or fixed stick, latching Run/Crouch (Run unlatches when the thumb leaves the stick), left-handed mirroring, scale/opacity, safe-area insets via `DisplayServer.get_display_safe_area()`. Redraws only on change. `TouchMode.is_touch_ui()` (setting auto/on/off) also switches prompt texts (`SettingsManager.action_text`) and the UI theme size.
+* **Lifecycle:** `PauseMenu` opens on focus-out / `NOTIFICATION_APPLICATION_PAUSED` / Android back; `GameRoot` autosaves every 90 s, on app pause, on window close and when the shift completes.
+* **Settings:** graphics profiles (shadows, MSAA, `scaling_3d_scale`), `Engine.max_fps` 30/60, touch options. Desktop-only options (fullscreen, vsync, key rebinding) are hidden on native mobile.
+* **Elevator:** `Elevator` (self-contained node: cabin, sliding leaf colliders, light zone `ZONE_LIFT`) + `ElevatorButton`; `ElevatorOpensEffect` is the third anomaly. Leaf bodies are moved directly (AnimatableBody3D rule, see Doors).
+* **Export pipeline:** `export_presets.cfg` (arm64-v8a, Gradle, APK + AAB), `version.properties`, `scripts/build_android.sh`; release signing only through environment variables.

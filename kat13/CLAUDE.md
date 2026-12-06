@@ -1,13 +1,25 @@
-# CLAUDE.md — KAT 13 (Godot 4.3, GDScript)
+# CLAUDE.md — KAT 13 MOBILE (Godot 4.7, GDScript, Android-first)
 
-* Scope discipline: only the stage listed as current in `docs/ROADMAP.md` may be implemented.
-* Run `scripts/run_tests.sh` before every commit; it must end with `0 failed`. Never claim a
-  test passed that was not run; list un-runnable checks with the reason in `docs/TEST_REPORT.md`.
-* Never present unmeasured FPS/performance numbers as real. Placeholder assets must be labelled as such.
-* Use only CC0/own-generated assets; record every asset in `docs/ASSET_LICENSES.md`. No paid external AI APIs.
-* Renderer is **Forward+**. Do not "optimise" to Compatibility/Mobile without re-checking light zones (`light_cull_mask`).
-* Gameplay logic lives in `src/`; cross-system communication goes through the `Events` autoload, not node paths.
-* Anomalies are data (`AnomalyDefinition` .tres) + an `AnomalyEffect` script. Adding one must not need engine changes.
-* No per-frame work unless needed (`_process` only when active; use Timers). `test_performance` guards this.
-* Code style: tabs, typed GDScript, `class_name` for reusable types. Localise every player-visible string through `strings.json` (EN+TR; tests check both).
-* Branching: develop on the assigned feature branch; no PR unless asked.
+Claude Code is the only developer of this project. Target platform: **Android / Google Play**
+(landscape, touch). Windows/Steam are NOT targets; the desktop build exists only for development and tests.
+
+## Rules
+* **Scope discipline:** implement only the stage marked current in `docs/ROADMAP.md`. Do not start the next stage before the current one is verified (on a device where it matters).
+* **Honesty:** never claim something works unless it was run. Anything not run on a physical Android device is "not verified on device" in `docs/KNOWN_ISSUES.md`/`TEST_REPORT.md`. No unmeasured FPS/battery/thermal numbers. Placeholder assets are labelled as placeholders.
+* Run `scripts/run_tests.sh` before every commit — it must end with `0 failed`. Update `docs/TEST_REPORT.md` with the real numbers.
+* Keep `CLAUDE.md`, `docs/ROADMAP.md`, `docs/TEST_REPORT.md`, `docs/KNOWN_ISSUES.md` current in the same commit as the change that affects them.
+* Assets: only CC0 / project-generated; every asset recorded in `docs/ASSET_LICENSES.md`. No paid external AI APIs. No secrets, keystores or credentials in git (`secrets/`, `*.keystore`, `android/` are git-ignored).
+* Verify Google Play requirements from official sources before release work (`docs/GOOGLE_PLAY_REQUIREMENTS.md` has dated checks). Ads/billing come only after the playable prototype is verified, test ads only during development, never ads in scary scenes or as gameplay banners, none for purchasers.
+
+## Technical decisions (with evidence)
+* **Godot 4.7-stable.** 4.3 was dropped because its Android export is not 16 KB-page aligned and it targets API 34; 4.7 targets API 36 and exports 16 KB-aligned libs (verified with `readelf`/`zipalign -P 16`).
+* **Renderer: Mobile** (Vulkan), `rendering_device/fallback_to_opengl3=true` for devices without Vulkan. `tools/light_zone_probe.gd` showed in 4.7 that Forward+, Mobile and Compatibility all honour the light zones (`light_cull_mask`) — the old "Forward+ only" finding was a 4.3 problem.
+* Touch UI emits normal input actions (`InputEventAction`), so game code never knows about touch. Layout is in viewport units (stretch `canvas_items`/`expand`) + safe-area insets.
+* Cross-system communication goes through the `Events` autoload. Anomalies = data (`AnomalyDefinition` .tres) + `AnomalyEffect` script, listed in `AnomalyCatalog`.
+* Performance: no per-frame work unless needed (Timers/Tweens; `test_performance` guards callbacks). Defaults on Android: Low profile, 30 FPS, FOV 80.
+* Code style: tabs, typed GDScript, `class_name` for reusable types; every player-visible string via `data/i18n/strings.json` (EN + TR, tests check both). New test files must be added to `CASES` in `tests/test_runner.gd`.
+* Headless tests cannot inject screen events through the viewport (0×0 window) — touch tests call `TouchControls._input()` directly.
+
+## Commands
+`scripts/setup_godot_linux.sh` · `scripts/setup_android_linux.sh` · `scripts/run_tests.sh [--filter=x]` · `scripts/build_android.sh apk|aab` · `scripts/run_game.sh`
+Branching: develop on the assigned feature branch; no PR unless asked.

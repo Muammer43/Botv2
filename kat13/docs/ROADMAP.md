@@ -1,14 +1,17 @@
-# ROADMAP
+# ROADMAP (Android-first)
+
+The target platform changed from Windows/Steam to **Android/Google Play**. Rule: a stage is not left until it is verified;
+anything needing a physical device stays "unverified" until a device test is recorded in TEST_REPORT.md.
 
 | Stage | Content | Status |
 |---|---|---|
-| **V0.1 Playable Foundation** | Project, architecture, controller, security room, corridor, doors, flashlight, lighting, audio, menus, 2 anomalies, tests | **Done in this repo state (see TEST_REPORT for what was verified)** |
-| V0.2 Anomaly breadth | 8 more anomaly categories (audio, light, object, apparition…), night scaling, difficulty curve, more anchors | Not started |
-| V0.3 Fear Director | Tension model, pacing, cooldown of scares, accessibility caps | Not started |
-| V0.4 Camera system | CCTV monitors in the security room, camera-only anomalies | Not started |
-| V0.5 Story | Night structure, notes/tapes, endings, the 13th floor itself | Not started |
-| V0.6 Art & audio pass | Replace placeholders with licensed/commissioned assets | Not started |
-| V0.7 Android | Touch UI, mobile renderer profile, perf budget on devices | Not started |
-| V1.0 | Polish, native TR review, full QA | Not started |
-
-Per the brief, no later stage is started before the previous one is reviewed.
+| **V0.1 Android Playable Foundation** | Godot 4.7 + Mobile renderer, touch controls, security room, corridor, working elevator, flashlight, lighting, audio, 3 anomalies, graphics profiles, 30/60 FPS, TR/EN, autosave, APK + AAB pipeline | **Built and tested in a container (APK/AAB produced). NOT yet verified on a physical device → this gate is still open** |
+| V0.2 Device verification & tuning | Install on real phones (low/mid/high), measure FPS/thermals/battery per profile, fix touch ergonomics, 16 KB-page device test | Not started — needs a device |
+| V0.3 Anomaly breadth | More anomaly categories (light, sound, object, mirror…), night scaling, more anchors | Not started |
+| V0.4 Fear Director | Adaptive pacing from player behaviour (stress, stamina, flashlight, reports) | Not started |
+| V0.5 Security cameras | CCTV monitors, camera-only anomalies | Not started |
+| V0.6 Story | 7 nights, evidence collection + task notebook, mimic entity, alternate endings | Not started |
+| V0.7 Variable architecture | Procedurally varied apartment layout | Not started |
+| V0.8 Monetisation | Google Play Billing (first 2 nights free, 5 more via one-time purchase, purchase verification + restore), AdMob test ads in free nights only (never in scary scenes, no gameplay banners, none for buyers), UMP consent | Not started — only after the prototype is device-verified |
+| V0.9 Play readiness | Privacy policy draft, data-safety inventory, age rating, store texts, icon/graphics, signed AAB with real upload key, asset licence audit | Not started (partial groundwork in docs/GOOGLE_PLAY_REQUIREMENTS.md) |
+| V1.0 | Native TR review, final art/audio, full QA | Not started |

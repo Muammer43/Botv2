@@ -101,7 +101,8 @@ func resume() -> void:
 	_root.visible = false
 	_settings.visible = false
 	GameManager.set_paused(false)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not TouchMode.is_touch_ui():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -119,8 +120,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and _root != null and not _root.visible:
+	if _root == null:
+		return
+	if (what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED) and not _root.visible:
 		open()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:      # Android back button / gesture
+		if _settings.is_capturing():
+			return
+		if not _root.visible:
+			open()
+		elif _settings.visible:
+			_settings._on_back()
+		else:
+			resume()
 
 
 func _open_settings() -> void:

@@ -122,3 +122,43 @@ func test_reduce_flashing_disables_flicker() -> void:
 	SettingsManager.set_value("accessibility/reduce_flashing", false, false)
 	assert_false(f._timer.is_stopped(), "flicker resumes when option is off")
 	f.queue_free()
+
+
+func test_fps_cap_is_30_or_60_and_applied() -> void:
+	SettingsManager.set_value("graphics/fps_cap", 30, false)
+	assert_eq(Engine.max_fps, 30, "30 fps applied")
+	SettingsManager.set_value("graphics/fps_cap", 48, false)
+	assert_eq(SettingsManager.get_value("graphics/fps_cap"), 60, "values snap to 30 or 60")
+	assert_eq(Engine.max_fps, 60, "60 fps applied")
+	SettingsManager.set_value("graphics/fps_cap", 10, false)
+	assert_eq(SettingsManager.get_value("graphics/fps_cap"), 30, "low values snap to 30")
+	SettingsManager.set_value("graphics/fps_cap", 60, false)
+
+
+func test_graphics_profiles_set_render_scale_and_are_monotonic() -> void:
+	var scales: Array[float] = []
+	var shadows: Array[int] = []
+	for preset in [0, 1, 2]:
+		SettingsManager.set_value("graphics/preset", preset, false)
+		scales.append(float(SettingsManager.get_value("graphics/render_scale")))
+		shadows.append(int(SettingsManager.get_value("graphics/shadows")))
+	assert_true(scales[0] < scales[1] and scales[1] < scales[2], "render scale grows with the profile %s" % str(scales))
+	assert_true(shadows[0] <= shadows[1] and shadows[1] <= shadows[2], "shadows grow with the profile")
+	SettingsManager.set_value("graphics/preset", 0, false)
+	assert_near(get_viewport().scaling_3d_scale, 0.67, 0.001, "low profile reaches the viewport")
+	SettingsManager.set_value("graphics/preset", 2, false)
+	assert_near(get_viewport().scaling_3d_scale, 1.0, 0.001, "high profile reaches the viewport")
+	SettingsManager.set_value("graphics/render_scale", 5.0, false)
+	assert_near(float(SettingsManager.get_value("graphics/render_scale")), 1.0, 0.001, "render scale clamped")
+	SettingsManager.set_value("graphics/preset", 1, false)
+
+
+func test_touch_settings_defaults_and_clamping() -> void:
+	assert_eq(SettingsManager.get_value("controls/touch_ui"), 0, "auto by default")
+	assert_near(float(SettingsManager.get_value("controls/touch_look_sensitivity")), 1.0, 0.001, "default look sensitivity")
+	SettingsManager.set_value("controls/touch_look_sensitivity", 99.0, false)
+	assert_near(float(SettingsManager.get_value("controls/touch_look_sensitivity")), 3.0, 0.001, "clamped high")
+	SettingsManager.set_value("controls/touch_button_scale", 0.0, false)
+	assert_near(float(SettingsManager.get_value("controls/touch_button_scale")), 0.7, 0.001, "clamped low")
+	SettingsManager.set_value("controls/touch_look_sensitivity", 1.0, false)
+	SettingsManager.set_value("controls/touch_button_scale", 1.0, false)

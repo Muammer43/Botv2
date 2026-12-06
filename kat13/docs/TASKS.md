@@ -1,22 +1,18 @@
-# TASKS (V0.1)
+# TASKS — V0.1 Android Playable Foundation
 
-## Done
-- [x] Godot project structure and folder architecture
-- [x] First-person controller (walk/sprint/crouch/look/flashlight/footsteps)
-- [x] Security room, corridor, electrical room, lift (sealed)
-- [x] Door interaction (hinged, locks, key)
-- [x] Flashlight, light zones, breaker
-- [x] Ambient audio (placeholder, synthetic)
-- [x] Main menu, pause menu, settings (+ rebinding, TR/EN)
-- [x] Anomaly engine + 2 anomalies, report mechanic
-- [x] Save/Load
-- [x] Automated tests (82) + screenshots
+## Done (container-verified unless noted)
+- [x] Godot 4.7 migration, Mobile renderer + OpenGL fallback, landscape, aspect-ratio-safe layout
+- [x] Touch controls (stick, look, buttons, multi-touch, sensitivity, left-handed, safe area) + tests
+- [x] Graphics profiles Low/Med/High, 30/60 FPS
+- [x] Security room, corridor, electrical room, working elevator
+- [x] Flashlight, lighting zones, ambient audio, subtitles, TR/EN
+- [x] Three anomalies + reporting; autosave (periodic / background / quit)
+- [x] APK (debug) and AAB (release, TEST key) builds; arm64, API 36, 16 KB alignment checked statically
+- [x] Automated tests, screenshots, docs, Google Play requirement check (official sources, dated)
 
-## Open (carry to later stages / Codex review)
-- [ ] Run on a real GPU/display and a Windows machine; measure real FPS and frame times
-- [ ] Verify gamepad on hardware; touch controls (Android) not started
-- [ ] Native-speaker review of Turkish strings
-- [ ] Replace placeholder art/audio; add footstep surface variety
-- [ ] Apartment alcoves are visual only
-- [ ] Exit-time RID/ObjectDB leak warnings (see TEST_REPORT)
-- [ ] `test_player_cannot_leave_the_building_shell` takes ~40 s (walks many ticks); optimise
+## Open — needs a device or a later stage
+- [ ] Install and play on real phones; tune touch layout/sensitivity; measure FPS/thermal/battery per profile (V0.2)
+- [ ] 16 KB-page device/emulator test; OpenGL-fallback device test
+- [ ] Validate AAB with bundletool; real upload key; real package name
+- [ ] Billing, AdMob (test ads), UMP consent, privacy policy, data-safety inventory, age rating, store listing (V0.8/V0.9)
+- [ ] Native-speaker TR review; replace placeholder art/audio; icon artwork

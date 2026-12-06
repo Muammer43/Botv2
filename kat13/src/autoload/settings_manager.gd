@@ -10,11 +10,13 @@ const SUPPORTED_LOCALES: Array[String] = ["en", "tr"]
 
 ## key -> [default, min, max]  (min/max only for numbers). Keys are "section/name".
 const SCHEMA := {
-	"graphics/preset": [1, 0, 2],          # 0 low, 1 medium, 2 high (informational; picking one sets the others)
+	"graphics/preset": [1, 0, 2],          # 0 low, 1 medium, 2 high (picking one sets shadows, msaa, render scale)
 	"graphics/shadows": [1, 0, 2],          # 0 off, 1 flashlight only, 2 all lights
-	"graphics/msaa": [1, 0, 2],            # 0 off, 1 2x, 2 4x
-	"graphics/fullscreen": [false],
-	"graphics/vsync": [true],
+	"graphics/msaa": [0, 0, 2],            # 0 off, 1 2x, 2 4x
+	"graphics/render_scale": [0.85, 0.5, 1.0],   # 3D resolution scale (UI stays sharp)
+	"graphics/fps_cap": [60, 30, 60],      # 30 or 60 (60 default; Low profile on mobile starts at 30)
+	"graphics/fullscreen": [false],        # desktop only
+	"graphics/vsync": [true],              # desktop only
 	"graphics/fov": [75.0, 60.0, 100.0],
 	"graphics/brightness": [1.0, 0.6, 1.8],
 	"audio/master": [0.9, 0.0, 1.0],
@@ -27,15 +29,22 @@ const SCHEMA := {
 	"controls/gamepad_sensitivity": [1.0, 0.2, 3.0],
 	"controls/invert_y": [false],
 	"controls/crouch_toggle": [false],
+	"controls/touch_ui": [0, 0, 2],               # 0 auto, 1 on, 2 off
+	"controls/touch_look_sensitivity": [1.0, 0.2, 3.0],
+	"controls/touch_stick_mode": [0, 0, 1],       # 0 floating (appears where the thumb lands), 1 fixed
+	"controls/touch_button_scale": [1.0, 0.7, 1.5],
+	"controls/touch_opacity": [0.6, 0.2, 1.0],
+	"controls/left_handed": [false],              # mirrors the layout
 	"accessibility/camera_motion": [true],     # head bob / camera shake on or off
 	"accessibility/reduce_flashing": [false],  # no strobing light effects
 	"general/language": [""],                  # "" = auto (system), otherwise "en"/"tr"
 }
 
+## Graphics profiles. FPS is deliberately not part of a profile (player choice, see _reset_values).
 const PRESETS := {
-	0: {"graphics/shadows": 0, "graphics/msaa": 0},
-	1: {"graphics/shadows": 1, "graphics/msaa": 1},
-	2: {"graphics/shadows": 2, "graphics/msaa": 2},
+	0: {"graphics/shadows": 0, "graphics/msaa": 0, "graphics/render_scale": 0.67},
+	1: {"graphics/shadows": 1, "graphics/msaa": 0, "graphics/render_scale": 0.85},
+	2: {"graphics/shadows": 2, "graphics/msaa": 1, "graphics/render_scale": 1.0},
 }
 
 const BUS_FOR_KEY := {
@@ -69,6 +78,7 @@ func _reset_values() -> void:
 		for k in PRESETS[0]:
 			_values[k] = PRESETS[0][k]
 		_values["graphics/preset"] = 0
+		_values["graphics/fps_cap"] = 30    # battery / heat first; the player can raise it
 		_values["graphics/fov"] = 80.0
 
 
@@ -102,6 +112,8 @@ func _sanitize(key: String, value: Variant) -> Variant:
 	var def: Variant = spec[0]
 	if typeof(def) == TYPE_BOOL:
 		return bool(value)
+	if key == "graphics/fps_cap":
+		return 30 if int(value) < 45 else 60
 	if typeof(def) == TYPE_INT:
 		return clampi(int(value), int(spec[1]), int(spec[2]))
 	if typeof(def) == TYPE_FLOAT:
@@ -178,6 +190,13 @@ func _apply_one(key: String) -> void:
 				vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][int(_values[key])]
 		"graphics/shadows":
 			apply_shadow_quality()
+		"graphics/render_scale":
+			var rvp := get_viewport()
+			if rvp:
+				rvp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+				rvp.scaling_3d_scale = float(_values[key])
+		"graphics/fps_cap":
+			Engine.max_fps = int(_values[key])
 		_:
 			if BUS_FOR_KEY.has(key):
 				_apply_bus(BUS_FOR_KEY[key], float(_values[key]))
@@ -251,7 +270,13 @@ func _same_input(a: InputEvent, b: InputEvent) -> bool:
 	return InputDefaults.event_to_array(a) == InputDefaults.event_to_array(b)
 
 
+## Text naming an input for prompts: the on-screen button label with the touch UI, else the key.
 func action_text(action: StringName) -> String:
+	if TouchMode.is_touch_ui():
+		var key := "TOUCH_BTN_" + String(action).to_upper()
+		var label := TranslationServer.translate(key)
+		if label != key:
+			return label
 	return InputDefaults.display_text(action)
 
 

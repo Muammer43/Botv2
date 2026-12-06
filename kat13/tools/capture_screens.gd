@@ -84,9 +84,29 @@ func _run() -> void:
 	p.set_flashlight(true)
 	await _shot("10_dark_corridor_flashlight", 20)
 
+	# lift (Android build): closed, then opened by the anomaly, with the touch controls shown
+	game.level.breaker.set_power(true)
+	p.set_flashlight(false)
+	cam.call(Vector3(23.5, 0.05, 0.4), 0.0, 0.0)
+	await _shot("12_lift_closed", 12)
+	SettingsManager.set_value("controls/touch_ui", 1, false)      # show the on-screen controls
+	game.touch.relayout()
+	m.activate(&"elevator_opens_empty", &"lift_doors", true)
+	await _shot("13_lift_anomaly_touch_hud", 90)
+	SettingsManager.set_value("controls/touch_ui", 0, false)
+
 	# settings screen
 	game.queue_free()
 	await get_tree().process_frame
 	var s := SettingsMenu.new()
 	add_child(s)
 	await _shot("11_settings", 6)
+	s.queue_free()
+	SettingsManager.set_value("controls/touch_ui", 1, false)
+	UITheme.invalidate()
+	var s2 := SettingsMenu.new()
+	add_child(s2)
+	s2._tabs.current_tab = 3   # Touch tab
+	await _shot("14_settings_touch_tab", 6)
+	SettingsManager.set_value("controls/touch_ui", 0, false)
+	UITheme.invalidate()

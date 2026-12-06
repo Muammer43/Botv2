@@ -14,7 +14,11 @@ extends Node3D
 @onready var anomalies: AnomalyManager = $AnomalyManager
 @onready var ambient: AmbientEvents = $AmbientEvents
 @onready var hud: HUD = $HUD
+@onready var touch: TouchControls = $TouchControls
 @onready var pause_menu: PauseMenu = $PauseMenu
+
+const AUTOSAVE_SECONDS := 90.0
+var _autosave_timer: Timer
 
 
 func _ready() -> void:
@@ -28,6 +32,8 @@ func _ready() -> void:
 		level.anchors, anomaly_options)
 	hud.bind_anomaly_manager(anomalies)
 	pause_menu.set_save_callback(save_game)
+	touch.player = player
+	touch.set_enabled(true)
 
 	Events.report_result.connect(_on_report_result)
 	Events.shift_completed.connect(_on_shift_completed)
@@ -39,8 +45,16 @@ func _ready() -> void:
 	ambient.start(GameManager.run_seed)
 	AudioManager.play_ambience(&"room_tone", -12.0)
 
+	# Automatic save: every 90 s of play, when the app goes to the background (Android may
+	# kill it without warning), when the shift is completed and on quit (pause menu).
+	_autosave_timer = Timer.new()
+	_autosave_timer.wait_time = AUTOSAVE_SECONDS
+	_autosave_timer.timeout.connect(_autosave)
+	add_child(_autosave_timer)
+	_autosave_timer.start()
+
 	GameManager.set_state(GameManager.State.PLAYING)
-	if capture_mouse:
+	if capture_mouse and not TouchMode.is_touch_ui():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if not GameManager.has_key(&"electrical_room"):
 		Events.objective_changed.emit("OBJ_START")
@@ -53,6 +67,17 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var k := event as InputEventKey
 	if k and k.pressed and not k.echo and k.keycode == KEY_F9 and OS.is_debug_build():
 		anomalies.debug_activate_random()
+
+
+func _autosave() -> void:
+	if GameManager.state == GameManager.State.PLAYING and not level.is_queued_for_deletion():
+		save_game()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if is_inside_tree() and GameManager.state != GameManager.State.MENU:
+			save_game()
 
 
 func _exit_tree() -> void:
@@ -73,6 +98,7 @@ func _on_report_result(result: StringName, _anchor: StringName) -> void:
 
 
 func _on_shift_completed(_stats: Dictionary) -> void:
+	save_game()
 	Events.objective_changed.emit("OBJ_DONE")
 	Events.notification_requested.emit(tr("MSG_SHIFT_DONE"), 5.0)
 
@@ -92,6 +118,7 @@ func collect_save() -> Dictionary:
 		"session": GameManager.build_session_save(),
 		"player": player.get_save_state(),
 		"doors": door_states,
+		"lift": level.elevator.get_save_state(),
 		"anomalies": anomalies.get_state(),
 	}
 
@@ -107,6 +134,7 @@ func apply_save(data: Dictionary) -> void:
 		var d := level.get_door(StringName(id))
 		if d:
 			d.apply_save_state(door_states[id])
+	level.elevator.apply_save_state(data.get("lift", {}))
 	if GameManager.has_flag(&"power_off_corridor"):
 		level.breaker.set_power(false)
 	anomalies.restore_state(data.get("anomalies", {}))

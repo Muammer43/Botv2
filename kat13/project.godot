@@ -7,11 +7,12 @@ config_version=5
 [application]
 
 config/name="KAT 13: THE MISSING FLOOR"
-config/description="Psychological horror game. V0.1 Playable Foundation."
+config/description="Android-first psychological horror game. V0.1 Android Playable Foundation."
 run/main_scene="res://src/ui/main_menu.tscn"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
+config/quit_on_go_back=false
 
 [audio]
 
@@ -32,6 +33,7 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+handheld/orientation=6
 
 [internationalization]
 
@@ -50,6 +52,7 @@ common/physics_ticks_per_second=60
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
-renderer/rendering_method="forward_plus"
+renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
+rendering_device/fallback_to_opengl3=true
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)

@@ -240,6 +240,17 @@ def make_audio():
     th = band(rng.standard_normal(n), 30, 200) * env_exp(n, 0.25)
     write_wav(SFX / "distant_thud.wav", fade(th + np.sin(2 * np.pi * 55 * np.arange(n) / SR) * env_exp(n, 0.3)))
 
+    # --- V0.1 Android: lift sounds (appended last so earlier assets stay byte-identical)
+    n = int(SR * 1.6)
+    tk = np.arange(n) / SR
+    ding = sum(np.sin(2 * np.pi * f * tk) * env_exp(n, d) for f, d in ((880, 0.5), (1320, 0.35), (2640, 0.12)))
+    write_wav(SFX / "lift_ding.wav", fade(ding * 0.7))
+    n = int(SR * 1.4)
+    tk = np.arange(n) / SR
+    slide = band(rng.standard_normal(n), 60, 900) * (0.4 + 0.6 * np.sin(np.pi * np.clip(tk / 1.4, 0, 1))) * 0.9
+    slide += np.sin(2 * np.pi * 48 * tk) * 0.25
+    write_wav(SFX / "lift_doors.wav", fade(slide))
+
 
 if __name__ == "__main__":
     make_textures()

@@ -1,5 +1,5 @@
 # Windows: imports the project and runs the headless test suite.
-# Usage:  .\scripts\run_tests.ps1 [-Godot "C:\Tools\Godot_v4.3-stable_win64_console.exe"] [-Filter test_player]
+# Usage:  .\scripts\run_tests.ps1 [-Godot "C:\Tools\Godot_v4.7-stable_win64_console.exe"] [-Filter test_player]
 param([string]$Godot = $env:GODOT, [string]$Filter = "")
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 if (-not $Godot) { $cmd = Get-Command godot -ErrorAction SilentlyContinue; if ($cmd) { $Godot = $cmd.Source } }
