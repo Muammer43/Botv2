@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (Android) — crash breadcrumbs (2026-12-06)
+Second phone report: the crash screen showed phase "in game", renderer **mobile (Vulkan 1.3.247, ARM Mali-G720-Immortalis MC12)**, device 2407FPN8EG, version 0.3.1 and a log with only the two start-up lines (no error text → sudden native crash or kill; cause still unknown).
+- `CrashGuard` now also stores the last 8 events (anomaly started/resolved, flashlight, power, key, report, state, pause) and, every 3 s, uptime / play time / fps / memory / video memory; the crash screen shows them, so the next report says how long the game ran and what it was doing.
+- Tests 141 -> 144. Version 0.3.2 / code 5.
+
 ## 0.3.1 (Android) — fixes from the first phone test (2026-12-06)
 First real-device feedback (owner's phone, 20:9 landscape, screenshots): the settings panel sat in the top-left corner, cut off; the game closes by itself (when/where not yet known).
 - **Fix:** UI roots created in code used `set_anchors_preset(FULL_RECT)`, which leaves the size at 0 → the settings screen was 0×0 and its centred panel landed on the corner. Now `set_anchors_and_offsets_preset` everywhere (settings, main menu, pause menu, HUD, touch pad, scene-fade overlay — the fade overlay had the same bug and was likely invisible). Regression test reproduces the phone bug.

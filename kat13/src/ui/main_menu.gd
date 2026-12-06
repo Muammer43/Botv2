@@ -193,6 +193,15 @@ func _show_crash_notice(info: Dictionary) -> void:
 	body.text = tr("CRASH_BODY") % [tr("CRASH_PHASE_" + String(info.get("phase", "?")).to_upper()),
 		str(info.get("version", "?")), str(info.get("renderer", "?")), OS.get_model_name()]
 	vb.add_child(body)
+	var detail := Label.new()
+	detail.name = "Detail"
+	detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	detail.add_theme_font_size_override("font_size", 16)
+	detail.add_theme_color_override("font_color", UITheme.TEXT_DIM)
+	var ev: Array = info.get("events", [])
+	detail.text = tr("CRASH_DETAIL") % [int(info.get("uptime_s", 0)), int(info.get("play_s", 0)), int(info.get("fps", 0)),
+		int(info.get("mem_mb", 0)), int(info.get("vram_mb", 0)), ", ".join(PackedStringArray(ev.slice(maxi(0, ev.size() - 5))))]
+	vb.add_child(detail)
 	var log_box := TextEdit.new()
 	log_box.name = "Log"
 	log_box.editable = false

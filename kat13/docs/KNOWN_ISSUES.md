@@ -1,6 +1,7 @@
 # KNOWN_ISSUES (V0.3; V0.1/V0.2 items still open)
 
 ## A0. First phone test (2026-12-06, owner's phone, 20:9 landscape)
+* **Device data (2026-12-06):** 2407FPN8EG, ARM Mali-G720-Immortalis MC12, Vulkan 1.3.247, Mobile renderer (0.3.1): died in phase "in_game", log tail only 2 start-up lines → no engine error before the exit (native driver crash or process kill). Not tried yet on that phone: OpenGL fallback, 0.3.2 breadcrumbs.
 * **The game closes by itself — cause unknown.** Not reproduced on the desktop: the game ran 117 s on the Mobile renderer and ~290 s on Forward+ (Vulkan, software lavapipe, Low/30 FPS/touch UI) without a crash, so it is most likely device-specific (GPU driver, memory) — unproven. 0.3.1 adds the crash screen (phase + log tail) and the OpenGL fallback to find out.
 * Settings panel in the top-left corner, cut off — **fixed in 0.3.1** (0×0 root control); fixed layout verified on the desktop at 1900×760 only, not yet on the phone.
 * Whether `project_settings_override` (OpenGL fallback) is honoured on Android, where `user://logs` is written there, and whether a native crash leaves useful lines in the log is unverified.

@@ -16,7 +16,12 @@ const OVERRIDE_PATH := "user://renderer_override.cfg"
 const LOG_DIR := "user://logs"
 
 var previous_crash: Dictionary = {}    # empty = the last run ended cleanly (or first start)
+const HEARTBEAT_SECONDS := 3.0
+const MAX_EVENTS := 8
+
 var phase := "boot"
+var events: Array = []                 # newest last: "12s anomaly_activated light_dies@light_0"
+var _heartbeat: Timer
 var flag_path := FLAG_PATH
 var override_path := OVERRIDE_PATH
 
@@ -25,6 +30,22 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	previous_crash = read_flag()
 	set_phase("boot")
+	# Breadcrumbs for the next start: what the game was doing when it died. Every call is a small
+	# file write at a rare event; the heartbeat adds uptime/fps/memory so a kill by Android
+	# (low memory) can be told apart from an instant driver crash.
+	Events.anomaly_activated.connect(func(id: StringName, a: StringName) -> void: note("anomaly %s@%s" % [id, a]))
+	Events.anomaly_resolved.connect(func(id: StringName, _a: StringName, o: StringName) -> void: note("resolved %s %s" % [id, o]))
+	Events.flashlight_toggled.connect(func(on: bool) -> void: note("flashlight %s" % ("on" if on else "off")))
+	Events.power_changed.connect(func(z: StringName, on: bool) -> void: note("power %s %s" % [z, "on" if on else "off"]))
+	Events.key_collected.connect(func(k: StringName) -> void: note("key %s" % k))
+	Events.report_result.connect(func(r: StringName, a: StringName) -> void: note("report %s %s" % [r, a]))
+	Events.game_state_changed.connect(func(s: int) -> void: note("state %d" % s))
+	Events.pause_changed.connect(func(p: bool) -> void: note("pause %s" % p))
+	_heartbeat = Timer.new()
+	_heartbeat.wait_time = HEARTBEAT_SECONDS
+	_heartbeat.timeout.connect(_write_flag)
+	add_child(_heartbeat)
+	_heartbeat.start()
 
 
 func read_flag() -> Dictionary:
@@ -43,6 +64,14 @@ func set_phase(p: String) -> void:
 	_write_flag()
 
 
+## Remember a notable event (also written to the flag file straight away).
+func note(text: String) -> void:
+	events.append("%ds %s" % [int(Time.get_ticks_msec() / 1000.0), text])
+	if events.size() > MAX_EVENTS:
+		events.pop_front()
+	_write_flag()
+
+
 func clear_previous_crash() -> void:
 	previous_crash = {}
 
@@ -56,6 +85,12 @@ func _write_flag() -> void:
 		"version": GameManager.VERSION if GameManager else "?",
 		"renderer": RenderingServer.get_current_rendering_method(),
 		"time": Time.get_datetime_string_from_system(),
+		"uptime_s": int(Time.get_ticks_msec() / 1000.0),
+		"play_s": int(GameManager.play_time) if GameManager else 0,
+		"fps": int(Engine.get_frames_per_second()),
+		"mem_mb": int(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0),
+		"vram_mb": int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0),
+		"events": events,
 	}))
 	f.close()
 

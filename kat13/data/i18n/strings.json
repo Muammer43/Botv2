@@ -646,5 +646,9 @@
  "CRASH_CLOSE": {
   "en": "Close",
   "tr": "Kapat"
+ },
+ "CRASH_DETAIL": {
+  "en": "Ran %d s (play %d s) - last fps %d - memory %d MB - video memory %d MB. Last events: %s",
+  "tr": "%d sn çalıştı (oyun %d sn) - son fps %d - bellek %d MB - ekran belleği %d MB. Son olaylar: %s"
  }
 }

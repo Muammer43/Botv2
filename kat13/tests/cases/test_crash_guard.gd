@@ -117,3 +117,36 @@ func test_settings_fill_the_menu_and_offer_renderer() -> void:
 	assert_true(menu._settings.find_child("CompatRenderer", true, false) != null, "renderer option present")
 	menu.queue_free()
 	await wait_frames(2)
+
+
+func test_flag_carries_breadcrumbs() -> void:
+	CrashGuard.events.clear()
+	CrashGuard.note("flashlight on")
+	for i in 12:
+		CrashGuard.note("event %d" % i)
+	var d := CrashGuard.read_flag()
+	assert_eq(d.events.size(), CrashGuard.MAX_EVENTS, "ring buffer capped")
+	assert_true(str(d.events[d.events.size() - 1]).ends_with("event 11"), "newest last")
+	for k in ["uptime_s", "play_s", "fps", "mem_mb", "vram_mb"]:
+		assert_true(d.has(k), "flag has %s" % k)
+	CrashGuard.events.clear()
+
+
+func test_events_are_noted_from_the_event_bus() -> void:
+	CrashGuard.events.clear()
+	Events.flashlight_toggled.emit(true)
+	Events.anomaly_activated.emit(&"light_dies", &"light_0")
+	assert_eq(CrashGuard.events.size(), 2, "two events noted")
+	assert_true(str(CrashGuard.events[1]).contains("light_dies@light_0"), "anomaly noted")
+	CrashGuard.events.clear()
+
+
+func test_crash_notice_shows_detail() -> void:
+	CrashGuard.previous_crash = {"phase": "in_game", "version": "0.3.2", "renderer": "mobile", "uptime_s": 42, "play_s": 31, "fps": 28, "mem_mb": 80, "vram_mb": 120, "events": ["30s flashlight on"]}
+	var menu := (load("res://src/ui/main_menu.tscn") as PackedScene).instantiate() as MainMenu
+	add_child(menu)
+	await wait_frames(2)
+	var detail := menu.find_child("Detail", true, false) as Label
+	assert_true(detail != null and detail.text.contains("flashlight on") and detail.text.contains("42"), "detail line shows uptime and events")
+	menu.queue_free()
+	await wait_frames(2)
