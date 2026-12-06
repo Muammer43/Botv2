@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3 (Android) — OpenGL by default on phones (2026-12-06)
+Phone report: on a Mali-G720 phone (2407FPN8EG) the game closes **a few seconds after "New game"** on the Mobile (Vulkan) renderer; the menu draws fine. No crash cause could be found without the device, so phones now start with the **Compatibility renderer (OpenGL ES 3)**: `rendering_method.mobile="gl_compatibility"` in `project.godot` (desktop development keeps `mobile`). The game runs 40 s on the desktop in Compatibility mode and looks the same in a screenshot.
+- Settings → Graphics: "Vulkan renderer (experimental)" opt-in (override file), replaces the OpenGL checkbox.
+- Not verified on the phone: that the new default works there, and that the Android export honours the platform override.
+- Tests 144 -> 145. Version 0.3.3 / code 6.
+
 ## 0.3.2 (Android) — crash breadcrumbs (2026-12-06)
 Second phone report: the crash screen showed phase "in game", renderer **mobile (Vulkan 1.3.247, ARM Mali-G720-Immortalis MC12)**, device 2407FPN8EG, version 0.3.1 and a log with only the two start-up lines (no error text → sudden native crash or kill; cause still unknown).
 - `CrashGuard` now also stores the last 8 events (anomaly started/resolved, flashlight, power, key, report, state, pause) and, every 3 s, uptime / play time / fps / memory / video memory; the crash screen shows them, so the next report says how long the game ran and what it was doing.

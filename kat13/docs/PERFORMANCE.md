@@ -9,7 +9,7 @@
 * 4 scene reloads: object count (1923→1926) roughly flat; static memory 59.2→59.7 MB headless in the last run (was flat in earlier runs — not investigated); note static memory is higher than the 31 MB seen under Godot 4.3 (different engine version; not investigated) — no runtime leak observed.
 
 ## Design measures for mobile
-* **Renderer:** Mobile (Vulkan) with automatic OpenGL fallback. Evaluation (software renderers, Godot 4.7): `tools/light_zone_probe.gd` — mean luminance inside rooms with only corridor lights on: Forward+ / Mobile / Compatibility all stayed dark (electrical room 0.0015 on all three), corridor control lit (0.34 / 0.31 / 0.37) → light zones work in all three; Mobile chosen as the default for Android (cheaper than Forward+, supports Vulkan features), Compatibility kept as fallback. Must be re-checked on real GPUs.
+* **Renderer (changed in 0.3.3):** phones default to the Compatibility renderer (OpenGL ES 3) because the Mobile/Vulkan path closed the game on one Mali-G720 phone; Mobile stays the desktop/dev renderer and an opt-in on phones. Earlier text follows. Mobile (Vulkan) with automatic OpenGL fallback. Evaluation (software renderers, Godot 4.7): `tools/light_zone_probe.gd` — mean luminance inside rooms with only corridor lights on: Forward+ / Mobile / Compatibility all stayed dark (electrical room 0.0015 on all three), corridor control lit (0.34 / 0.31 / 0.37) → light zones work in all three; Mobile chosen as the default for Android (cheaper than Forward+, supports Vulkan features), Compatibility kept as fallback. Must be re-checked on real GPUs.
 * **Graphics profiles** (Settings → Graphics):
 
 | Profile | Shadows | MSAA | 3D render scale |

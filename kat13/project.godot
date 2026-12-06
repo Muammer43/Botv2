@@ -59,6 +59,6 @@ common/physics_ticks_per_second=60
 
 textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="mobile"
-renderer/rendering_method.mobile="mobile"
+renderer/rendering_method.mobile="gl_compatibility"
 rendering_device/fallback_to_opengl3=true
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)

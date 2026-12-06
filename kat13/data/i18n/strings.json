@@ -595,10 +595,6 @@
   "en": "[a low thud close by]",
   "tr": "[yakında alçak bir tok ses]"
  },
- "SET_COMPAT_RENDERER": {
-  "en": "Compatibility renderer (OpenGL) - use if the game crashes",
-  "tr": "Uyumluluk modu (OpenGL) - oyun kapanıyorsa açın"
- },
  "SET_RENDERER_NOTE": {
   "en": "Takes effect after restarting the app. Current renderer: %s",
   "tr": "Uygulama yeniden başlatılınca geçerli olur. Şu anki görüntüleyici: %s"
@@ -650,5 +646,9 @@
  "CRASH_DETAIL": {
   "en": "Ran %d s (play %d s) - last fps %d - memory %d MB - video memory %d MB. Last events: %s",
   "tr": "%d sn çalıştı (oyun %d sn) - son fps %d - bellek %d MB - ekran belleği %d MB. Son olaylar: %s"
+ },
+ "SET_VULKAN_RENDERER": {
+  "en": "Vulkan renderer (experimental - may crash on some phones)",
+  "tr": "Vulkan görüntüleyici (deneysel - bazı telefonlarda oyunu kapatabilir)"
  }
 }

@@ -13,7 +13,7 @@ Claude Code is the only developer of this project. Target platform: **Android / 
 
 ## Technical decisions (with evidence)
 * **Godot 4.7-stable.** 4.3 was dropped because its Android export is not 16 KB-page aligned and it targets API 34; 4.7 targets API 36 and exports 16 KB-aligned libs (verified with `readelf`/`zipalign -P 16`).
-* **Renderer: Mobile** (Vulkan), `rendering_device/fallback_to_opengl3=true` for devices without Vulkan. `tools/light_zone_probe.gd` showed in 4.7 that Forward+, Mobile and Compatibility all honour the light zones (`light_cull_mask`) — the old "Forward+ only" finding was a 4.3 problem.
+* **Renderer: Compatibility (OpenGL) on phones since 0.3.3** (`rendering_method.mobile`), Mobile on desktop (`rendering_method`). Reason: the Mobile/Vulkan renderer closed the game seconds after New Game on a Mali-G720 phone (unverified fix). Vulkan is an opt-in in Settings → Graphics. `tools/light_zone_probe.gd` showed in 4.7 that Forward+, Mobile and Compatibility all honour the light zones (`light_cull_mask`) — the old "Forward+ only" finding was a 4.3 problem.
 * Touch UI emits normal input actions (`InputEventAction`), so game code never knows about touch. Layout is in viewport units (stretch `canvas_items`/`expand`) + safe-area insets.
 * Cross-system communication goes through the `Events` autoload. Anomalies = data (`AnomalyDefinition` .tres) + `AnomalyEffect` script, listed in `AnomalyCatalog`.
 * Performance: no per-frame work unless needed (Timers/Tweens; `test_performance` guards callbacks). Defaults on Android: Low profile, 30 FPS, FOV 80.

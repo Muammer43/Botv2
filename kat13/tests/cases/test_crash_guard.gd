@@ -53,8 +53,20 @@ func test_renderer_override_file() -> void:
 	assert_false(CrashGuard.compat_renderer_requested(), "removed")
 
 
+func test_renderer_choice_roundtrip() -> void:
+	assert_eq(CrashGuard.override_method(), "", "none by default")
+	CrashGuard.request_renderer("mobile")
+	assert_true(CrashGuard.vulkan_renderer_requested() and not CrashGuard.compat_renderer_requested(), "vulkan requested")
+	CrashGuard.request_renderer("gl_compatibility")
+	assert_true(CrashGuard.compat_renderer_requested(), "compat requested")
+	CrashGuard.request_renderer("")
+	assert_eq(CrashGuard.override_method(), "", "back to default")
+
+
 func test_project_reads_override_from_user_dir() -> void:
 	assert_eq(ProjectSettings.get_setting("application/config/project_settings_override"), CrashGuard.OVERRIDE_PATH, "engine reads the file at start-up")
+	assert_eq(ProjectSettings.get_setting("rendering/renderer/rendering_method.mobile"), "gl_compatibility", "phones default to OpenGL (Compatibility)")
+	assert_eq(ProjectSettings.get_setting("rendering/renderer/rendering_method"), "mobile", "desktop development keeps the Mobile renderer")
 	assert_true(ProjectSettings.get_setting("debug/file_logging/enable_file_logging"), "file logging on (also on Android)")
 
 
@@ -114,7 +126,7 @@ func test_settings_fill_the_menu_and_offer_renderer() -> void:
 	var centre := panel.position + panel.size * 0.5
 	assert_near(centre.x, menu.size.x * 0.5, 2.0, "panel centred horizontally")
 	assert_near(centre.y, menu.size.y * 0.5, 2.0, "panel centred vertically")
-	assert_true(menu._settings.find_child("CompatRenderer", true, false) != null, "renderer option present")
+	assert_true(menu._settings.find_child("VulkanRenderer", true, false) != null, "renderer option present")
 	menu.queue_free()
 	await wait_frames(2)
 

@@ -213,7 +213,7 @@ func _show_crash_notice(info: Dictionary) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	vb.add_child(row)
-	if not CrashGuard.compat_renderer_requested():
+	if not CrashGuard.compat_renderer_requested() and not CrashGuard.is_compat_renderer_active():
 		var gl := Button.new()
 		gl.name = "UseCompat"
 		gl.text = tr("CRASH_USE_COMPAT")

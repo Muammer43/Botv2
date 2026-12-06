@@ -136,22 +136,46 @@ func previous_log_tail(lines: int = 30) -> String:
 	return "\n".join(all.slice(from))
 
 
-# ----------------------------------------------------------------- renderer fallback
+# ----------------------------------------------------------------- renderer choice
+
+## Android/iOS start with the Compatibility renderer (OpenGL ES 3) by default since 0.3.3: the
+## Mobile (Vulkan) renderer closed the game a few seconds after "New game" on a Mali-G720 phone.
+## An override file written here is read through `application/config/project_settings_override`
+## at the next start and wins over the project default.
+
+func override_method() -> String:
+	if not FileAccess.file_exists(override_path):
+		return ""
+	var cfg := ConfigFile.new()
+	if cfg.load(override_path) != OK:
+		return ""
+	return str(cfg.get_value("rendering", "renderer/rendering_method", ""))
+
 
 func compat_renderer_requested() -> bool:
-	return FileAccess.file_exists(override_path)
+	return override_method() == "gl_compatibility"
+
+
+func vulkan_renderer_requested() -> bool:
+	return override_method() == "mobile"
 
 
 func is_compat_renderer_active() -> bool:
 	return RenderingServer.get_current_rendering_method() == "gl_compatibility"
 
 
+## method: "gl_compatibility", "mobile" or "" (= remove the override, use the platform default).
 ## Takes effect at the next start of the app.
+func request_renderer(method: String) -> void:
+	if method == "":
+		if FileAccess.file_exists(override_path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(override_path))
+		return
+	var cfg := ConfigFile.new()
+	cfg.set_value("rendering", "renderer/rendering_method", method)
+	cfg.set_value("rendering", "renderer/rendering_method.mobile", method)
+	cfg.save(override_path)
+
+
 func request_compat_renderer(on: bool) -> void:
-	if on:
-		var cfg := ConfigFile.new()
-		cfg.set_value("rendering", "renderer/rendering_method", "gl_compatibility")
-		cfg.set_value("rendering", "renderer/rendering_method.mobile", "gl_compatibility")
-		cfg.save(override_path)
-	elif FileAccess.file_exists(override_path):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(override_path))
+	request_renderer("gl_compatibility" if on else "")

@@ -179,12 +179,12 @@ func _build_graphics(p: VBoxContainer) -> void:
 	# Renderer fallback (not a SettingsManager key: it lives in user://renderer_override.cfg and
 	# is read by the engine at start-up, so it needs a restart).
 	var r := CheckBox.new()
-	r.name = "CompatRenderer"
-	r.text = tr("SET_COMPAT_RENDERER")
-	r.button_pressed = CrashGuard.compat_renderer_requested()
+	r.name = "VulkanRenderer"
+	r.text = tr("SET_VULKAN_RENDERER")
+	r.button_pressed = CrashGuard.vulkan_renderer_requested()
 	r.toggled.connect(func(on: bool) -> void:
 		AudioManager.play_ui(&"ui_click", -8.0)
-		CrashGuard.request_compat_renderer(on))
+		CrashGuard.request_renderer("mobile" if on else ""))
 	p.add_child(r)
 	var note := Label.new()
 	note.text = tr("SET_RENDERER_NOTE") % RenderingServer.get_current_rendering_method()
