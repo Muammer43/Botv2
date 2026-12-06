@@ -1,4 +1,10 @@
-# TASKS — V0.2 Device Test Kit + Anomaly Pack
+# TASKS — V0.3 Anomaly Breadth + Night Scaling
+
+## V0.3 (container-verified)
+- [x] Anomalies: stray shoes (NEW_OBJECT), backwards clock (TIME), silhouette (CHARACTER) + tests, EN/TR, screenshots
+- [x] Night difficulty curve `options_for_night` (1-7) + tests
+- [x] Version 0.3.0 / code 3, APK + AAB rebuilt and re-inspected
+- [ ] Make the night reachable (7-night structure, story stage), playtest the curve
 
 ## V0.2 (container-verified)
 - [x] Performance overlay + CSV `PerfLogger` (Settings → Graphics)

@@ -578,5 +578,21 @@
  "SET_PERF_OVERLAY": {
   "en": "Performance overlay + log",
   "tr": "Performans paneli + kayıt"
+ },
+ "ANOMALY_STRAY_SHOES": {
+  "en": "A pair of shoes stands by a door",
+  "tr": "Bir kapının önünde bir çift ayakkabı duruyor"
+ },
+ "ANOMALY_CLOCK_BACKWARDS": {
+  "en": "The wall clock runs backwards",
+  "tr": "Duvar saati geriye doğru işliyor"
+ },
+ "ANOMALY_FIGURE": {
+  "en": "A figure stands in the corridor",
+  "tr": "Koridorda bir siluet duruyor"
+ },
+ "SUB_FIGURE": {
+  "en": "[a low thud close by]",
+  "tr": "[yakında alçak bir tok ses]"
  }
 }

@@ -1,4 +1,4 @@
-# KNOWN_ISSUES (V0.2 Device Test Kit + Anomaly Pack; V0.1 items still open)
+# KNOWN_ISSUES (V0.3; V0.1/V0.2 items still open)
 
 ## A. Not verified on a physical device (the build container has no phone, no emulator, no KVM)
 1. **Nothing has been run on an Android device** (V0.1 and V0.2). The project owner asked to continue to V0.2 without a device test, so the V0.1 gate is open, not passed. The APK/AAB were produced and inspected statically (manifest, ABIs, ELF alignment, signature), never installed or launched.
@@ -23,8 +23,16 @@
 * The knock sound is a synthesised placeholder; whether it is audible/localisable ("which door?") on phone speakers is untested. The `door_knock` anomaly only starts on a closed door.
 * `light_dies` is refused when the corridor breaker is off; there is no "light comes back on its own" variant yet.
 
+## A3. V0.3 specifics
+* **Night scaling is not reachable in play:** `GameManager.night` is always 1 until the 7-night structure (story stage). The curve is unit-tested only; its balance (counts, gaps, lifetimes) is a guess, not playtested.
+* The figure, shoes and clock are **placeholder box art**; whether the silhouette is readable/scary on a phone screen at Low profile (render scale 0.67) is unknown. The figure never moves or reacts (only a thud when near).
+* Only the CHARACTER anomaly with `min_night 1`: it can already appear on night 1 (after 60 s of shift). Tune once real players test it.
+* The clock shows a fixed start time (02:47:05) that restarts at each scene load (not saved); a backwards-running clock mid-anomaly is not part of a save either (anomalies are restored by the save system with their effect `apply`, but the clock's displayed time is not).
+* Screenshots used software GL (llvmpipe), so colours/lighting differ from a phone.
+* Static memory in the headless performance test rose by ~0.5 MB across scene reloads in the last run (59.2→59.7 MB); not investigated.
+
 ## C. Gameplay / content limits of V0.1
-* Only the corridor level exists (6 anomalies now) (security room, corridor, electrical room, lift); apartments are closed doors with alcoves. No nights, evidence, notebook, CCTV, mimic entity, Fear Director.
+* Only the corridor level exists (9 anomalies now) (security room, corridor, electrical room, lift); apartments are closed doors with alcoves. No nights, evidence, notebook, CCTV, mimic entity, Fear Director.
 * Turkish strings are first drafts, not reviewed by a native speaker.
 * The lift "ride" is a short fake ride that returns to the same floor; the "13" button is intentionally dead.
 * The open security-door leaf can catch a player walking diagonally out of the room (found by the playthrough test; the player slides but may stall at the leaf tip).

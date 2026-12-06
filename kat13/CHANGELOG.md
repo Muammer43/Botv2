@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (Android) — Anomaly Breadth + Night Scaling (not device-verified)
+- Three more anomalies in new categories: **stray shoes** (NEW_OBJECT, 3 floor spots), **wall clock runs backwards** (TIME, new `WallClock` prop with HH:MM:SS display), **silhouette in the corridor** (CHARACTER, motionless placeholder figure, a thud when the player comes within 7 m). 9 anomalies, 21 anchors.
+- **Night scaling:** `AnomalyManager.options_for_night(1..7)` (night 1 == old defaults; more anomalies, shorter gaps, 3 concurrent from night 4, lifetimes down to 70 %). `lifetime_scale` option. Wired into `GameRoot`, but only night 1 is reachable until the night structure exists.
+- Fix: the notice board was embedded inside the south wall (wall inner face is at `HALF_W - 0.1`); moved to `HALF_W - 0.14` so it is visible.
+- 3 new screenshots (clock, shoes, silhouette). Version 0.3.0 / code 3. Tests 121 -> 132.
+
 ## 0.2.0 (Android) — Device Test Kit + Anomaly Pack (not device-verified)
 - **Device test kit:** Settings → Graphics → "Performance overlay + log". Shows fps, CPU/physics ms, draw calls, primitives, objects, memory, VRAM on screen and appends the same numbers once a second to `user://perf_log.csv` (header = model, GPU, renderer, preset, FPS cap, window size). No per-frame work (one Timer).
 - Three new anomalies: **ceiling light dies** (LIGHT), **fire extinguisher missing** (MISSING_OBJECT), **knocking behind an apartment door** (SOUND, new placeholder `knock.wav`). Anomaly catalogue: 6 definitions, 15 anchors (5 ceiling lights, extinguisher).

@@ -24,7 +24,7 @@
 
 ## World kit
 `Blockout` builds walls/floors/ceilings/door frames from boxes with triplanar placeholder materials.
-`BuildingSlice` assembles the level, 15 `AnomalyAnchor`s and spawn. Physics layers: world(1), player(2), interactable(4).
+`BuildingSlice` assembles the level, 21 `AnomalyAnchor`s and spawn. Physics layers: world(1), player(2), interactable(4).
 Light zones: geometry carries a `VisualInstance3D.layers` bit per zone; lights use `light_cull_mask`
 (**Forward+ only**, see PERFORMANCE.md).
 

@@ -29,8 +29,10 @@ func _ready() -> void:
 	player.global_position = level.spawn_position
 	player.rotation.y = level.spawn_yaw
 
+	var anomaly_opts := AnomalyManager.options_for_night(GameManager.night)
+	anomaly_opts.merge(anomaly_options, true)
 	anomalies.configure(GameManager.run_seed, GameManager.night, AnomalyCatalog.load_all(),
-		level.anchors, anomaly_options)
+		level.anchors, anomaly_opts)
 	hud.bind_anomaly_manager(anomalies)
 	perf_logger = PerfLogger.new()
 	perf_logger.name = "PerfLogger"

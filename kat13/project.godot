@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="KAT 13: THE MISSING FLOOR"
-config/description="Android-first psychological horror game. V0.2 Device Test Kit + Anomaly Pack."
+config/description="Android-first psychological horror game. V0.3 Anomaly Breadth + Night Scaling."
 run/main_scene="res://src/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 boot_splash/bg_color=Color(0, 0, 0, 1)

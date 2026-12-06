@@ -375,7 +375,7 @@ func _build_corridor_props() -> void:
 	Blockout.box(_props, "ExtinguisherMount", Vector3(7.2, 1.0, -HALF_W + 0.07), Vector3(0.1, 0.3, 0.05), &"trim", C, false)
 	var extinguisher := Blockout.box(_props, "Extinguisher", Vector3(7.2, 0.95, -HALF_W + 0.17), Vector3(0.13, 0.42, 0.13), &"extinguisher", C)
 	_add_anchor(&"extinguisher", ["wall_prop"], extinguisher)
-	var board := Blockout.box(_props, "NoticeBoard", Vector3(22.0, 1.6, HALF_W - 0.06), Vector3(1.2, 0.8, 0.04), &"wood", C, false)
+	var board := Blockout.box(_props, "NoticeBoard", Vector3(22.0, 1.6, HALF_W - 0.14), Vector3(1.2, 0.8, 0.04), &"wood", C, false)
 	Blockout.box(board, "Paper1", Vector3(-0.3, 0.05, -0.03), Vector3(0.3, 0.4, 0.01), &"paper", C, false)
 	Blockout.box(board, "Paper2", Vector3(0.2, -0.05, -0.03), Vector3(0.4, 0.3, 0.01), &"paper", C, false)
 	var nl := Label3D.new()
@@ -388,6 +388,36 @@ func _build_corridor_props() -> void:
 	nl.position = Vector3(0.2, -0.05, -0.04)
 	nl.modulate = Color(0.1, 0.1, 0.1)
 	board.add_child(nl)
+	# V0.3 anchors: spots on the floor (anomaly props are spawned there) and a wall clock.
+	for spot in [[&"shoes_a", Vector3(5.0, 0.0, -0.95)], [&"shoes_b", Vector3(13.5, 0.0, 0.95)], [&"shoes_c", Vector3(18.0, 0.0, 0.95)]]:
+		var n := Node3D.new()
+		n.name = "Spot_%s" % spot[0]
+		n.position = spot[1]
+		_props.add_child(n)
+		_add_anchor(spot[0], ["floor_spot"], n)
+	for spot in [[&"figure_a", Vector3(16.5, 0.0, 0.0)], [&"figure_b", Vector3(21.0, 0.0, 0.0)]]:
+		var n := Node3D.new()
+		n.name = "Spot_%s" % spot[0]
+		n.position = spot[1]
+		n.rotation.y = PI * 0.5
+		_props.add_child(n)
+		_add_anchor(spot[0], ["figure_spot"], n)
+	var clock := WallClock.new()
+	clock.name = "WallClock"
+	clock.position = Vector3(11.2, 2.3, HALF_W - 0.14)   # wall inner face is at HALF_W - WT/2
+	_props.add_child(clock)
+	Blockout.box(clock, "Board", Vector3.ZERO, Vector3(0.7, 0.26, 0.05), &"plastic_dark", C, true, Layers.INTERACTABLE)
+	var cl := Label3D.new()
+	cl.name = "Text"
+	cl.font_size = 64
+	cl.pixel_size = 0.0014
+	cl.shaded = false
+	cl.layers = C
+	cl.modulate = Color(1.0, 0.25, 0.15)
+	cl.rotation_degrees.y = 180
+	cl.position = Vector3(0, 0, -0.03)
+	clock.add_child(cl)
+	_add_anchor(&"wall_clock", ["clock"], clock)
 	Blockout.box(_props, "Mailboxes", Vector3(25.55, 1.3, 0.0), Vector3(0.12, 0.8, 1.6), &"metal", C)
 	Blockout.box(_props, "Skirting_N", Vector3(CORRIDOR_LEN * 0.5, 0.06, -HALF_W + 0.04), Vector3(CORRIDOR_LEN - 0.4, 0.12, 0.03), &"trim", C, false)
 	Blockout.box(_props, "Skirting_S", Vector3(CORRIDOR_LEN * 0.5, 0.06, HALF_W - 0.04), Vector3(CORRIDOR_LEN - 0.4, 0.12, 0.03), &"trim", C, false)

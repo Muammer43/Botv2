@@ -20,7 +20,20 @@ const DEFAULT_OPTIONS := {
 	"first_delay_min": 30.0, "first_delay_max": 50.0,
 	"gap_min": 45.0, "gap_max": 80.0,
 	"max_concurrent": 2,
+	"lifetime_scale": 1.0,
 }
+
+## Difficulty curve over the nights (1..7). Night 1 equals DEFAULT_OPTIONS: more anomalies, shorter
+## gaps, a third simultaneous anomaly from night 4 and shorter lifetimes (down to 70 % on night 7).
+static func options_for_night(night_number: int) -> Dictionary:
+	var k := clampi(night_number, 1, 7) - 1
+	return {
+		"count": 4 + k,
+		"first_delay_min": 30.0, "first_delay_max": 50.0 - 2.0 * k,
+		"gap_min": 45.0 - 4.0 * k, "gap_max": 80.0 - 7.0 * k,
+		"max_concurrent": 2 if k < 3 else 3,
+		"lifetime_scale": 1.0 - 0.05 * k,
+	}
 
 signal activated(instance: Instance)
 signal resolved(instance: Instance, outcome: StringName)
@@ -128,7 +141,7 @@ static func build_plan(seed_value: int, night_number: int, defs: Array,
 			var def_c: AnomalyDefinition = chosen.def
 			var anchor_id: StringName = chosen.anchors[rng.randi_range(0, chosen.anchors.size() - 1)]
 			result.append({"time": t, "def": def_c.id, "anchor": anchor_id})
-			windows.append({"def": def_c, "anchor": anchor_id, "start": t, "end": t + def_c.lifetime})
+			windows.append({"def": def_c, "anchor": anchor_id, "start": t, "end": t + def_c.lifetime * float(o.lifetime_scale)})
 			last_start[def_c.id] = t
 		t += rng.randf_range(float(o.gap_min), float(o.gap_max))
 	return result
@@ -224,7 +237,7 @@ func activate(def_id: StringName, anchor_id: StringName, force: bool = false,
 		return false
 	inst.timer = Timer.new()
 	inst.timer.one_shot = true
-	inst.timer.wait_time = lifetime_override if lifetime_override > 0.0 else def.lifetime
+	inst.timer.wait_time = lifetime_override if lifetime_override > 0.0 else def.lifetime * float(options.get("lifetime_scale", 1.0))
 	inst.timer.timeout.connect(_on_lifetime_expired.bind(inst))
 	add_child(inst.timer)
 	inst.timer.start()

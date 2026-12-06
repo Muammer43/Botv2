@@ -1,4 +1,4 @@
-# TEST_REPORT — V0.2 Device Test Kit + Anomaly Pack (includes V0.1)
+# TEST_REPORT — V0.3 Anomaly Breadth + Night Scaling (includes V0.1, V0.2)
 
 Everything below was **actually executed** in a Linux container (no GPU, no display, no phone, no emulator — no KVM).
 Anything not listed as run was not run.
@@ -9,7 +9,7 @@ Anything not listed as run was not run.
 * Screenshots: Xvfb + Mesa lavapipe (software Vulkan), Mobile renderer. Light-zone probe: software Vulkan/GL.
 
 ## 1. Automated suite — last run
-`scripts/run_tests.sh` → **121 passed, 0 failed, 0 skipped, 3034 assertions, 128.6 s** (V0.1 final run was 107 / 2924).
+`scripts/run_tests.sh` → **132 passed, 0 failed, 0 skipped, 3140 assertions, 132.1 s** (V0.2 run: 121 / 3034; V0.1 final: 107 / 2924).
 
 | File | Tests | Covers |
 |---|---|---|
@@ -22,25 +22,26 @@ Anything not listed as run was not run.
 | **test_touch_controls** | 14 | touch visibility setting; **layout fits 6 aspect ratios (16:9 … 21:9, 16:10, 4:3) × 3 button scales × both handednesses, no overlaps**; safe-area inset math and layout inside insets; left-handed mirroring; stick moves player + releases + dead zone; look drag direction and sensitivity; **multi-touch (stick + look + flashlight button simultaneously)**; Run/Crouch latching, Run unlatches with the stick; buttons/stick zone never look; pause releases and ignores touches; pause button opens menu; **tap USE picks up the key**; prompts name the touch button (EN/TR) |
 | **test_elevator** | 8 | lift/anchor exist; closed doors block, open doors admit; call button open/close + prompts; ride returns to same floor, player stays; "13" button dead; save round-trip; **anomaly opens/reports/reverts, saved as closed, refused if open, expires and closes** |
 | test_save_load | 6 | round-trips, atomic overwrite, corrupt/future rejected, full game round-trip, ajar door saved closed |
-| test_scene_flow | 9 | menu, game start (15 anchors), transitions, new game/continue, pause/resume, timers frozen while paused, settings UI (6 tabs) + rebinding, HUD events, subtitles |
+| test_scene_flow | 9 | menu, game start (21 anchors), transitions, new game/continue, pause/resume, timers frozen while paused, settings UI (6 tabs) + rebinding, HUD events, subtitles |
 | test_progression | 3 | scripted full playthrough with the real controller, locked end doors, player cannot leave the shell |
 | **test_anomalies_v02** | 9 | 5 light anchors + extinguisher anchor exist; blackout independent of breaker; **light_dies** starts/reports through the report ray/reverts, refused when breaker off; **extinguisher_missing** hides the visual, empty spot still reportable, expiry restores + counts missed; **door_knock** one timer, removed on report, refused on open door; knock sound loads |
+| **test_anomalies_v03** | 11 | 6 new anchors (3 shoe spots, 2 figure spots, clock); clock ticks forward/backwards/wraps and label follows; **backwards clock** starts, reports through the ray, reverts; **stray shoes** spawn, report, removed, expire + counted missed, do not block the player; **silhouette** stands, thud fires once only when the player is near, reportable, removed; categories; **night scaling:** night 1 == defaults, monotonic difficulty over 1-7, clamped, plan size grows, lifetime scaled to 70 % on night 7, plan deterministic per seed+night |
 | **test_perf_logger** | 5 | overlay off by default; sample/device-info fields complete; CSV header + device lines + rows with correct column count; setting toggles logger and HUD overlay |
-| test_performance | 4 | budget (772 nodes, 226 meshes, 10 lights, 142 colliders, 1 shadow light at default), per-frame callbacks (3 nodes), flat object count/static memory across reloads, physics tick 0.63 ms headless (informational) |
+| test_performance | 4 | budget (789 nodes, 227 meshes, 10 lights, 143 colliders, 1 shadow light at default), per-frame callbacks (3 nodes), flat object count/static memory across reloads, physics tick 0.40 ms headless (informational) |
 
 Event injection note: screen events are handed to `TouchControls._input()` directly (the headless viewport has a 0×0 window and rescales injected events ×20); the emitted `InputEventAction`s do go through `Input`.
 
 ## 2. Build verification (performed)
 | Check | Result |
 |---|---|
-| Debug APK `scripts/build_android.sh apk` | rebuilt for V0.2 (contains `perf_logger`, the three new effects, `knock.wav`), `build/android/kat13-debug.apk` ≈ 86 MB |
-| `aapt2 dump badging` (APK) | package `app.kat13.missingfloor`, versionCode 2 / name 0.2.0, **targetSdk 36**, compileSdk 36, `native-code: 'arm64-v8a'` only, landscape, Vulkan feature *not required* |
-| ELF alignment (APK + AAB libs) | all `LOAD` segments of `libgodot_android.so`, `libc++_shared.so` = **0x4000 (16 KB)**; `zipalign -c -P 16` passes on the V0.2 APK (re-run) |
-| Release AAB `scripts/build_android.sh aab` | rebuilt for V0.2: `kat13-release.aab` ≈ 28 MB, contains the new anomaly resources and `knock.wav`; `jarsigner -verify` → "jar verified"; signed with a generated **TEST key** |
+| Debug APK `scripts/build_android.sh apk` | rebuilt for V0.3 (contains `perf_logger`, the six V0.2/V0.3 effects, `knock.wav`), `build/android/kat13-debug.apk` ≈ 86 MB |
+| `aapt2 dump badging` (APK) | package `app.kat13.missingfloor`, versionCode 3 / name 0.3.0, **targetSdk 36**, compileSdk 36, `native-code: 'arm64-v8a'` only, landscape, Vulkan feature *not required* |
+| ELF alignment (APK + AAB libs) | all `LOAD` segments of `libgodot_android.so`, `libc++_shared.so` = **0x4000 (16 KB)**; `zipalign -c -P 16` passes on the V0.3 APK (re-run) |
+| Release AAB `scripts/build_android.sh aab` | rebuilt for V0.3: `kat13-release.aab` ≈ 28 MB, contains the new anomaly resources; `jarsigner -verify` → "jar verified"; signed with a generated **TEST key** |
 | Renderer evaluation | `tools/light_zone_probe.gd` on software renderers: Forward+/Mobile/Compatibility all keep closed rooms dark with only corridor lights on (electrical room 0.0015 on all three) |
-| Screenshots | 14 renders in `docs/screenshots/` (menu, rooms, corridor, anomalies, lift, touch HUD, settings incl. Touch tab) — Mobile renderer on lavapipe |
+| Screenshots | 17 renders in `docs/screenshots/` (menu, rooms, corridor, anomalies, lift, touch HUD, settings incl. Touch tab, **V0.3: backwards clock, stray shoes, silhouette** — looked at, they render as intended) — Mobile renderer on lavapipe |
 
-Both packages were built after the last code change (full suite run first; only docs changed afterwards). The V0.2 build was inspected with `aapt2`, `zipalign -P 16` and `jarsigner`; the ELF segment alignment was checked for V0.1 and the same Godot template/libraries are used (not re-checked with `readelf` for 0.2). `build/` is git-ignored: rebuild with `scripts/build_android.sh`.
+Both packages were built after the last code change (full suite run first; only docs changed afterwards). The V0.3 build was inspected with `aapt2`, `zipalign -P 16` and `jarsigner`; the ELF segment alignment was checked for V0.1 and the same Godot template/libraries are used (not re-checked with `readelf` for 0.2). `build/` is git-ignored: rebuild with `scripts/build_android.sh`.
 
 ## 3. Not run / cannot be verified here
 | Check | Why |
@@ -57,6 +58,8 @@ Both packages were built after the last code change (full suite run first; only 
 | Billing, ads, consent, store assets | not part of V0.1/V0.2 |
 
 ## 4. Defects found and fixed during this stage
+* V0.3: the first clock-report test failed because the clock (and the V0.1 notice board) sat **inside** the south wall — a screenshot-free ray test exposed it (`HALF_W - 0.06` is behind the wall's inner face at `HALF_W - 0.1`); both moved to `HALF_W - 0.14`. The clock label was also looked up before the level had added it → now resolved lazily.
+* Static memory in `test_performance` rose 59.2 → 59.7 MB between scene reloads in this run (earlier runs were flat); object count is flat-ish (1923→1926); the test passes its tolerance, but this is worth re-checking before claiming "no leak".
 * V0.2: no test failures on first full run after adding the anomalies/logger; the first knock test used the wrong return value of `AnomalyManager.report` (expects `RESULT_HIT`, not the anchor id) — fixed in the test.
 * Touch tests initially failed: headless viewport rescales injected screen events → events now delivered to the node directly.
 * Elevator: closing from the `OPENING` state was impossible (anomaly expiry during the opening animation left the doors open) → `close()` accepts `OPENING`, leaves continue from their current offset.

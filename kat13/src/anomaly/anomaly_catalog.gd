@@ -10,6 +10,9 @@ const PATHS: Array[String] = [
 	"res://src/anomaly/data/light_dies.tres",
 	"res://src/anomaly/data/extinguisher_missing.tres",
 	"res://src/anomaly/data/door_knock.tres",
+	"res://src/anomaly/data/stray_shoes.tres",
+	"res://src/anomaly/data/clock_backwards.tres",
+	"res://src/anomaly/data/figure_in_corridor.tres",
 ]
 
 

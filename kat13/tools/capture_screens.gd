@@ -95,6 +95,17 @@ func _run() -> void:
 	await _shot("13_lift_anomaly_touch_hud", 90)
 	SettingsManager.set_value("controls/touch_ui", 0, false)
 
+	# V0.3 anomalies: backwards clock, stray shoes, silhouette in the corridor
+	m.activate(&"clock_backwards", &"wall_clock", true)
+	cam.call(Vector3(10.0, 0.05, -0.6), 180.0, 12.0)
+	await _shot("15_clock_backwards", 70)
+	m.activate(&"stray_shoes", &"shoes_b", true)
+	cam.call(Vector3(13.5, 0.05, -0.7), 180.0, -38.0)
+	await _shot("16_stray_shoes", 12)
+	m.activate(&"figure_in_corridor", &"figure_b", true)
+	cam.call(Vector3(10.0, 0.05, 0.0), -90.0, 2.0)
+	await _shot("17_figure_in_corridor", 12)
+
 	# settings screen
 	game.queue_free()
 	await get_tree().process_frame

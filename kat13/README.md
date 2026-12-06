@@ -1,13 +1,16 @@
-# KAT 13: THE MISSING FLOOR — Android-first, V0.2 "Device Test Kit + Anomaly Pack"
+# KAT 13: THE MISSING FLOOR — Android-first, V0.3 "Anomaly Breadth + Night Scaling"
 
 Psychological-horror game for **Android (Google Play)** made with **Godot 4.7 (GDScript)**.
 You are the night guard of an old Turkish apartment block. Patrol, keep the building running and
 report anything that does not belong. Sooner or later something appears that the building does not have.
 
-> **Status:** V0.2 builds on the V0.1 prototype (V0.1 + V0.2 are both unverified on a phone). It was built and automatically tested in a Linux
+> **Status:** V0.3 builds on the V0.1/V0.2 prototype (all of them unverified on a phone). It was built and automatically tested in a Linux
 > container and **has not been run on a physical Android device** (see [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)).
 > All art and audio are generated **placeholders** ([docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md)).
 > Ads, purchases, Fear Director, CCTV, story nights etc. are **not** part of V0.1/V0.2 ([docs/ROADMAP.md](docs/ROADMAP.md)).
+
+## What is new in V0.3
+* **Nine anomalies** (was six): stray shoes in front of a door, the wall clock runs backwards, a motionless silhouette in the corridor. A **night difficulty curve** exists in the engine (only night 1 is reachable until the night structure is built).
 
 ## What is new in V0.2
 * **Six anomalies** (was three): a corridor ceiling light dies, the fire extinguisher is missing from its bracket, someone knocks behind an apartment door.
@@ -56,7 +59,7 @@ src/player/    first-person controller + interaction
 src/anomaly/   Dynamic Anomaly Engine (definitions, effects, anchors, manager)
 src/ui/        HUD, TouchControls, menus, theme
 data/i18n/     strings.json (EN/TR)      assets/  generated placeholders
-tests/         custom test framework (14 files)    tools/  asset generator, screenshots, light-zone probe
+tests/         custom test framework (15 files)    tools/  asset generator, screenshots, light-zone probe
 scripts/       setup / build / test scripts          docs/   design, architecture, roadmap, reports, Play requirements
 ```
 

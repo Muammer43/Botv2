@@ -17,7 +17,7 @@ skeleton only**: patrol, notice, report (hit/false alarm), expiry of missed anom
 | Interaction | Doors (hinged, collide while swinging, open away from the player), locked door + key, breaker switch, notices |
 | Lighting | Fluorescent fixtures (one flickers), light "zones" so the corridor does not light rooms, breaker kills the corridor zone, flashlight with lag + shadows |
 | Audio | Placeholder ambience loops, 3D one-shots, random distant events (seeded), subtitles/captions for sounds |
-| Anomalies | 6 definitions (V0.1: 3, V0.2: +3 — see below); first two: **floor_sign_13** (sign text → "FLOOR 13"), **apartment_door_ajar** (a door found slightly open) |
+| Anomalies | 9 definitions (V0.1: 3, V0.2: +3, V0.3: +3 — see below); first two: **floor_sign_13** (sign text → "FLOOR 13"), **apartment_door_ajar** (a door found slightly open) |
 | Menus | Main menu (Continue/New Game+seed/Settings/Quit), pause menu, settings (graphics, audio, controls+rebinding, accessibility, language) |
 | Persistence | Versioned JSON save: player, doors, active anomalies, flags, keys, stats |
 | Languages | English and Turkish |
@@ -38,6 +38,12 @@ See [ROADMAP.md](ROADMAP.md).
 * **light_dies** (LIGHT): one of five corridor ceiling lights goes dark with a buzz while the others keep burning; the player has to notice and report it. Refused if the breaker is already off.
 * **extinguisher_missing** (MISSING_OBJECT): the red extinguisher on the corridor wall vanishes (only the visual; the empty bracket can still be targeted).
 * **door_knock** (SOUND): muffled knocks every ~3.5 s behind one closed apartment door; find the door and report it. Subtitle `[knocking]`.
+
+## V0.3 anomaly pack and night curve
+* **stray_shoes** (NEW_OBJECT): a pair of shoes appears in front of an apartment door (3 possible spots).
+* **clock_backwards** (TIME): the corridor wall clock (HH:MM:SS) starts counting down.
+* **figure_in_corridor** (CHARACTER): a motionless dark silhouette stands in the corridor; when the player gets within 7 m a low thud plays once. It never moves — the dread is the report-or-ignore decision.
+* **Night curve (`options_for_night`)**: night 1 = 4 anomalies, gaps 45-80 s, 2 at once, full lifetimes; night 7 = 10 anomalies, gaps 21-38 s, 3 at once from night 4, lifetimes ×0.7.
 
 ## Android V0.1 additions
 * Controls: touch joystick (left), look drag (right), buttons Use / Light / Report / Run (latch) / Crouch (latch) / Pause.

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnomalyDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/anomaly/anomaly_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://src/anomaly/effects/figure_effect.gd" id="2_fx"]
+
+[resource]
+script = ExtResource("1_def")
+id = &"figure_in_corridor"
+category = 7
+name_key = "ANOMALY_FIGURE"
+difficulty = 4
+allowed_tags = PackedStringArray("figure_spot")
+min_night = 1
+max_night = 99
+min_shift_time = 60.0
+weight = 0.7
+cooldown = 150.0
+lifetime = 45.0
+tension = 0.8
+effect_script = ExtResource("2_fx")
+start_params = {
+"trigger_range": 7.0
+}
+end_params = {}
+detect_range = 6.0
+success_flags = PackedStringArray()
+fail_flags = PackedStringArray("missed_figure")
