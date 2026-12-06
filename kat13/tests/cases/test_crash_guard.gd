@@ -3,7 +3,7 @@ extends TestCase
 
 const TMP_FLAG := "user://test_session_flag.json"
 const TMP_OVERRIDE := "user://test_renderer_override.cfg"
-const TMP_LOG := "user://logs/zz_test_previous_run.log"
+const TMP_LOG := "user://test_logs/zz_test_previous_run.log"
 
 var _old_flag := ""
 var _old_override := ""
@@ -71,7 +71,8 @@ func test_project_reads_override_from_user_dir() -> void:
 
 
 func test_previous_log_tail_reads_newest_old_log() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://logs"))
+	CrashGuard.log_dir = "user://test_logs"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(CrashGuard.log_dir))
 	var f := FileAccess.open(TMP_LOG, FileAccess.WRITE)
 	for i in 50:
 		f.store_line("line %d" % i)
@@ -80,6 +81,7 @@ func test_previous_log_tail_reads_newest_old_log() -> void:
 	var tail := CrashGuard.previous_log_tail(5)
 	assert_true(tail.ends_with("LAST LINE"), "ends with the last line")
 	assert_false(tail.contains("line 10"), "only the tail")
+	CrashGuard.log_dir = CrashGuard.LOG_DIR
 
 
 func test_menu_shows_crash_notice_and_compat_button() -> void:
@@ -179,18 +181,21 @@ func _diag_cleanup() -> void:
 func test_diag_features_switch_off_cumulatively() -> void:
 	CrashGuard.diag_path = TMP_DIAG
 	CrashGuard.set_diag_stage(0)
-	for f in ["audio3d", "ambient", "labels", "lights", "fog", "touch"]:
+	for f in ["hum", "motor", "audio3d", "ambient", "labels", "lights", "fog", "touch"]:
 		assert_false(CrashGuard.disabled(f), "stage 0: %s on" % f)
 	CrashGuard.set_diag_stage(1)
-	assert_true(CrashGuard.disabled("audio3d") and CrashGuard.disabled("ambient"), "stage 1 = 3D audio")
-	assert_false(CrashGuard.disabled("labels"), "labels still on")
+	assert_true(CrashGuard.disabled("hum"), "stage 1 = light hums")
+	assert_false(CrashGuard.disabled("motor") or CrashGuard.disabled("audio3d"), "motor and one-shots still on")
 	CrashGuard.set_diag_stage(3)
-	assert_true(CrashGuard.disabled("audio3d") and CrashGuard.disabled("labels") and CrashGuard.disabled("lights"), "cumulative")
+	assert_true(CrashGuard.disabled("hum") and CrashGuard.disabled("motor") and CrashGuard.disabled("audio3d") and CrashGuard.disabled("ambient"), "stage 3 = all 3D audio (the old stage 1 that survived)")
+	assert_false(CrashGuard.disabled("labels"), "labels still on")
+	CrashGuard.set_diag_stage(5)
+	assert_true(CrashGuard.disabled("labels") and CrashGuard.disabled("lights"), "cumulative")
 	assert_false(CrashGuard.disabled("touch"), "touch still on")
 	CrashGuard.set_diag_stage(99)
 	assert_eq(CrashGuard.diag_stage, CrashGuard.DIAG_GROUPS.size(), "clamped")
 	assert_true(CrashGuard.disabled("touch"), "everything off at the top")
-	assert_eq(CrashGuard.diag_names(2), "audio3d, labels", "names")
+	assert_eq(CrashGuard.diag_names(2), "hum, motor", "names")
 	_diag_cleanup()
 
 
@@ -200,6 +205,23 @@ func test_diag_stage_persists() -> void:
 	CrashGuard.diag_stage = 0
 	CrashGuard._load_diag()
 	assert_eq(CrashGuard.diag_stage, 2, "reloaded from file")
+	_diag_cleanup()
+
+
+func test_diag_hum_only_removes_only_the_hums() -> void:
+	CrashGuard.diag_path = TMP_DIAG
+	CrashGuard.set_diag_stage(1)
+	var game := TestHelpers.GAME_SCENE.instantiate() as GameRoot
+	game.capture_mouse = false
+	game.anomaly_options = {"count": 0}
+	add_child(game)
+	await wait_physics(4)
+	var emitters := game.level.find_children("*", "AudioStreamPlayer3D", true, false)
+	assert_eq(emitters.size(), 1, "only the lift motor is left")
+	assert_eq(str(emitters[0].name), "LiftMotor", "it is the motor")
+	assert_true(game.level.find_children("*", "Label3D", true, false).size() > 5, "labels untouched")
+	game.queue_free()
+	await wait_frames(2)
 	_diag_cleanup()
 
 

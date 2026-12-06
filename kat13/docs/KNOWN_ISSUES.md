@@ -1,6 +1,7 @@
 # KNOWN_ISSUES (V0.3; V0.1/V0.2 items still open)
 
 ## A0. First phone test (2026-12-06, owner's phone, 20:9 landscape)
+* **Finding (2026-12-06, owner): with 3D audio switched off (ladder stage 1 of 0.3.4) the game survives. The crash is in positional audio (AudioStreamPlayer3D loops/one-shots) on the Mali-G720 phone; exact emitter not yet identified (0.3.5 splits hums / motor / one-shots).**
 * **0.3.3 on the same phone with OpenGL (gl_compatibility) also closes ~2 s after play starts, 59 MB memory, no events → not renderer-specific, not memory. 0.3.4 adds a diagnosis ladder to bisect on the phone.**
 * **Reported 2026-12-06: closes a few seconds after "New game" (Mobile/Vulkan, Mali-G720). 0.3.3 defaults phones to OpenGL — not yet confirmed on the phone. Real cause of the Vulkan crash is unknown (suspects: fog, 10 omni lights with cull masks, 3D render scale 0.67, many Label3D) — not bisected.**
 * **Device data (2026-12-06):** 2407FPN8EG, ARM Mali-G720-Immortalis MC12, Vulkan 1.3.247, Mobile renderer (0.3.1): died in phase "in_game", log tail only 2 start-up lines → no engine error before the exit (native driver crash or process kill). Not tried yet on that phone: OpenGL fallback, 0.3.2 breadcrumbs.

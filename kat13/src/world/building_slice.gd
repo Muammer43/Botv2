@@ -501,7 +501,7 @@ func _build_lights() -> void:
 
 
 func _build_audio() -> void:
-	if CrashGuard.disabled("audio3d"):
+	if CrashGuard.disabled("motor"):
 		return
 	var motor := AudioManager.make_loop_3d(&"elevator_motor", -10.0, 18.0)
 	motor.name = "LiftMotor"

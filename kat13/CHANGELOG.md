@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5 (Android) — 3D audio narrowed down (2026-12-06)
+Phone report: with the diagnosis ladder at stage 1 (all positional 3D audio off) **the game no longer closes** (>30 s). So the early crash (~2 s into play, OpenGL and Vulkan alike) comes from positional audio. Not yet known which part: the 5 looping light hums (started with a random offset), the lift-motor loop, or one-shots.
+- The 3D-audio group is split: stage 1 = hums off, 2 = + lift motor, 3 = + one-shots/ambient events (the old stage 1), 4 labels, 5 lights, 6 fog, 7 touch. A phone that stored stage 1 therefore now tests "hums off".
+- Tests 150 -> 152 (also made the log-tail test independent of the real log folder). Version 0.3.5 / code 8.
+
 ## 0.3.4 (Android) — diagnosis ladder (2026-12-06)
 Third phone report (0.3.3, **Compatibility/OpenGL ES 3.2, Mali-G720**): still closes — **so it is not the Vulkan renderer.** Crash screen: phase in game, 6 s uptime (2 s of play), fps 30, 59 MB memory (not a memory kill), events only `state 1`, `state 2` (no anomaly, flashlight or input yet).
 - Container tests never ran real audio, real touch or a real GPU, so the cause is unknown. New **diagnosis ladder** (`CrashGuard.DIAG_GROUPS`): when a run dies within 30 s of play, the next start switches one more suspect group off, cumulatively: 1 positional audio + ambient events, 2 all Label3D, 3 all lights, 4 fog + tonemapper, 5 on-screen controls. An orange "DIAGNOSIS n (off: …)" banner shows the level; Settings → Graphics resets it. The first level at which the game survives names the culprit group.

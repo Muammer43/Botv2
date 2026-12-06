@@ -62,7 +62,7 @@ func _ready() -> void:
 		body.add_child(cs)
 		add_child(body)
 
-	if hum and not CrashGuard.disabled("audio3d"):
+	if hum and not CrashGuard.disabled("hum"):
 		_hum_player = AudioManager.make_loop_3d(&"fluorescent_hum", -22.0, 9.0)
 		_hum_player.position = Vector3(0, -0.2, 0)
 		_hum_player.autoplay = false

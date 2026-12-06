@@ -16,13 +16,15 @@ const OVERRIDE_PATH := "user://renderer_override.cfg"
 const LOG_DIR := "user://logs"
 
 var previous_crash: Dictionary = {}    # empty = the last run ended cleanly (or first start)
-## Diagnosis ladder (0.3.4). When the game dies within DIAG_MAX_PLAY_S seconds of play, the next start
+## Diagnosis ladder (0.3.4; 0.3.5 split the 3D-audio group after stage 1 survived on the phone). When the game dies within DIAG_MAX_PLAY_S seconds of play, the next start
 ## switches one more suspect group off (cumulative), until the game survives; the last group that was
 ## switched off before it survived contains the cause. Stage 0 = everything on (normal game).
 const DIAG_PATH := "user://diag_stage.json"
 const DIAG_MAX_PLAY_S := 30
 const DIAG_GROUPS := [
-	{"name": "audio3d", "features": ["audio3d", "ambient"]},   # positional sound (hums, one-shots, ambient events)
+	{"name": "hum", "features": ["hum"]},                       # the 5 looping fluorescent-light hums (3D)
+	{"name": "motor", "features": ["motor"]},                   # the looping lift-motor emitter (3D)
+	{"name": "oneshots", "features": ["audio3d", "ambient"]},   # positional one-shots + ambient events
 	{"name": "labels", "features": ["labels"]},                 # all Label3D (signs, clock, door numbers)
 	{"name": "lights", "features": ["lights"]},                 # every ceiling/desk OmniLight3D
 	{"name": "fog", "features": ["fog"]},                       # fog + filmic tonemapper
@@ -33,6 +35,7 @@ const MAX_EVENTS := 8
 
 var diag_stage := 0
 var diag_path := DIAG_PATH
+var log_dir := LOG_DIR
 var phase := "boot"
 var events: Array = []                 # newest last: "12s anomaly_activated light_dies@light_0"
 var _heartbeat: Timer
@@ -167,7 +170,7 @@ func _notification(what: int) -> void:
 ## Last `lines` lines of the newest log file of an EARLIER run (Godot renames the previous
 ## godot.log with a timestamp when a new run starts). Empty if none.
 func previous_log_tail(lines: int = 30) -> String:
-	var dir := DirAccess.open(LOG_DIR)
+	var dir := DirAccess.open(log_dir)
 	if dir == null:
 		return ""
 	var best := ""
@@ -175,13 +178,13 @@ func previous_log_tail(lines: int = 30) -> String:
 	for f in dir.get_files():
 		if f == "godot.log" or not f.ends_with(".log"):
 			continue
-		var t := FileAccess.get_modified_time(LOG_DIR.path_join(f))
+		var t := FileAccess.get_modified_time(log_dir.path_join(f))
 		if t > best_time:
 			best_time = t
 			best = f
 	if best == "":
 		return ""
-	var fa := FileAccess.open(LOG_DIR.path_join(best), FileAccess.READ)
+	var fa := FileAccess.open(log_dir.path_join(best), FileAccess.READ)
 	if fa == null:
 		return ""
 	var all := fa.get_as_text().split("\n")
