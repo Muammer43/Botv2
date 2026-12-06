@@ -1,0 +1,40 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Çay Ocağı"
+config/description="Küçük bir çay ocağı yönetim oyunu (Android, 2D)."
+run/main_scene="res://src/ui/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.17, 0.11, 0.08, 1)
+config/icon="res://icon.svg"
+config/quit_on_go_back=false
+
+[autoload]
+
+Loc="*res://src/core/loc.gd"
+Game="*res://src/core/game.gd"
+
+[debug]
+
+file_logging/enable_file_logging=true
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.17, 0.11, 0.08, 1)

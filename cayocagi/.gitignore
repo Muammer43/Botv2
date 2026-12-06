@@ -1,0 +1,19 @@
+# Godot 4 generated
+.godot/
+.import/
+*.translation
+export_presets.cfg.bak
+# Local builds / editor
+/build/
+/dist/
+*.tmp
+__pycache__/
+# Local Godot binaries downloaded by scripts/setup_godot_linux.sh
+/.tools/
+
+# Android: generated Gradle build template, keystores and secrets must never be committed
+/android/
+*.keystore
+*.jks
+/secrets/
+.gradle/
